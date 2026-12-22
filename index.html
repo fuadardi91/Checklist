@@ -624,10 +624,16 @@
               </div>
             </div>
 
-            <button onclick="openActiveEventMeetings()" title="Meeting Summary Event Ini" class="shrink-0 px-3 rounded-2xl bg-white/20 hover:bg-white/30 backdrop-blur-sm flex flex-col items-center justify-center gap-0.5 active:scale-95 transition">
-              <i data-lucide="video" class="w-4 h-4 text-white"></i>
-              <span class="text-[9px] font-bold text-white leading-none">Meeting</span>
-            </button>
+            <div class="shrink-0 flex flex-col gap-1.5">
+              <button onclick="openActiveEventMeetings()" title="Meeting Summary Event Ini" class="flex-1 px-2.5 rounded-xl bg-white/20 hover:bg-white/30 backdrop-blur-sm flex items-center justify-center gap-1 active:scale-95 transition">
+                <i data-lucide="video" class="w-3.5 h-3.5 text-white"></i>
+                <span class="text-[9.5px] font-bold text-white leading-none">Meeting</span>
+              </button>
+              <button onclick="shareEventSummaryWA()" title="Share Summary Event ke WhatsApp" class="flex-1 px-2.5 rounded-xl bg-emerald-500/90 hover:bg-emerald-400 backdrop-blur-sm flex items-center justify-center gap-1 active:scale-95 transition shadow-sm">
+                <i data-lucide="share-2" class="w-3.5 h-3.5 text-white"></i>
+                <span class="text-[9.5px] font-bold text-white leading-none">Share WA</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -786,6 +792,10 @@
         <div class="mt-3 w-full h-2 rounded-full bg-zinc-800 overflow-hidden">
           <div id="drpMainBar" class="h-full rounded-full bg-gradient-to-r from-orange-500 to-amber-400 transition-all duration-300" style="width: 0%"></div>
         </div>
+        <button id="drpShareWABtn" onclick="shareEventSummaryWA()" class="hidden mt-3 w-full h-8 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/35 text-emerald-300 text-[11px] font-bold flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+          <span>Share Summary WA</span>
+        </button>
       </div>
 
       <!-- Breakdown List (Events or Categories) -->
@@ -1700,6 +1710,9 @@
       const activeEvents = events.filter(e => !e.archived);
       const ev = getActiveEvent();
 
+      const drpShareBtn = document.getElementById('drpShareWABtn');
+      if (drpShareBtn) drpShareBtn.classList.toggle('hidden', !(activeTab === 'checklist' && ev));
+
       if (activeTab === 'checklist' && ev) {
         const st = getEventStats(ev);
         badge.textContent = 'Event Aktif';
@@ -1918,14 +1931,17 @@
                 <span class="badge-progress px-2 py-0.5 rounded-full text-[9.5px] font-bold">${st.progress} Prog</span>
                 <span class="badge-pending px-2 py-0.5 rounded-full text-[9.5px] font-bold">${st.pending} Pend</span>
               </div>
-              ${isAdmin() ? `
-                <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
+              <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
+                <button onclick="shareEventSummaryWA('${ev.id}')" title="Share Summary ke WA" class="w-7 h-7 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 flex items-center justify-center text-emerald-400 transition">
+                  <i data-lucide="share-2" class="w-3 h-3"></i>
+                </button>
+                ${isAdmin() ? `
                   <button onclick="openAssignCrewModal('${ev.id}')" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 text-[10px] font-semibold text-zinc-200">Crew (${crewCount})</button>
                   <button onclick="${isDesktopMode() ? `startInlineEvent('${ev.id}')` : `openEventModal('${ev.id}')`}" class="w-7 h-7 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-zinc-300">
                     <i data-lucide="pencil" class="w-3 h-3"></i>
                   </button>
-                </div>
-              ` : `<span class="text-[10px] text-zinc-500 font-medium">${crewCount} Crew</span>`}
+                ` : `<span class="text-[10px] text-zinc-500 font-medium">${crewCount} Crew</span>`}
+              </div>
             </div>
           </div>
         `;
@@ -2220,6 +2236,54 @@
           </div>
         `;
       }).join('');
+    }
+
+    function shareEventSummaryWA(evId = '') {
+      const ev = evId ? events.find(e => e.id === evId) : getActiveEvent();
+      if (!ev) {
+        showToast('Pilih event terlebih dahulu');
+        return;
+      }
+
+      const st = getEventStats(ev);
+      const lines = [
+        `*SUMMARY EVENT — ${ev.name}*`,
+        `Tanggal: ${formatDateRange(ev.startDate, ev.endDate)}`,
+        `Lokasi: ${ev.location || '-'}`,
+        `Progress: ${st.pct}% (${st.done} / ${st.total} Done)`,
+        ``
+      ];
+
+      const unfinishedCats = (ev.categories || [])
+        .map(cat => ({
+          name: cat.name,
+          items: (cat.items || []).filter(i => i.status !== 'Done')
+        }))
+        .filter(cat => cat.items.length > 0);
+
+      if (unfinishedCats.length === 0) {
+        lines.push(`Semua item checklist sudah selesai (Done)!`);
+      } else {
+        const unfinishedCount = unfinishedCats.reduce((acc, c) => acc + c.items.length, 0);
+        lines.push(`*Belum Selesai (${unfinishedCount} Item):*`);
+        lines.push(``);
+        unfinishedCats.forEach(cat => {
+          lines.push(`*${cat.name}*`);
+          cat.items.forEach(item => {
+            const picTxt = item.pic ? ` — ${item.pic}` : '';
+            lines.push(`• [${item.status}] ${item.title}${picTxt}`);
+            if (item.remarks) {
+              lines.push(`  Catatan: ${item.remarks}`);
+            }
+          });
+          lines.push(``);
+        });
+      }
+
+      lines.push(`Jika sudah berproses/selesai update di checklist!`);
+
+      const text = lines.join('\n');
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
     }
 
     function openActiveEventMeetings() {
