@@ -11,6 +11,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Checklist Event" />
 
+  <!-- App Icon / Favicon -->
+  <link rel="icon" type="image/png" href="logosm.png" />
+  <link rel="apple-touch-icon" href="logosm.png" />
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
@@ -302,9 +306,7 @@
     <!-- Uniform Static Header -->
     <header class="shrink-0 px-4 pt-4 pb-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center shadow-lg shadow-orange-500/30 shrink-0">
-          <i data-lucide="check-check" class="w-5 h-5 text-white"></i>
-        </div>
+        <img src="logosm.png" alt="Checklist Event Icon" class="w-9 h-9 rounded-xl object-cover shadow-lg shadow-orange-500/20 border border-white/10 shrink-0" />
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <div class="text-[15px] leading-tight font-black tracking-tight text-white truncate">Checklist Event</div>
@@ -879,7 +881,6 @@
 
       setDot("bg-amber-400 animate-pulse", "Menghubungkan ke Cloud...");
 
-      // Real-time push helper
       window.__pushToCloud = async (payload) => {
         try {
           setDot("bg-amber-400", "Menyimpan ke Cloud...");
@@ -894,7 +895,6 @@
         }
       };
 
-      // Real-time listener
       onSnapshot(stateDocRef, (snap) => {
         if (snap.exists()) {
           const data = snap.data();
@@ -903,7 +903,6 @@
           }
           setDot("bg-emerald-400", "Tersinkron real-time (Firebase)");
         } else {
-          // Seed initial dummy data once if Firestore is completely empty
           if (typeof window.__getLocalFullState === "function") {
             window.__pushToCloud(window.__getLocalFullState());
           }
@@ -919,7 +918,6 @@
 
   <!-- ==================== APP LOGIC ==================== -->
   <script>
-    // ==================== CONSTANTS & KEYS ====================
     const ADMIN_PIN = '2727';
     const STORAGE_EVENTS = 'simplemice_events_v3';
     const STORAGE_MASTER_CREW = 'simplemice_master_crew_v3';
@@ -951,7 +949,6 @@
       '#6366f1', '#ec4899', '#8b5cf6', '#ef4444'
     ];
 
-    // ==================== STATE ====================
     let events = [];
     let masterCrew = [];
     let upcomingMeetings = [];
@@ -968,7 +965,6 @@
     const isAdmin = () => userRole === 'admin';
     const isGuest = () => userRole === 'guest';
 
-    // ==================== CLOUD BRIDGE ====================
     window.__getLocalFullState = () => ({
       events,
       masterCrew,
@@ -1001,7 +997,6 @@
       renderAll();
     };
 
-    // ==================== DUMMY DATA ====================
     function getDefaultMasterCrew() {
       return [
         { id: 'mc1', name: 'Raka', defaultRole: 'Project Manager', color: '#ff6b00' },
@@ -1145,7 +1140,6 @@
       ];
     }
 
-    // ==================== PERSISTENCE ====================
     function loadState() {
       try {
         const savedEvents = localStorage.getItem(STORAGE_EVENTS);
@@ -1193,7 +1187,6 @@
       if (window.__pushToCloud) window.__pushToCloud({ upcomingMeetings });
     }
 
-    // ==================== HELPERS ====================
     function esc(str) {
       return String(str || '').replace(/[&<>"']/g, m => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -1259,7 +1252,6 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    // ==================== LOGIN / LOGOUT ====================
     function applyProfileEmojis() {
       const aEl = document.getElementById('loginAdminEmoji');
       const cEl = document.getElementById('loginCrewEmoji');
@@ -1400,7 +1392,6 @@
       }
     }
 
-    // ==================== DESKTOP / MOBILE VIEW ====================
     function applyDesktopView() {
       const isDesktop = localStorage.getItem(STORAGE_DESKTOP) === '1';
       document.body.classList.toggle('desktop-view', isDesktop);
@@ -1421,7 +1412,6 @@
       showToast(current ? 'Mobile View aktif' : 'Desktop Landscape View aktif');
     }
 
-    // ==================== NAVIGATION ====================
     function switchTab(tab) {
       activeTab = tab;
       ['events', 'checklist', 'meeting', 'crew'].forEach(t => {
@@ -1446,7 +1436,6 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    // ==================== TAB 1: EVENT ====================
     function setEventListFilter(mode) {
       if (isGuest()) {
         eventListFilter = 'progress';
@@ -1587,7 +1576,6 @@
       switchTab('checklist');
     }
 
-    // ==================== TAB 2: CHECKLIST ====================
     function renderChecklistTab() {
       const ev = getActiveEvent();
       const catsCont = document.getElementById('categoriesContainer');
@@ -1738,7 +1726,6 @@
       }
     }
 
-    // ==================== TAB 3: MEETING ====================
     function renderMeetingTab() {
       const hero = document.getElementById('upcomingMeetingHeroCard');
       const sortedMeetings = [...(upcomingMeetings || [])]
@@ -2022,7 +2009,6 @@
       showToast('Catatan meeting dihapus');
     }
 
-    // ==================== TAB 4: CREW ====================
     function renderCrewTab() {
       document.getElementById('crewEventsContainer').innerHTML = events.filter(e => !e.archived).map(ev => {
         const crewList = ev.crew || [];
@@ -2063,7 +2049,6 @@
       `).join('');
     }
 
-    // ==================== ASSIGN CREW MODAL ====================
     function openAssignCrewModal(evId) {
       assignTargetEventId = evId;
       const ev = events.find(e => e.id === evId);
@@ -2113,7 +2098,6 @@
       showToast('Penugasan crew diperbarui');
     }
 
-    // ==================== EVENT / CAT / ITEM / MASTER CREW MODALS ====================
     function openEventModal(evId = '') {
       const ev = evId ? events.find(e => e.id === evId) : null;
       document.getElementById('eventModalTitle').textContent = ev ? 'Edit Event' : 'Tambah Event Baru';
@@ -2315,7 +2299,6 @@
       showToast('Crew dihapus dari master');
     }
 
-    // ==================== BACKUP / RESTORE / RESET ====================
     function exportDataJSON() {
       const blob = new Blob([JSON.stringify({ events, masterCrew, upcomingMeetings }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -2357,7 +2340,6 @@
       showToast('Data dummy dikembalikan');
     }
 
-    // ==================== BOOT ====================
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
       applyDesktopView();
