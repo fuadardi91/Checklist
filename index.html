@@ -665,28 +665,33 @@
     <!-- ==================== TAB 4: CREW ==================== -->
     <section id="tabCrew" class="flex-1 min-h-0 flex flex-col hidden">
       <div class="flex-1 min-h-0 overflow-y-auto scroll-area no-scrollbar px-4 pb-scroll-safe space-y-4">
+        <div id="masterCrewSection">
+          <div class="dark-surface-card rounded-[24px] overflow-hidden">
+            <div onclick="toggleCrewAccordion('master')" class="px-4 py-3.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-white/[0.02] transition">
+              <div class="min-w-0">
+                <h3 class="text-[14px] font-bold text-white">Master Crew</h3>
+                <p id="masterCrewDesc" class="text-[10.5px] text-zinc-400 mt-0.5">Database anggota tim Simplemice</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button id="addMasterCrewBtn" onclick="event.stopPropagation();openMasterCrewModal()" class="h-8 px-3 rounded-full bg-orange-500 hover:bg-orange-400 text-white text-[11px] font-bold flex items-center gap-1 active:scale-95 transition">
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                  <span>Crew</span>
+                </button>
+                <i id="masterCrewChevron" data-lucide="chevron-down" class="w-4 h-4 text-zinc-400 transition-transform duration-200"></i>
+              </div>
+            </div>
+            <div id="masterCrewList" class="hidden border-t border-white/5 divide-y divide-white/5"></div>
+          </div>
+        </div>
+
         <div>
           <div class="flex items-center justify-between px-1 mb-2.5">
             <div>
               <h3 class="text-[14px] font-bold text-white">Penugasan Crew per Event</h3>
-              <p class="text-[10.5px] text-zinc-400">Role dapat berbeda di setiap event</p>
+              <p class="text-[10.5px] text-zinc-400">Ketuk event untuk melihat seluruh crew</p>
             </div>
           </div>
           <div id="crewEventsContainer" class="crew-events-grid"></div>
-        </div>
-
-        <div id="masterCrewSection">
-          <div class="flex items-center justify-between px-1 mb-2.5">
-            <div>
-              <h3 class="text-[14px] font-bold text-white">Master Crew</h3>
-              <p class="text-[10.5px] text-zinc-400">Database anggota tim Simplemice</p>
-            </div>
-            <button id="addMasterCrewBtn" onclick="openMasterCrewModal()" class="h-8 px-3 rounded-full bg-orange-500 hover:bg-orange-400 text-white text-[11px] font-bold flex items-center gap-1 active:scale-95 transition">
-              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-              <span>Crew</span>
-            </button>
-          </div>
-          <div id="masterCrewList" class="dark-surface-card rounded-[24px] divide-y divide-white/5 overflow-hidden"></div>
         </div>
 
         <div id="dataBackupSection">
@@ -718,19 +723,6 @@
               <input type="file" accept="application/json" class="hidden" onchange="importDataJSON(event)" />
               <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500"></i>
             </label>
-
-            <button onclick="confirmResetDummy()" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-white/5 transition text-left">
-              <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center text-red-400">
-                  <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-                </div>
-                <div>
-                  <div class="text-[13px] font-semibold text-red-300">Reset Dummy Data</div>
-                  <div class="text-[10.5px] text-zinc-400">Kembalikan 2 event contoh awal</div>
-                </div>
-              </div>
-              <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500"></i>
-            </button>
           </div>
         </div>
       </div>
@@ -1213,6 +1205,7 @@
     let picFilter = 'All';
     let assignTargetEventId = null;
     let meetingsTargetEventId = null;
+    let expandedCrewAccordionKey = null; // 'master' or ev.id
     let enteredPin = '';
     let editingInlineItem = null;   // { catId, itemId }
     let editingInlineCat = null;    // catId
@@ -2495,44 +2488,74 @@
       showToast('Catatan meeting dihapus');
     }
 
+    function toggleCrewAccordion(key) {
+      expandedCrewAccordionKey = (expandedCrewAccordionKey === key) ? null : key;
+      renderCrewTab();
+      if (window.lucide) lucide.createIcons();
+    }
+
     function renderCrewTab() {
+      const masterDesc = document.getElementById('masterCrewDesc');
+      if (masterDesc) {
+        masterDesc.textContent = `Database anggota tim Simplemice • ${masterCrew.length} crew`;
+      }
+      const isMasterOpen = expandedCrewAccordionKey === 'master';
+      const masterListEl = document.getElementById('masterCrewList');
+      const masterChevron = document.getElementById('masterCrewChevron');
+      if (masterListEl) {
+        masterListEl.classList.toggle('hidden', !isMasterOpen);
+        masterListEl.innerHTML = masterCrew.map(mc => `
+          <div class="px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-black text-white shrink-0" style="background:${mc.color || '#ff6b00'}">${esc(mc.name[0])}</div>
+              <div class="min-w-0">
+                <div class="text-[13px] font-bold text-white truncate">${esc(mc.name)}</div>
+                <div class="text-[10.5px] text-zinc-400 truncate">${esc(mc.defaultRole)}</div>
+              </div>
+            </div>
+            <button onclick="openMasterCrewModal('${mc.id}')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 text-[10.5px] font-semibold text-zinc-300">Edit</button>
+          </div>
+        `).join('');
+      }
+      if (masterChevron) {
+        masterChevron.classList.toggle('rotate-180', isMasterOpen);
+      }
+
       document.getElementById('crewEventsContainer').innerHTML = events.filter(e => !e.archived).map(ev => {
         const crewList = ev.crew || [];
+        const isOpen = expandedCrewAccordionKey === ev.id;
+        const visibleCrew = isOpen ? crewList : crewList.slice(0, 8);
+        const hiddenCount = Math.max(0, crewList.length - 8);
         return `
-          <div class="dark-surface-card rounded-[24px] p-4">
+          <div onclick="toggleCrewAccordion('${ev.id}')" class="cursor-pointer dark-surface-card rounded-[24px] p-4 hover:border-orange-500/30 transition">
             <div class="flex items-start justify-between gap-2 mb-3">
               <div class="min-w-0">
                 <h4 class="text-[14px] font-bold text-white truncate">${esc(ev.name)}</h4>
-                <p class="text-[10.5px] text-zinc-400 mt-0.5">${formatDateRange(ev.startDate, ev.endDate)}</p>
+                <p class="text-[10.5px] text-zinc-400 mt-0.5">${crewList.length} Crew bertugas</p>
               </div>
-              ${isAdmin() ? `<button onclick="openAssignCrewModal('${ev.id}')" class="shrink-0 h-8 px-3 rounded-full bg-orange-500/20 hover:bg-orange-500/30 border border-orange-500/30 text-orange-300 text-[10.5px] font-bold">Atur Crew</button>` : ''}
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${isAdmin() ? `<button onclick="event.stopPropagation();openAssignCrewModal('${ev.id}')" class="shrink-0 h-8 px-3 rounded-full bg-orange-500/20 hover:bg-orange-500/30 border border-orange-500/30 text-orange-300 text-[10.5px] font-bold">Atur Crew</button>` : ''}
+                <i data-lucide="chevron-down" class="w-4 h-4 text-zinc-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}"></i>
+              </div>
             </div>
             <div class="flex flex-wrap gap-1.5">
               ${crewList.length === 0 ? `<span class="text-[11px] text-zinc-500 italic">Belum ada crew ditugaskan.</span>` : ''}
-              ${crewList.map(c => `
+              ${visibleCrew.map(c => `
                 <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/40 border border-white/10">
                   <span class="w-4 h-4 rounded-full text-[9px] font-bold text-white flex items-center justify-center" style="background:${c.color || '#ff6b00'}">${esc(c.name[0])}</span>
                   <span class="text-[11px] font-bold text-white">${esc(c.name)}</span>
                   <span class="text-[10px] text-orange-300">• ${esc(c.role)}</span>
                 </div>
               `).join('')}
+              ${(!isOpen && hiddenCount > 0) ? `
+                <div class="inline-flex items-center px-2.5 py-1 rounded-full bg-orange-500/15 border border-orange-500/30 text-[10.5px] font-bold text-orange-300">
+                  +${hiddenCount} lainnya
+                </div>
+              ` : ''}
             </div>
           </div>
         `;
       }).join('');
-
-      document.getElementById('masterCrewList').innerHTML = masterCrew.map(mc => `
-        <div class="px-4 py-3 flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-black text-white shrink-0" style="background:${mc.color || '#ff6b00'}">${esc(mc.name[0])}</div>
-            <div class="min-w-0">
-              <div class="text-[13px] font-bold text-white truncate">${esc(mc.name)}</div>
-              <div class="text-[10.5px] text-zinc-400 truncate">${esc(mc.defaultRole)}</div>
-            </div>
-          </div>
-          <button onclick="openMasterCrewModal('${mc.id}')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 text-[10.5px] font-semibold text-zinc-300">Edit</button>
-        </div>
-      `).join('');
     }
 
     function openAssignCrewModal(evId) {
