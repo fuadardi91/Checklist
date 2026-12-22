@@ -899,12 +899,11 @@
         </div>
 
         <div>
-          <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Status</label>
-          <select id="itemStatusSelect" class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500">
-            <option value="Pending">Pending</option>
-            <option value="On Progress">On Progress</option>
-            <option value="Done">Done</option>
-          </select>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-[11px] font-semibold text-zinc-400">Kondisi / Status Detail</label>
+            <span id="itemAutoStatusBadge" class="badge-pending px-2 py-0.5 rounded-full text-[9.5px] font-bold">Pending</span>
+          </div>
+          <select id="itemStatusSelect" onchange="updateModalAutoStatusBadge()" class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500"></select>
         </div>
 
         <div id="itemPicWrap">
@@ -1193,6 +1192,58 @@
       '#ff6b00', '#f59e0b', '#10b981', '#06b6d4',
       '#6366f1', '#ec4899', '#8b5cf6', '#ef4444'
     ];
+
+    const STATUS_CONDITIONS = {
+      'Pending': [
+        'Belum Dikerjakan',
+        'Nunggu Fix Desain',
+        'Cari Vendor',
+        'Nunggu Approval'
+      ],
+      'On Progress': [
+        'Sudah Dipesan',
+        'Sedang Dibuat',
+        'Siap Kirim',
+        'Sudah Dikirim',
+        'Proses Upload',
+        'Proses Revisi',
+        'Setup'
+      ],
+      'Done': [
+        'Sudah Terpasang',
+        'Sudah Jadi & ACC Final',
+        'Sudah Diberikan Klien',
+        'Sudah Diupload',
+        'Selesai',
+        'Lunas'
+      ]
+    };
+
+    function getStatusFromCondition(condition) {
+      for (const [status, list] of Object.entries(STATUS_CONDITIONS)) {
+        if (list.includes(condition)) return status;
+      }
+      if (STATUS_CONDITIONS[condition]) return condition;
+      return 'Pending';
+    }
+
+    function getDefaultConditionForStatus(status) {
+      const list = STATUS_CONDITIONS[status];
+      return (list && list[0]) ? list[0] : 'Belum Dikerjakan';
+    }
+
+    function getItemCondition(item) {
+      if (item && item.statusDetail) return item.statusDetail;
+      return getDefaultConditionForStatus(item?.status || 'Pending');
+    }
+
+    function buildConditionOptionsHtml(selectedCondition) {
+      return Object.entries(STATUS_CONDITIONS).map(([group, list]) => `
+        <optgroup label="${group}">
+          ${list.map(cond => `<option value="${esc(cond)}" ${selectedCondition === cond ? 'selected' : ''}>${esc(cond)}</option>`).join('')}
+        </optgroup>
+      `).join('');
+    }
 
     let events = [];
     let masterCrew = [];
@@ -2068,9 +2119,7 @@
                       <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-1.5 flex-wrap">
                           <select id="inlineItemStatus_${item.id}" class="inline-status-select ${badgeCls}">
-                            <option value="Pending" ${item.status === 'Pending' ? 'selected' : ''}>Pending</option>
-                            <option value="On Progress" ${item.status === 'On Progress' ? 'selected' : ''}>On Progress</option>
-                            <option value="Done" ${item.status === 'Done' ? 'selected' : ''}>Done</option>
+                            ${buildConditionOptionsHtml(getItemCondition(item))}
                           </select>
                           ${isAdmin() ? `
                             <select id="inlineItemPic_${item.id}" class="bg-black/50 border border-white/15 rounded-full px-2.5 py-1 text-[10px] font-semibold text-zinc-200 focus:outline-none focus:border-orange-500">
@@ -2101,14 +2150,12 @@
                       ${item.pic ? `<div class="inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 rounded-full bg-white/5 text-[9.5px] font-semibold text-zinc-300"><i data-lucide="user" class="w-2.5 h-2.5 text-orange-400"></i>${esc(item.pic)}</div>` : ''}
                     </div>
                     ${isDesktopMode() ? `
-                      <select onchange="setItemStatusDirect('${cat.id}', '${item.id}', this.value)" class="shrink-0 inline-status-select ${badgeCls}">
-                        <option value="Pending" ${item.status === 'Pending' ? 'selected' : ''}>Pending</option>
-                        <option value="On Progress" ${item.status === 'On Progress' ? 'selected' : ''}>On Progress</option>
-                        <option value="Done" ${item.status === 'Done' ? 'selected' : ''}>Done</option>
+                      <select onchange="setItemConditionDirect('${cat.id}', '${item.id}', this.value)" class="shrink-0 inline-status-select ${badgeCls}">
+                        ${buildConditionOptionsHtml(getItemCondition(item))}
                       </select>
                     ` : `
-                      <button onclick="cycleItemStatus('${cat.id}', '${item.id}')" title="Ketuk untuk ganti status" class="shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold active:scale-95 transition ${badgeCls}">
-                        ${esc(item.status)}
+                      <button onclick="openItemModal('${cat.id}', '${item.id}')" title="Ketuk untuk ubah kondisi" class="shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold active:scale-95 transition ${badgeCls} text-right max-w-[140px] truncate">
+                        ${esc(getItemCondition(item))}
                       </button>
                     `}
                   </div>
@@ -2264,7 +2311,7 @@
           lines.push(`*${cat.name}*`);
           cat.items.forEach(item => {
             const picTxt = item.pic ? ` — ${item.pic}` : '';
-            lines.push(`• [${item.status}] ${item.title}${picTxt}`);
+            lines.push(`• [${item.status} - ${getItemCondition(item)}] ${item.title}${picTxt}`);
             if (item.remarks) {
               lines.push(`  Catatan: ${item.remarks}`);
             }
@@ -2729,7 +2776,11 @@
       document.getElementById('itemCatIdOriginalInput').value = catId || (ev.categories[0]?.id || '');
       catSel.value = catId || (ev.categories[0]?.id || '');
       document.getElementById('itemTitleInput').value = item ? item.title : '';
-      document.getElementById('itemStatusSelect').value = item ? item.status : 'Pending';
+      const stSel = document.getElementById('itemStatusSelect');
+      const condVal = item ? getItemCondition(item) : 'Belum Dikerjakan';
+      stSel.innerHTML = buildConditionOptionsHtml(condVal);
+      stSel.value = condVal;
+      updateModalAutoStatusBadge();
       picSel.value = item ? (item.pic || '') : '';
       document.getElementById('itemRemarksInput').value = item ? (item.remarks || '') : '';
 
@@ -2753,7 +2804,9 @@
         const origCat = ev.categories.find(c => c.id === origCatId);
         const item = origCat?.items.find(i => i.id === itemId);
         if (!item) return;
-        item.status = document.getElementById('itemStatusSelect').value;
+        const selectedCond = document.getElementById('itemStatusSelect').value;
+        item.statusDetail = selectedCond;
+        item.status = getStatusFromCondition(selectedCond);
         item.remarks = document.getElementById('itemRemarksInput').value.trim();
         if (isAdmin()) {
           item.title = document.getElementById('itemTitleInput').value.trim();
@@ -2771,7 +2824,8 @@
         tCat.items.push({
           id: uid('i'),
           title: document.getElementById('itemTitleInput').value.trim(),
-          status: document.getElementById('itemStatusSelect').value,
+          statusDetail: document.getElementById('itemStatusSelect').value,
+          status: getStatusFromCondition(document.getElementById('itemStatusSelect').value),
           pic: document.getElementById('itemPicSelect').value,
           remarks: document.getElementById('itemRemarksInput').value.trim()
         });
@@ -2875,15 +2929,26 @@
 
 
     // ==================== INLINE EDITING HANDLERS (DESKTOP) ====================
-    function setItemStatusDirect(catId, itemId, newStatus) {
+    function updateModalAutoStatusBadge() {
+      const sel = document.getElementById('itemStatusSelect');
+      const badge = document.getElementById('itemAutoStatusBadge');
+      if (!sel || !badge) return;
+      const autoStatus = getStatusFromCondition(sel.value);
+      const cls = autoStatus === 'Done' ? 'badge-done' : (autoStatus === 'On Progress' ? 'badge-progress' : 'badge-pending');
+      badge.className = `${cls} px-2 py-0.5 rounded-full text-[9.5px] font-bold`;
+      badge.textContent = autoStatus;
+    }
+
+    function setItemConditionDirect(catId, itemId, newCondition) {
       const ev = getActiveEvent();
       const cat = ev?.categories.find(c => c.id === catId);
       const item = cat?.items.find(i => i.id === itemId);
       if (!item) return;
-      item.status = newStatus;
+      item.statusDetail = newCondition;
+      item.status = getStatusFromCondition(newCondition);
       saveEvents();
       renderAll();
-      showToast(`Status diubah ke ${newStatus}`);
+      showToast(`${item.status}: ${newCondition}`);
     }
 
     function addInlineItem(catId = '') {
@@ -2961,7 +3026,10 @@
         if (tVal) item.title = tVal;
       }
       if (remEl) item.remarks = remEl.value.trim();
-      if (stEl) item.status = stEl.value;
+      if (stEl) {
+        item.statusDetail = stEl.value;
+        item.status = getStatusFromCondition(stEl.value);
+      }
       if (isAdmin() && picEl) item.pic = picEl.value;
       editingInlineItem = null;
       saveEvents();
