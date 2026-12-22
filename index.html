@@ -23,6 +23,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <!-- SortableJS for Drag & Drop (Touch + Desktop) -->
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
 
   <style>
     :root {
@@ -155,10 +157,17 @@
     }
 
     body.desktop-view .categories-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      align-items: start;
+      display: block;
+      column-count: 2;
+      column-gap: 14px;
+    }
+    body.desktop-view .categories-grid > .category-card {
+      break-inside: avoid;
+      -webkit-column-break-inside: avoid;
+      page-break-inside: avoid;
+      margin-bottom: 14px;
+      display: inline-block;
+      width: 100%;
     }
 
     /* Status Badges */
@@ -437,6 +446,25 @@
       border-radius: 14px;
     }
 
+
+    /* ==================== DRAG & DROP (SORTABLEJS) ==================== */
+    .sortable-ghost {
+      opacity: 0.35;
+      border: 1px dashed rgba(249, 115, 22, 0.7) !important;
+      background: rgba(249, 115, 22, 0.08) !important;
+    }
+    .sortable-chosen {
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.85);
+    }
+    .cat-drag-handle,
+    .item-drag-handle {
+      touch-action: none;
+      cursor: grab;
+    }
+    .cat-drag-handle:active,
+    .item-drag-handle:active {
+      cursor: grabbing;
+    }
   </style>
 </head>
 <body class="h-[100dvh] w-full bg-[#070709] text-white overflow-hidden">
@@ -1309,7 +1337,15 @@
             <p id="dcvEventSubtitle" class="text-[10.5px] text-zinc-400 truncate max-w-[220px]"></p>
           </div>
         </div>
-        <button onclick="closeModal('dresscodeViewModal')" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-zinc-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button onclick="copyDresscode()" title="Copy Dresscode" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 text-zinc-200 flex items-center justify-center transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          </button>
+          <button onclick="shareDresscodeWA()" title="Share ke WhatsApp" class="w-8 h-8 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 flex items-center justify-center transition">
+            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+          </button>
+          <button onclick="closeModal('dresscodeViewModal')" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-zinc-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
       </div>
       <div id="dcvBody" class="p-4 rounded-2xl bg-black/35 border border-white/10 text-[12.5px] text-zinc-200 whitespace-pre-line leading-relaxed min-h-[84px]"></div>
       <div class="mt-3 flex items-center gap-2">
@@ -1846,6 +1882,15 @@
       }[m]));
     }
 
+    function linkify(str) {
+      const safe = esc(str);
+      const urlRegex = /(https?:\/\/[^\s<]+|www\.[^\s<]+|\b[a-zA-Z0-9-]+\.(?:com|id|co\.id|net|org|io|app|me|link|info|xyz|gg|us|google)(?:\/[^\s<]*)?)/gi;
+      return safe.replace(urlRegex, (url) => {
+        const href = /^https?:\/\//i.test(url) ? url : `https://${url}`;
+        return `<a href="${href}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-orange-400 underline underline-offset-2 hover:text-orange-300 break-all">${url}</a>`;
+      });
+    }
+
     function uid(prefix = 'id') {
       return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
     }
@@ -1861,6 +1906,45 @@
       if (!s) return '-';
       if (!e || s === e) return formatDate(s);
       return `${formatDate(s)} - ${formatDate(e)}`;
+    }
+
+    function formatShortDateRange(s, e) {
+      if (!s) return '-';
+      const dtS = new Date(s + 'T00:00:00');
+      if (isNaN(dtS)) return s;
+      const monS = dtS.toLocaleDateString('id-ID', { month: 'short' });
+      const yrS = String(dtS.getFullYear()).slice(-2);
+      const dayS = dtS.getDate();
+
+      if (!e || s === e) {
+        return `${dayS} ${monS} ${yrS}`;
+      }
+      const dtE = new Date(e + 'T00:00:00');
+      if (isNaN(dtE)) return `${dayS} ${monS} ${yrS}`;
+      const monE = dtE.toLocaleDateString('id-ID', { month: 'short' });
+      const yrE = String(dtE.getFullYear()).slice(-2);
+      const dayE = dtE.getDate();
+
+      if (dtS.getFullYear() === dtE.getFullYear() && dtS.getMonth() === dtE.getMonth()) {
+        return `${dayS}-${dayE} ${monS} ${yrS}`;
+      }
+      if (dtS.getFullYear() === dtE.getFullYear()) {
+        return `${dayS} ${monS} - ${dayE} ${monE} ${yrE}`;
+      }
+      return `${dayS} ${monS} ${yrS} - ${dayE} ${monE} ${yrE}`;
+    }
+
+    function formatDateWithDay(d) {
+      if (!d) return '-';
+      const dt = new Date(d + 'T00:00:00');
+      if (isNaN(dt)) return d;
+      return dt.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function formatDateRangeWithDay(s, e) {
+      if (!s) return '-';
+      if (!e || s === e) return formatDateWithDay(s);
+      return `${formatDateWithDay(s)} - ${formatDateWithDay(e)}`;
     }
 
     function getActiveEvent() {
@@ -2051,7 +2135,7 @@
         backupSec.classList.remove('hidden');
       } else {
         dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        label.textContent = 'Guest';
+        label.textContent = 'Crew';
         heroActions.classList.add('hidden');
         filterToggle.classList.add('hidden');
         eventListFilter = 'progress';
@@ -2062,7 +2146,7 @@
       const dsLabel = document.getElementById('dsRoleLabel');
       const dsQuick = document.getElementById('dsQuickActions');
       if (dsDot) dsDot.className = isAdmin() ? 'w-2 h-2 rounded-full bg-amber-300' : 'w-2 h-2 rounded-full bg-emerald-300';
-      if (dsLabel) dsLabel.textContent = isAdmin() ? 'Admin' : 'Guest';
+      if (dsLabel) dsLabel.textContent = isAdmin() ? 'Admin' : 'Crew';
       if (dsQuick) dsQuick.classList.toggle('hidden', !isAdmin());
     }
 
@@ -2385,7 +2469,12 @@
 
       const st = calcStats((ev.categories || []).flatMap(c => c.items || []));
       document.getElementById('clEventName').textContent = ev.name;
-      document.getElementById('clEventDetails').textContent = `${formatDateRange(ev.startDate, ev.endDate)} • ${ev.location}`;
+      const clShortParts = [
+        formatShortDateRange(ev.startDate, ev.endDate),
+        ev.client ? ev.client : null,
+        ev.location ? ev.location : null
+      ].filter(Boolean);
+      document.getElementById('clEventDetails').textContent = clShortParts.join(' • ');
       document.getElementById('clPercentText').textContent = `${st.pct}%`;
       document.getElementById('clStatAll').textContent = st.total;
       document.getElementById('clStatPending').textContent = st.pending;
@@ -2428,13 +2517,14 @@
         </div>
       ` : '';
 
+      const isFiltered = (statusFilter !== 'All' || picFilter !== 'All');
       let cardsHtml = '';
       (ev.categories || []).forEach(cat => {
         const filteredItems = (cat.items || []).filter(item =>
           (statusFilter === 'All' || item.status === statusFilter) &&
           (picFilter === 'All' || getItemPics(item).includes(picFilter))
         );
-        if (filteredItems.length === 0 && (statusFilter !== 'All' || picFilter !== 'All')) return;
+        if (filteredItems.length === 0 && isFiltered) return;
 
         const cSt = calcStats(cat.items || []);
         const doneW = cSt.total ? (cSt.done / cSt.total) * 100 : 0;
@@ -2442,7 +2532,7 @@
         const pendW = cSt.total ? (cSt.pending / cSt.total) * 100 : 0;
 
         cardsHtml += `
-          <div class="dark-surface-card rounded-[24px] overflow-hidden">
+          <div class="dark-surface-card rounded-[24px] overflow-hidden category-card" data-cat-id="${cat.id}">
             <div class="px-4 pt-3.5 pb-2.5 border-b border-white/5">
               ${(isDesktopMode() && isAdmin() && editingInlineCat === cat.id) ? `
                 <div class="flex items-center gap-1.5" onfocusout="handleInlineCatBlur(event, '${cat.id}')">
@@ -2456,7 +2546,14 @@
                 </div>
               ` : `
                 <div class="flex items-center justify-between gap-2">
-                  <h4 ${isDesktopMode() && isAdmin() ? `onclick="startInlineCat('${cat.id}')" title="Klik untuk edit nama kategori"` : ''} class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#f97316] truncate ${isDesktopMode() && isAdmin() ? 'cursor-pointer hover:text-orange-300 transition' : ''}">${esc(cat.name)}</h4>
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    ${isAdmin() ? `
+                      <span class="cat-drag-handle text-zinc-500 hover:text-orange-400 shrink-0 -ml-1 p-0.5 transition" title="Geser untuk urutkan kategori">
+                        <i data-lucide="grip-vertical" class="w-4 h-4"></i>
+                      </span>
+                    ` : ''}
+                    <h4 ${isDesktopMode() && isAdmin() ? `onclick="startInlineCat('${cat.id}')" title="Klik untuk edit nama kategori"` : ''} class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#f97316] truncate ${isDesktopMode() && isAdmin() ? 'cursor-pointer hover:text-orange-300 transition' : ''}">${esc(cat.name)}</h4>
+                  </div>
                   <div class="flex items-center gap-1.5 shrink-0">
                     <span class="text-[11px] font-bold text-emerald-400 mr-0.5">${cSt.pct}%</span>
                     ${isAdmin() ? `
@@ -2477,14 +2574,14 @@
               </div>
             </div>
 
-            <div class="divide-y divide-white/5">
-              ${filteredItems.length === 0 ? `<div class="px-4 py-3 text-[11px] text-zinc-500">Belum ada item di kategori ini.</div>` : ''}
+            <div class="divide-y divide-white/5 sortable-items-list min-h-[12px]" data-cat-id="${cat.id}">
+              ${filteredItems.length === 0 ? `<div class="px-4 py-3 text-[11px] text-zinc-500 empty-cat-msg">Belum ada item di kategori ini.</div>` : ''}
               ${filteredItems.map(item => {
                 const badgeCls = item.status === 'Done' ? 'badge-done' : (item.status === 'On Progress' ? 'badge-progress' : 'badge-pending');
                 const isEditingHere = isDesktopMode() && editingInlineItem && editingInlineItem.catId === cat.id && editingInlineItem.itemId === item.id;
                 if (isEditingHere) {
                   return `
-                    <div class="px-3.5 py-3 inline-edit-active m-1.5 border space-y-2" onfocusout="handleInlineItemBlur(event, '${cat.id}', '${item.id}')">
+                    <div class="px-3.5 py-3 inline-edit-active m-1.5 border space-y-2" data-item-id="${item.id}" onfocusout="handleInlineItemBlur(event, '${cat.id}', '${item.id}')">
                       ${isAdmin() ? `
                         <input id="inlineItemTitle_${item.id}" value="${esc(item.title)}" placeholder="Nama tugas..." onkeydown="if(event.key==='Enter')saveInlineItem('${cat.id}','${item.id}');if(event.key==='Escape')cancelInlineItem();" class="w-full bg-black/50 border border-white/15 rounded-lg px-2.5 py-1.5 text-[12.5px] font-semibold text-white focus:outline-none focus:border-orange-500" />
                       ` : `<div class="text-[12.5px] font-semibold text-white px-1">${esc(item.title)}</div>`}
@@ -2518,7 +2615,12 @@
                   `;
                 }
                 return `
-                  <div class="px-4 py-3 flex items-start justify-between gap-3 hover:bg-white/[0.02] transition">
+                  <div class="px-4 py-3 flex items-start justify-between gap-2.5 hover:bg-white/[0.02] transition sortable-item-row" data-item-id="${item.id}">
+                    ${(isAdmin() && !isFiltered) ? `
+                      <span class="item-drag-handle text-zinc-600 hover:text-orange-400 shrink-0 -ml-1.5 mt-0.5 p-0.5 transition" title="Geser untuk urutkan atau pindah kategori">
+                        <i data-lucide="grip-vertical" class="w-3.5 h-3.5"></i>
+                      </span>
+                    ` : ''}
                     <div onclick="${isDesktopMode() ? `startInlineItem('${cat.id}', '${item.id}')` : `openItemModal('${cat.id}', '${item.id}')`}" class="min-w-0 flex-1 cursor-pointer">
                       <div class="text-[13px] font-semibold ${item.status === 'Done' ? 'text-zinc-400 line-through' : 'text-white'}">${esc(item.title)}</div>
                       ${item.remarks ? `<div class="text-[11px] text-zinc-400 mt-0.5 leading-snug whitespace-pre-line">${esc(item.remarks)}</div>` : (isDesktopMode() ? `<div class="text-[10.5px] text-zinc-600 italic mt-0.5">Klik untuk tambah catatan...</div>` : '')}
@@ -2543,10 +2645,92 @@
 
       catsCont.innerHTML = `
         ${adminActionsHtml}
-        <div class="categories-grid">
+        <div id="sortableCategoriesGrid" class="categories-grid">
           ${cardsHtml || `<div class="dark-surface-card rounded-[24px] p-6 text-center text-xs text-zinc-400">Tidak ada item yang cocok dengan filter.</div>`}
         </div>
       `;
+
+      // Inisialisasi Drag & Drop khusus Admin
+      if (isAdmin()) {
+        initChecklistSortable(isFiltered);
+      }
+    }
+
+    let catSortableInstance = null;
+    let itemSortableInstances = [];
+
+    function initChecklistSortable(isFiltered) {
+      if (typeof Sortable === 'undefined') return;
+
+      // Bersihkan instance lama agar tidak menumpuk saat re-render
+      if (catSortableInstance) {
+        catSortableInstance.destroy();
+        catSortableInstance = null;
+      }
+      itemSortableInstances.forEach(inst => inst.destroy());
+      itemSortableInstances = [];
+
+      // 1. Sortable untuk Kategori
+      const catGrid = document.getElementById('sortableCategoriesGrid');
+      if (catGrid) {
+        catSortableInstance = new Sortable(catGrid, {
+          handle: '.cat-drag-handle',
+          animation: 180,
+          ghostClass: 'sortable-ghost',
+          chosenClass: 'sortable-chosen',
+          draggable: '.category-card',
+          onEnd: () => {
+            const ev = getActiveEvent();
+            if (!ev) return;
+            const newOrderIds = Array.from(catGrid.querySelectorAll(':scope > .category-card'))
+              .map(el => el.getAttribute('data-cat-id'));
+            const catMap = new Map((ev.categories || []).map(c => [c.id, c]));
+            ev.categories = newOrderIds.map(id => catMap.get(id)).filter(Boolean);
+            saveEvents();
+            renderDesktopRightPanel();
+            showToast('Urutan kategori disimpan');
+          }
+        });
+      }
+
+      // 2. Sortable untuk Item (bisa urutkan & pindah antar kategori)
+      if (!isFiltered) {
+        document.querySelectorAll('.sortable-items-list').forEach(listEl => {
+          const inst = new Sortable(listEl, {
+            group: 'shared-items',
+            handle: '.item-drag-handle',
+            animation: 150,
+            ghostClass: 'sortable-ghost',
+            chosenClass: 'sortable-chosen',
+            draggable: '.sortable-item-row',
+            onEnd: () => {
+              const ev = getActiveEvent();
+              if (!ev) return;
+
+              // Kumpulkan semua item berdasarkan ID agar bisa dipindah antar kategori
+              const allItemsMap = new Map();
+              (ev.categories || []).forEach(c => {
+                (c.items || []).forEach(i => allItemsMap.set(i.id, i));
+              });
+
+              // Susun ulang items di setiap kategori sesuai posisi DOM terbaru
+              document.querySelectorAll('.sortable-items-list').forEach(container => {
+                const cId = container.getAttribute('data-cat-id');
+                const cat = ev.categories.find(c => c.id === cId);
+                if (!cat) return;
+                const orderedIds = Array.from(container.querySelectorAll(':scope > .sortable-item-row'))
+                  .map(el => el.getAttribute('data-item-id'));
+                cat.items = orderedIds.map(id => allItemsMap.get(id)).filter(Boolean);
+              });
+
+              saveEvents();
+              renderAll();
+              showToast('Urutan item disimpan');
+            }
+          });
+          itemSortableInstances.push(inst);
+        });
+      }
     }
 
     function cycleItemStatus(catId, itemId) {
@@ -2868,7 +3052,7 @@
               ` : ''}
             </div>
           </div>
-          <p class="text-[12px] text-zinc-300 mt-2 whitespace-pre-line leading-relaxed">${esc(n.summary)}</p>
+          <p class="text-[12px] text-zinc-300 mt-2 whitespace-pre-line leading-relaxed">${linkify(n.summary)}</p>
         </div>
       `).join('');
       if (window.lucide) lucide.createIcons();
@@ -3112,7 +3296,7 @@
 
       const infoRows = [
         { label: 'Client / Instansi', val: ev.client || '-' },
-        { label: 'Tanggal', val: formatDateRange(ev.startDate, ev.endDate) },
+        { label: 'Tanggal', val: formatDateRangeWithDay(ev.startDate, ev.endDate) },
         { label: 'Lokasi', val: ev.location || '-' },
         ev.clientPic ? { label: 'Kontak PIC Klien', val: ev.clientPic } : null,
         ev.pax ? { label: 'Jumlah Pax Peserta', val: ev.pax } : null,
@@ -3258,7 +3442,7 @@
                 ${baju ? `<div class="flex justify-between gap-2 text-[12px]"><span class="text-zinc-400">Baju</span><span class="text-white font-semibold text-right">${esc(baju)}</span></div>` : ''}
                 ${celana ? `<div class="flex justify-between gap-2 text-[12px]"><span class="text-zinc-400">Celana</span><span class="text-white font-semibold text-right">${esc(celana)}</span></div>` : ''}
                 ${kerudung ? `<div class="flex justify-between gap-2 text-[12px]"><span class="text-zinc-400">Kerudung</span><span class="text-white font-semibold text-right">${esc(kerudung)}</span></div>` : ''}
-                ${notes ? `<div class="pt-1 border-t border-white/5 text-[11.5px] text-zinc-300 whitespace-pre-line">${esc(notes)}</div>` : ''}
+                ${notes ? `<div class="pt-1 border-t border-white/5 text-[11.5px] text-zinc-300 whitespace-pre-line">${linkify(notes)}</div>` : ''}
                 ${(!baju && !celana && !kerudung && !notes) ? `<div class="text-[11px] text-zinc-500 italic">Belum diatur</div>` : ''}
               </div>
             `;
@@ -3266,7 +3450,7 @@
         }
         body.className = 'p-3 rounded-2xl bg-black/35 border border-white/10 max-h-[55dvh] overflow-y-auto';
       } else if (ev.dresscode && ev.dresscode.trim()) {
-        body.textContent = ev.dresscode;
+        body.innerHTML = linkify(ev.dresscode);
         body.className = 'p-4 rounded-2xl bg-black/35 border border-white/10 text-[12.5px] text-zinc-200 whitespace-pre-line leading-relaxed min-h-[84px]';
       } else {
         body.textContent = 'Belum ada keterangan dresscode untuk event ini.';
@@ -3274,6 +3458,63 @@
       }
       document.getElementById('dcvEditBtn').classList.toggle('hidden', !isAdmin());
       openModal('dresscodeViewModal');
+    }
+
+    function formatDresscodeShareText(ev) {
+      if (!ev) return '';
+      const dayCount = getEventDayCount(ev);
+      const lines = [`*DRESSCODE — ${ev.name}*`, ''];
+
+      if (Array.isArray(ev.dresscodeDays) && ev.dresscodeDays.length > 0) {
+        let hasAny = false;
+        ev.dresscodeDays.slice(0, dayCount).forEach((d, idx) => {
+          const baju = resolveDresscodeFieldVal(d, 'baju');
+          const celana = resolveDresscodeFieldVal(d, 'celana');
+          const kerudung = resolveDresscodeFieldVal(d, 'kerudung');
+          const notes = (d.notes || '').trim();
+          if (!baju && !celana && !kerudung && !notes) return;
+          hasAny = true;
+          if (dayCount > 1) lines.push(`*${getEventDayLabel(ev, idx)}*`);
+          if (baju) lines.push(`• Baju: ${baju}`);
+          if (celana) lines.push(`• Celana: ${celana}`);
+          if (kerudung) lines.push(`• Kerudung: ${kerudung}`);
+          if (notes) lines.push(`• Catatan: ${notes}`);
+          lines.push('');
+        });
+        if (!hasAny) return `Dresscode ${ev.name}\nBelum ada keterangan dresscode.`;
+      } else if (ev.dresscode && ev.dresscode.trim()) {
+        lines.push(ev.dresscode.trim());
+      } else {
+        return `Dresscode ${ev.name}\nBelum ada keterangan dresscode.`;
+      }
+      return lines.join('\n').trim();
+    }
+
+    function copyDresscode() {
+      const ev = getActiveEvent();
+      if (!ev) return;
+      const text = formatDresscodeShareText(ev);
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Dresscode disalin');
+      } catch (e) {
+        showToast('Gagal menyalin teks');
+      }
+    }
+
+    function shareDresscodeWA() {
+      const ev = getActiveEvent();
+      if (!ev) return;
+      const text = formatDresscodeShareText(ev);
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
     }
 
     function selectDresscodeChip(dayIdx, field, val) {
