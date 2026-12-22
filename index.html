@@ -319,6 +319,99 @@
     }
 
 
+    /* ==================== CHECKLIST SCROLL-RESPONSIVE HEADER ==================== */
+    #checklistHeaderWrap {
+      transition: padding-bottom 0.25s ease;
+    }
+    #checklistHeroCard {
+      transition: padding 0.25s ease, border-radius 0.25s ease;
+    }
+    #checklistHeroStatsRow {
+      max-height: 120px;
+      opacity: 1;
+      margin-top: 1rem;
+      overflow: hidden;
+      transition: max-height 0.25s ease, opacity 0.2s ease, margin-top 0.25s ease;
+    }
+    #clProgressRingWrap {
+      transition: width 0.25s ease, height 0.25s ease;
+    }
+    #clPercentText {
+      transition: font-size 0.25s ease;
+    }
+    #checklistQuickBar .qb-icon {
+      max-height: 36px;
+      opacity: 1;
+      overflow: hidden;
+      transition: max-height 0.22s ease, opacity 0.18s ease, margin-bottom 0.22s ease;
+    }
+    #checklistQuickBar button {
+      transition: padding 0.22s ease, gap 0.22s ease;
+    }
+
+    /* Collapsed state when scrolling down */
+    #tabChecklist.is-scrolled #checklistHeaderWrap {
+      padding-bottom: 0.5rem;
+    }
+    #tabChecklist.is-scrolled #checklistHeroCard {
+      padding: 0.75rem 1rem;
+      border-radius: 20px;
+    }
+    #tabChecklist.is-scrolled #checklistHeroStatsRow {
+      max-height: 0;
+      opacity: 0;
+      margin-top: 0;
+    }
+    #tabChecklist.is-scrolled #clProgressRingWrap {
+      width: 52px;
+      height: 52px;
+    }
+    #tabChecklist.is-scrolled #clPercentText {
+      font-size: 12px;
+    }
+    #tabChecklist.is-scrolled #clEventName {
+      font-size: 15px;
+    }
+    #tabChecklist.is-scrolled #checklistQuickBar .qb-icon {
+      max-height: 0;
+      opacity: 0;
+      margin-bottom: 0;
+    }
+    #tabChecklist.is-scrolled #checklistQuickBar button {
+      padding-top: 0.45rem;
+      padding-bottom: 0.45rem;
+      gap: 0;
+    }
+
+    /* ==================== CHIPS: MULTI-PIC & DRESSCODE ==================== */
+    .chip-btn {
+      padding: 6px 11px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: #d4d4d8;
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+    .chip-btn:hover {
+      background: rgba(255, 255, 255, 0.10);
+      color: #ffffff;
+    }
+    .chip-btn.active {
+      background: rgba(249, 115, 22, 0.22);
+      border-color: #f97316;
+      color: #fed7aa;
+      box-shadow: 0 0 10px rgba(249, 115, 22, 0.22);
+    }
+    .chip-btn.active-purple {
+      background: rgba(168, 85, 247, 0.24);
+      border-color: #a855f7;
+      color: #e9d5ff;
+      box-shadow: 0 0 10px rgba(168, 85, 247, 0.22);
+    }
+
     /* ==================== DESKTOP INLINE EDITING ==================== */
     .inline-status-select {
       appearance: none;
@@ -395,38 +488,35 @@
         </button>
       </div>
 
-      <!-- Step 2: Admin 4-Digit PIN Numpad -->
+      <!-- Step 2: Admin 4-Digit PIN (System Numeric Keyboard) -->
       <div id="loginPinStep" class="w-full flex flex-col items-center hidden">
         <button onclick="backToProfiles()" class="mb-4 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 text-[11px] font-semibold text-zinc-200 flex items-center gap-1 transition">
           <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
           <span>Ganti Profil</span>
         </button>
         <p class="text-[15px] font-bold text-white mb-1">Masukkan PIN Admin</p>
-        <p id="pinErrorMsg" class="text-[11px] text-zinc-400 h-4 mb-4">Masukkan 4 angka PIN</p>
+        <p id="pinErrorMsg" class="text-[11px] text-zinc-400 h-4 mb-5">Ketik 4 angka PIN</p>
 
-        <div id="pinDotsContainer" class="flex items-center justify-center gap-4 mb-7">
-          <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-white/40"></span>
-          <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-white/40"></span>
-          <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-white/40"></span>
-          <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-white/40"></span>
+        <div id="pinDotsContainer" onclick="document.getElementById('adminPinInput').focus()" class="flex items-center justify-center gap-4 mb-6 cursor-text">
+          <span class="pin-dot w-4 h-4 rounded-full border-2 border-white/40"></span>
+          <span class="pin-dot w-4 h-4 rounded-full border-2 border-white/40"></span>
+          <span class="pin-dot w-4 h-4 rounded-full border-2 border-white/40"></span>
+          <span class="pin-dot w-4 h-4 rounded-full border-2 border-white/40"></span>
         </div>
 
-        <div class="grid grid-cols-3 gap-3 w-full max-w-[260px]">
-          <button type="button" onclick="pressPinDigit('1')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 text-xl font-bold text-white active:scale-95 transition">1</button>
-          <button type="button" onclick="pressPinDigit('2')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 text-xl font-bold text-white active:scale-95 transition">2</button>
-          <button type="button" onclick="pressPinDigit('3')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 text-xl font-bold text-white active:scale-95 transition">3</button>
-          <button type="button" onclick="pressPinDigit('4')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 text-xl font-bold text-white active:scale-95 transition">4</button>
-          <button type="button" onclick="pressPinDigit('5')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 text-xl font-bold text-white active:scale-95 transition">5</button>
-          <button type="button" onclick="pressPinDigit('6')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 text-xl font-bold text-white active:scale-95 transition">6</button>
-          <button type="button" onclick="pressPinDigit('7')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 text-xl font-bold text-white active:scale-95 transition">7</button>
-          <button type="button" onclick="pressPinDigit('8')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 text-xl font-bold text-white active:scale-95 transition">8</button>
-          <button type="button" onclick="pressPinDigit('9')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 text-xl font-bold text-white active:scale-95 transition">9</button>
-          <div></div>
-          <button type="button" onclick="pressPinDigit('0')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 text-xl font-bold text-white active:scale-95 transition">0</button>
-          <button type="button" onclick="backspacePin()" class="h-14 rounded-2xl bg-white/5 hover:bg-white/15 flex items-center justify-center text-white active:scale-95 transition">
-            <i data-lucide="delete" class="w-5 h-5"></i>
-          </button>
-        </div>
+        <input
+          id="adminPinInput"
+          type="password"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          maxlength="4"
+          autocomplete="one-time-code"
+          placeholder="••••"
+          oninput="handlePinInput(this)"
+          onkeydown="if(event.key==='Enter') verifyEnteredPin()"
+          class="w-40 text-center tracking-[0.6em] text-xl font-black bg-white/10 border border-white/20 rounded-2xl px-4 py-3 text-white placeholder:text-white/25 focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition"
+        />
+        <p class="text-[10.5px] text-zinc-400 mt-3">Ketuk kolom di atas untuk membuka keyboard angka</p>
       </div>
     </div>
   </div>
@@ -583,19 +673,19 @@
 
     <!-- ==================== TAB 2: CHECKLIST ==================== -->
     <section id="tabChecklist" class="flex-1 min-h-0 flex flex-col hidden">
-      <div class="shrink-0 px-4 pb-3 space-y-2.5">
+      <div id="checklistHeaderWrap" class="shrink-0 px-4 pb-3 space-y-2.5">
         <div id="checklistHeroCard" class="hero-orange-card rounded-[28px] p-5 text-white">
           <div class="flex items-center justify-between gap-3">
-            <div onclick="openEventSwitcherModal()" class="min-w-0 flex-1 cursor-pointer active:opacity-80 transition">
+            <div onclick="openEventDetailModal()" class="min-w-0 flex-1 cursor-pointer active:opacity-80 transition">
               <div class="flex items-center gap-1.5">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-white/80">Active Event</span>
                 <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-white/80"></i>
               </div>
-              <h2 id="clEventName" class="text-[19px] leading-snug font-black text-white truncate mt-0.5">Pilih Event</h2>
+              <h2 id="clEventName" class="text-[19px] leading-snug font-black text-white truncate mt-0.5 transition-all">Pilih Event</h2>
               <p id="clEventDetails" class="text-[11px] font-medium text-white/85 truncate mt-0.5">-</p>
             </div>
 
-            <div class="relative w-[76px] h-[76px] shrink-0 flex items-center justify-center">
+            <div id="clProgressRingWrap" class="relative w-[76px] h-[76px] shrink-0 flex items-center justify-center">
               <svg class="w-full h-full -rotate-90" viewBox="0 0 80 80">
                 <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="8"></circle>
                 <circle id="clProgressCircle" cx="40" cy="40" r="32" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="201.06" style="transition: stroke-dashoffset 0.4s ease;"></circle>
@@ -604,7 +694,7 @@
             </div>
           </div>
 
-          <div class="mt-4 flex items-stretch gap-2">
+          <div id="checklistHeroStatsRow" class="mt-4 flex items-stretch gap-2">
             <div class="flex-1 grid grid-cols-4 gap-1.5 bg-black/15 rounded-2xl p-2 text-center">
               <div>
                 <div id="clStatAll" class="text-[14px] font-black leading-tight text-white">0</div>
@@ -635,6 +725,34 @@
               </button>
             </div>
           </div>
+        </div>
+
+        <!-- 4 Kolom Akses Cepat: Crew - Rundown - Dresscode - Meeting -->
+        <div id="checklistQuickBar" class="grid grid-cols-4 gap-2">
+          <button onclick="openChecklistCrewModal()" class="dark-surface-card rounded-2xl py-2.5 px-2 flex flex-col items-center justify-center gap-1 hover:border-orange-500/40 active:scale-95 transition">
+            <div class="qb-icon w-8 h-8 rounded-xl bg-orange-500/15 border border-orange-500/25 flex items-center justify-center text-orange-400">
+              <i data-lucide="users" class="w-4 h-4"></i>
+            </div>
+            <span class="text-[10.5px] font-bold text-white leading-none">Crew</span>
+          </button>
+          <button onclick="openChecklistRundown()" class="dark-surface-card rounded-2xl py-2.5 px-2 flex flex-col items-center justify-center gap-1 hover:border-orange-500/40 active:scale-95 transition">
+            <div class="qb-icon w-8 h-8 rounded-xl bg-blue-500/15 border border-blue-500/25 flex items-center justify-center text-blue-400">
+              <i data-lucide="file-text" class="w-4 h-4"></i>
+            </div>
+            <span class="text-[10.5px] font-bold text-white leading-none">Rundown</span>
+          </button>
+          <button onclick="openChecklistDresscodeModal()" class="dark-surface-card rounded-2xl py-2.5 px-2 flex flex-col items-center justify-center gap-1 hover:border-orange-500/40 active:scale-95 transition">
+            <div class="qb-icon w-8 h-8 rounded-xl bg-purple-500/15 border border-purple-500/25 flex items-center justify-center text-purple-400">
+              <i data-lucide="shirt" class="w-4 h-4"></i>
+            </div>
+            <span class="text-[10.5px] font-bold text-white leading-none">Dresscode</span>
+          </button>
+          <button onclick="openActiveEventMeetings()" class="dark-surface-card rounded-2xl py-2.5 px-2 flex flex-col items-center justify-center gap-1 hover:border-orange-500/40 active:scale-95 transition">
+            <div class="qb-icon w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-400">
+              <i data-lucide="video" class="w-4 h-4"></i>
+            </div>
+            <span class="text-[10.5px] font-bold text-white leading-none">Meeting</span>
+          </button>
         </div>
 
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
@@ -816,6 +934,10 @@
           <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Nama Event</label>
           <input id="evNameInput" required placeholder="Contoh: ICAN 2027 Award Night" class="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500" />
         </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Client / Instansi <span class="text-orange-400">*</span></label>
+          <input id="evClientInput" required placeholder="Contoh: PT / Instansi" class="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500" />
+        </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Tanggal Mulai</label>
@@ -829,6 +951,43 @@
         <div>
           <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Lokasi</label>
           <input id="evLocationInput" required placeholder="Contoh: Ballroom Hotel Tentrem" class="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500" />
+        </div>
+
+        <!-- Optional Details -->
+        <div class="pt-2 border-t border-white/10 space-y-2.5">
+          <div class="text-[10.5px] font-bold uppercase tracking-wider text-orange-400">Detail Tambahan (Opsional)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Jumlah Pax Peserta</label>
+              <input id="evPaxInput" placeholder="Contoh: 250 Pax" class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-orange-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Jam Acara / Showtime</label>
+              <input id="evShowtimeInput" placeholder="Contoh: 18.00 - 22.00" class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-orange-500" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Waktu Loading In</label>
+              <input id="evLoadingInInput" placeholder="Contoh: H-1, 22.00 WIB" class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-orange-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Waktu Loading Out</label>
+              <input id="evLoadingOutInput" placeholder="Contoh: 23.30 WIB" class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-orange-500" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Kontak PIC Klien</label>
+            <input id="evClientPicInput" placeholder="Nama / No. WA" class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-orange-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Link Rundown (Google Drive)</label>
+            <input id="evRundownUrlInput" type="url" placeholder="https://drive.google.com/..." class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-orange-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Catatan Khusus / Tema</label>
+            <textarea id="evNotesInput" rows="2" placeholder="Contoh: VIP di baris depan, parkir panitia di basement..." class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-orange-500"></textarea>
+          </div>
         </div>
         <div class="flex items-center gap-2 pt-2">
           <button type="button" id="evDeleteBtn" onclick="deleteActiveEditingEvent()" class="hidden px-4 py-2.5 rounded-xl bg-red-500/15 text-red-400 text-xs font-bold border border-red-500/25">Hapus</button>
@@ -907,8 +1066,11 @@
         </div>
 
         <div id="itemPicWrap">
-          <label class="block text-[11px] font-semibold text-zinc-400 mb-1">PIC</label>
-          <select id="itemPicSelect" class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500"></select>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-[11px] font-semibold text-zinc-400">PIC (Bisa pilih lebih dari 1)</label>
+            <span id="itemPicCountLabel" class="text-[10px] font-bold text-orange-400">0 dipilih</span>
+          </div>
+          <div id="itemPicChips" class="flex flex-wrap gap-1.5 p-2.5 rounded-xl bg-black/40 border border-white/10 min-h-[44px]"></div>
         </div>
 
         <div>
@@ -935,7 +1097,13 @@
         <button onclick="closeModal('assignCrewModal')" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-zinc-400"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <div id="assignCrewList" class="flex-1 overflow-y-auto space-y-2 pr-1"></div>
-      <button onclick="saveAssignedCrew()" class="mt-4 w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white text-sm font-bold transition">Simpan Penugasan Crew</button>
+      <div class="mt-4 flex items-center gap-2">
+        <button type="button" onclick="openEditDresscodeModal(assignTargetEventId)" class="px-3.5 py-2.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/35 text-purple-300 text-xs font-bold flex items-center gap-1.5 shrink-0 transition">
+          <i data-lucide="shirt" class="w-3.5 h-3.5"></i>
+          <span>Dresscode</span>
+        </button>
+        <button onclick="saveAssignedCrew()" class="flex-1 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white text-sm font-bold transition">Simpan Penugasan Crew</button>
+      </div>
     </div>
   </div>
 
@@ -955,6 +1123,10 @@
         <div>
           <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Role Default</label>
           <select id="mcRoleSelect" class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500"></select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Nomor HP / WhatsApp</label>
+          <input id="mcPhoneInput" type="tel" placeholder="Contoh: 081234567890" class="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500" />
         </div>
         <div class="flex items-center gap-2 pt-2">
           <button type="button" id="mcDeleteBtn" onclick="deleteMasterCrewFromModal()" class="hidden px-4 py-2.5 rounded-xl bg-red-500/15 text-red-400 text-xs font-bold border border-red-500/25">Hapus</button>
@@ -1091,6 +1263,95 @@
     </div>
   </div>
 
+  <!-- Event Detail Popup Modal -->
+  <div id="eventDetailModal" class="fixed inset-0 z-40 modal-backdrop hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md bg-[#141418] border border-white/10 rounded-t-[28px] sm:rounded-[28px] p-5 safe-bottom max-h-[88dvh] flex flex-col">
+      <div class="flex items-start justify-between gap-2 mb-3">
+        <div class="min-w-0">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-orange-400">Detail Event</span>
+          <h3 id="edName" class="text-[17px] leading-snug font-black text-white mt-0.5">-</h3>
+          <p id="edClient" class="text-[11.5px] font-semibold text-zinc-300 mt-0.5"></p>
+        </div>
+        <button onclick="closeModal('eventDetailModal')" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-zinc-400 shrink-0"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="eventDetailBody" class="flex-1 overflow-y-auto space-y-3 pr-1"></div>
+      <div id="eventDetailFooter" class="mt-4 flex items-center gap-2"></div>
+    </div>
+  </div>
+
+  <!-- Checklist Crew Popup Modal -->
+  <div id="checklistCrewModal" class="fixed inset-0 z-40 modal-backdrop hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md bg-[#141418] border border-white/10 rounded-t-[28px] sm:rounded-[28px] p-5 safe-bottom max-h-[82dvh] flex flex-col">
+      <div class="flex items-center justify-between mb-3">
+        <div class="min-w-0">
+          <h3 class="text-base font-bold text-white">Crew Bertugas</h3>
+          <p id="ccEventSubtitle" class="text-[11px] text-orange-400 font-medium truncate"></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="ccEditBtn" onclick="closeModal('checklistCrewModal');openAssignCrewModal(activeEventId);" class="h-8 px-3 rounded-full bg-orange-500 text-white text-[11px] font-bold">Atur</button>
+          <button onclick="closeModal('checklistCrewModal')" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-zinc-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+      <div id="ccCrewList" class="flex-1 overflow-y-auto space-y-2 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- Dresscode View Popup Modal -->
+  <div id="dresscodeViewModal" class="fixed inset-0 z-40 modal-backdrop hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md bg-[#141418] border border-white/10 rounded-t-[28px] sm:rounded-[28px] p-5 safe-bottom">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-300">
+            <i data-lucide="shirt" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Dresscode</h3>
+            <p id="dcvEventSubtitle" class="text-[10.5px] text-zinc-400 truncate max-w-[220px]"></p>
+          </div>
+        </div>
+        <button onclick="closeModal('dresscodeViewModal')" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-zinc-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="dcvBody" class="p-4 rounded-2xl bg-black/35 border border-white/10 text-[12.5px] text-zinc-200 whitespace-pre-line leading-relaxed min-h-[84px]"></div>
+      <div class="mt-3 flex items-center gap-2">
+        <button id="dcvEditBtn" onclick="closeModal('dresscodeViewModal');openEditDresscodeModal(activeEventId);" class="flex-1 py-2.5 rounded-xl bg-purple-500 hover:bg-purple-400 text-white text-xs font-bold transition">Edit Dresscode</button>
+        <button onclick="closeModal('dresscodeViewModal')" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 text-xs font-bold transition">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dresscode Edit Modal -->
+  <div id="dresscodeEditModal" class="fixed inset-0 z-50 modal-backdrop hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md bg-[#141418] border border-white/10 rounded-t-[28px] sm:rounded-[28px] p-5 safe-bottom max-h-[90dvh] flex flex-col">
+      <div class="flex items-center justify-between mb-3 shrink-0">
+        <div>
+          <h3 class="text-base font-bold text-white">Atur Detail Dresscode</h3>
+          <p id="dcEditSubtitle" class="text-[10.5px] text-purple-300 font-medium truncate max-w-[260px]"></p>
+        </div>
+        <button onclick="closeModal('dresscodeEditModal')" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-zinc-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form onsubmit="submitDresscodeForm(event)" class="flex-1 min-h-0 flex flex-col gap-3">
+        <input type="hidden" id="dcEventIdInput" />
+        <div id="dcDaysContainer" class="flex-1 overflow-y-auto space-y-3 pr-0.5"></div>
+        <button type="submit" class="shrink-0 w-full py-2.5 rounded-xl bg-purple-500 hover:bg-purple-400 text-white text-sm font-bold transition">Simpan Dresscode</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Rundown Not Available Popup Modal -->
+  <div id="rundownEmptyModal" class="fixed inset-0 z-40 modal-backdrop hidden flex items-center justify-center p-4">
+    <div class="w-full max-w-xs bg-[#141418] border border-white/10 rounded-[24px] p-5 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 mx-auto mb-3">
+        <i data-lucide="file-x" class="w-6 h-6"></i>
+      </div>
+      <h3 class="text-[15px] font-bold text-white">Belum ada rundown</h3>
+      <p class="text-[11.5px] text-zinc-400 mt-1">Link Google Drive rundown untuk event ini belum ditambahkan.</p>
+      <div class="mt-4 flex items-center gap-2">
+        <button id="reAddBtn" onclick="closeModal('rundownEmptyModal');openEventModal(activeEventId);" class="flex-1 py-2 rounded-xl bg-orange-500 hover:bg-orange-400 text-white text-xs font-bold transition">Isi Link</button>
+        <button onclick="closeModal('rundownEmptyModal')" class="flex-1 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold transition">Tutup</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-zinc-900 border border-orange-500/40 text-xs font-semibold text-white shadow-xl opacity-0 pointer-events-none transition-all duration-200"></div>
 
@@ -1218,6 +1479,97 @@
         'Lunas'
       ]
     };
+
+    const DRESSCODE_PRESETS = {
+      baju: [
+        'Korsa Hitam', 'Korsa Navy', 'Korsa Krem',
+        'Kemeja Putih', 'Kemeja Hitam',
+        'Kaos Kuning', 'Kaos Ungu', 'Kaos Biru', 'Kaos Hijau'
+      ],
+      celana: ['Celana Hitam', 'Celana Krem', 'Jeans Biru'],
+      kerudung: ['Kerudung Hitam', 'Kerudung Putih', 'Kerudung Krem', 'Kerudung Navy']
+    };
+
+    function formatWaNumber(phone) {
+      if (!phone) return '';
+      let digits = String(phone).replace(/[^0-9]/g, '');
+      if (!digits) return '';
+      if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+      else if (digits.startsWith('8')) digits = '62' + digits;
+      return digits;
+    }
+
+    function getCrewPhone(crewObj) {
+      if (!crewObj) return '';
+      const mc = masterCrew.find(m => m.id === crewObj.crewId || m.name === crewObj.name);
+      return (mc && mc.phone) ? mc.phone : (crewObj.phone || '');
+    }
+
+    function getItemPics(item) {
+      if (!item) return [];
+      if (Array.isArray(item.pics)) return item.pics.filter(Boolean);
+      if (typeof item.pic === 'string' && item.pic.trim()) return [item.pic.trim()];
+      return [];
+    }
+
+    function getItemPicsText(item) {
+      return getItemPics(item).join(', ');
+    }
+
+    function getEventDayCount(ev) {
+      if (!ev || !ev.startDate || !ev.endDate) return 1;
+      const s = new Date(ev.startDate + 'T00:00:00');
+      const e = new Date(ev.endDate + 'T00:00:00');
+      if (isNaN(s) || isNaN(e) || e < s) return 1;
+      const diff = Math.round((e - s) / 86400000) + 1;
+      return Math.max(1, Math.min(diff, 14));
+    }
+
+    function getEventDayLabel(ev, dayIdx) {
+      if (!ev || !ev.startDate) return `Day ${dayIdx + 1}`;
+      const d = new Date(ev.startDate + 'T00:00:00');
+      if (isNaN(d)) return `Day ${dayIdx + 1}`;
+      d.setDate(d.getDate() + dayIdx);
+      const tgl = d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+      return `Day ${dayIdx + 1} (${tgl})`;
+    }
+
+    function createEmptyDresscodeDay() {
+      return {
+        baju: '', bajuCustom: '',
+        celana: '', celanaCustom: '',
+        kerudung: '', kerudungCustom: '',
+        notes: ''
+      };
+    }
+
+    let modalSelectedPics = [];
+    let dcDraftDays = [];
+
+    function renderItemPicChips(ev) {
+      const wrap = document.getElementById('itemPicChips');
+      const lbl = document.getElementById('itemPicCountLabel');
+      if (!wrap) return;
+      if (lbl) lbl.textContent = `${modalSelectedPics.length} dipilih`;
+      const crew = ev?.crew || [];
+      if (crew.length === 0) {
+        wrap.innerHTML = `<span class="text-[11px] text-zinc-500 italic">Belum ada crew ditugaskan di event ini.</span>`;
+        return;
+      }
+      wrap.innerHTML = crew.map(c => {
+        const active = modalSelectedPics.includes(c.name);
+        return `<button type="button" onclick="toggleModalPic('${esc(c.name)}')" class="chip-btn ${active ? 'active' : ''}">${esc(c.name)}</button>`;
+      }).join('');
+    }
+
+    function toggleModalPic(name) {
+      if (modalSelectedPics.includes(name)) {
+        modalSelectedPics = modalSelectedPics.filter(p => p !== name);
+      } else {
+        modalSelectedPics.push(name);
+      }
+      renderItemPicChips(getActiveEvent());
+    }
 
     function getStatusFromCondition(condition) {
       for (const [status, list] of Object.entries(STATUS_CONDITIONS)) {
@@ -1608,16 +1960,24 @@
         showToast('Masuk sebagai Guest (Crew Mode)');
       } else {
         enteredPin = '';
+        const pinInput = document.getElementById('adminPinInput');
+        if (pinInput) pinInput.value = '';
         updatePinDots();
-        document.getElementById('pinErrorMsg').textContent = 'Masukkan 4 angka PIN';
-        document.getElementById('pinErrorMsg').className = 'text-[11px] text-zinc-400 h-4 mb-4';
+        const msg = document.getElementById('pinErrorMsg');
+        msg.textContent = 'Ketik 4 angka PIN';
+        msg.className = 'text-[11px] text-zinc-400 h-4 mb-5';
         document.getElementById('loginProfileStep').classList.add('hidden');
         document.getElementById('loginPinStep').classList.remove('hidden');
+        setTimeout(() => {
+          if (pinInput) pinInput.focus();
+        }, 80);
       }
     }
 
     function backToProfiles() {
       enteredPin = '';
+      const pinInput = document.getElementById('adminPinInput');
+      if (pinInput) pinInput.value = '';
       updatePinDots();
       document.getElementById('loginPinStep').classList.add('hidden');
       document.getElementById('loginProfileStep').classList.remove('hidden');
@@ -1629,36 +1989,43 @@
       });
     }
 
-    function pressPinDigit(d) {
-      if (enteredPin.length >= 4) return;
-      enteredPin += d;
+    function handlePinInput(el) {
+      const cleaned = el.value.replace(/[^0-9]/g, '').slice(0, 4);
+      if (el.value !== cleaned) el.value = cleaned;
+      enteredPin = cleaned;
       updatePinDots();
       if (enteredPin.length === 4) {
-        if (enteredPin === ADMIN_PIN) {
-          userRole = 'admin';
-          localStorage.setItem(STORAGE_ROLE, 'admin');
-          setTimeout(() => {
-            hideLoginScreen();
-            showToast('Selamat datang, Admin!');
-          }, 120);
-        } else {
-          const cont = document.getElementById('pinDotsContainer');
-          const msg = document.getElementById('pinErrorMsg');
-          msg.textContent = 'PIN salah, coba lagi';
-          msg.className = 'text-[11px] text-red-400 h-4 mb-4 font-semibold';
-          cont.classList.add('shake');
-          setTimeout(() => {
-            cont.classList.remove('shake');
-            enteredPin = '';
-            updatePinDots();
-          }, 380);
-        }
+        verifyEnteredPin();
       }
     }
 
-    function backspacePin() {
-      enteredPin = enteredPin.slice(0, -1);
-      updatePinDots();
+    function verifyEnteredPin() {
+      if (enteredPin === ADMIN_PIN) {
+        userRole = 'admin';
+        localStorage.setItem(STORAGE_ROLE, 'admin');
+        const pinInput = document.getElementById('adminPinInput');
+        if (pinInput) pinInput.blur();
+        setTimeout(() => {
+          hideLoginScreen();
+          showToast('Selamat datang, Admin!');
+        }, 120);
+      } else {
+        const cont = document.getElementById('pinDotsContainer');
+        const msg = document.getElementById('pinErrorMsg');
+        const pinInput = document.getElementById('adminPinInput');
+        msg.textContent = 'PIN salah, coba lagi';
+        msg.className = 'text-[11px] text-red-400 h-4 mb-5 font-semibold';
+        cont.classList.add('shake');
+        setTimeout(() => {
+          cont.classList.remove('shake');
+          enteredPin = '';
+          if (pinInput) {
+            pinInput.value = '';
+            pinInput.focus();
+          }
+          updatePinDots();
+        }, 380);
+      }
     }
 
     function logout() {
@@ -1734,6 +2101,12 @@
         const dsNav = document.getElementById('dsNav' + cap);
         if (dsNav) dsNav.classList.toggle('active', t === tab);
       });
+      if (tab === 'checklist') {
+        const tabSec = document.getElementById('tabChecklist');
+        const scroller = document.getElementById('categoriesContainer');
+        if (tabSec) tabSec.classList.remove('is-scrolled');
+        if (scroller) scroller.scrollTop = 0;
+      }
       renderAll();
     }
 
@@ -1772,7 +2145,7 @@
           return `
             <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <div class="text-[12px] font-semibold text-white truncate">${esc(cat.name)}</div>
+                <div class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#f97316] truncate">${esc(cat.name)}</div>
                 <div class="text-[10px] text-zinc-400">${cSt.done} / ${cSt.total} Done</div>
               </div>
               <span class="text-[12px] font-black ${cSt.pct === 100 ? 'text-emerald-400' : 'text-orange-400'} shrink-0">${cSt.pct}%</span>
@@ -2059,7 +2432,7 @@
       (ev.categories || []).forEach(cat => {
         const filteredItems = (cat.items || []).filter(item =>
           (statusFilter === 'All' || item.status === statusFilter) &&
-          (picFilter === 'All' || item.pic === picFilter)
+          (picFilter === 'All' || getItemPics(item).includes(picFilter))
         );
         if (filteredItems.length === 0 && (statusFilter !== 'All' || picFilter !== 'All')) return;
 
@@ -2083,7 +2456,7 @@
                 </div>
               ` : `
                 <div class="flex items-center justify-between gap-2">
-                  <h4 ${isDesktopMode() && isAdmin() ? `onclick="startInlineCat('${cat.id}')" title="Klik untuk edit nama kategori"` : ''} class="text-[13.5px] font-bold text-white truncate ${isDesktopMode() && isAdmin() ? 'cursor-pointer hover:text-orange-300 transition' : ''}">${esc(cat.name)}</h4>
+                  <h4 ${isDesktopMode() && isAdmin() ? `onclick="startInlineCat('${cat.id}')" title="Klik untuk edit nama kategori"` : ''} class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#f97316] truncate ${isDesktopMode() && isAdmin() ? 'cursor-pointer hover:text-orange-300 transition' : ''}">${esc(cat.name)}</h4>
                   <div class="flex items-center gap-1.5 shrink-0">
                     <span class="text-[11px] font-bold text-emerald-400 mr-0.5">${cSt.pct}%</span>
                     ${isAdmin() ? `
@@ -2122,10 +2495,12 @@
                             ${buildConditionOptionsHtml(getItemCondition(item))}
                           </select>
                           ${isAdmin() ? `
-                            <select id="inlineItemPic_${item.id}" class="bg-black/50 border border-white/15 rounded-full px-2.5 py-1 text-[10px] font-semibold text-zinc-200 focus:outline-none focus:border-orange-500">
-                              <option value="">-- PIC --</option>
-                              ${(ev.crew || []).map(c => `<option value="${esc(c.name)}" ${item.pic === c.name ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}
-                            </select>
+                            <div id="inlineItemPics_${item.id}" class="flex flex-wrap items-center gap-1">
+                              ${(ev.crew || []).map(c => {
+                                const active = getItemPics(item).includes(c.name);
+                                return `<button type="button" data-pic-name="${esc(c.name)}" onmousedown="event.preventDefault();this.classList.toggle('active')" class="chip-btn !py-0.5 !px-2 !text-[10px] ${active ? 'active' : ''}">${esc(c.name)}</button>`;
+                              }).join('')}
+                            </div>
                           ` : ''}
                         </div>
                         <div class="flex items-center gap-1 shrink-0">
@@ -2146,8 +2521,8 @@
                   <div class="px-4 py-3 flex items-start justify-between gap-3 hover:bg-white/[0.02] transition">
                     <div onclick="${isDesktopMode() ? `startInlineItem('${cat.id}', '${item.id}')` : `openItemModal('${cat.id}', '${item.id}')`}" class="min-w-0 flex-1 cursor-pointer">
                       <div class="text-[13px] font-semibold ${item.status === 'Done' ? 'text-zinc-400 line-through' : 'text-white'}">${esc(item.title)}</div>
-                      ${item.remarks ? `<div class="text-[11px] text-zinc-400 mt-0.5 leading-snug">${esc(item.remarks)}</div>` : (isDesktopMode() ? `<div class="text-[10.5px] text-zinc-600 italic mt-0.5">Klik untuk tambah catatan...</div>` : '')}
-                      ${item.pic ? `<div class="inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 rounded-full bg-white/5 text-[9.5px] font-semibold text-zinc-300"><i data-lucide="user" class="w-2.5 h-2.5 text-orange-400"></i>${esc(item.pic)}</div>` : ''}
+                      ${item.remarks ? `<div class="text-[11px] text-zinc-400 mt-0.5 leading-snug whitespace-pre-line">${esc(item.remarks)}</div>` : (isDesktopMode() ? `<div class="text-[10.5px] text-zinc-600 italic mt-0.5">Klik untuk tambah catatan...</div>` : '')}
+                      ${getItemPics(item).length > 0 ? `<div class="flex flex-wrap items-center gap-1 mt-1.5">${getItemPics(item).map(p => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/5 text-[9.5px] font-semibold text-zinc-300"><i data-lucide="user" class="w-2.5 h-2.5 text-orange-400"></i>${esc(p)}</span>`).join('')}</div>` : ''}
                     </div>
                     ${isDesktopMode() ? `
                       <select onchange="setItemConditionDirect('${cat.id}', '${item.id}', this.value)" class="shrink-0 inline-status-select ${badgeCls}">
@@ -2310,7 +2685,7 @@
         unfinishedCats.forEach(cat => {
           lines.push(`*${cat.name}*`);
           cat.items.forEach(item => {
-            const picTxt = item.pic ? ` — ${item.pic}` : '';
+            const picTxt = getItemPics(item).length > 0 ? ` — ${getItemPicsText(item)}` : '';
             lines.push(`• [${item.status} - ${getItemCondition(item)}] ${item.title}${picTxt}`);
             if (item.remarks) {
               lines.push(`  Catatan: ${item.remarks}`);
@@ -2557,7 +2932,7 @@
               <div class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-black text-white shrink-0" style="background:${mc.color || '#ff6b00'}">${esc(mc.name[0])}</div>
               <div class="min-w-0">
                 <div class="text-[13px] font-bold text-white truncate">${esc(mc.name)}</div>
-                <div class="text-[10.5px] text-zinc-400 truncate">${esc(mc.defaultRole)}</div>
+                <div class="text-[10.5px] text-zinc-400 truncate">${esc(mc.defaultRole)}${mc.phone ? ` • ${esc(mc.phone)}` : ''}</div>
               </div>
             </div>
             <button onclick="openMasterCrewModal('${mc.id}')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 text-[10.5px] font-semibold text-zinc-300">Edit</button>
@@ -2570,11 +2945,10 @@
 
       document.getElementById('crewEventsContainer').innerHTML = events.filter(e => !e.archived).map(ev => {
         const crewList = ev.crew || [];
-        const isOpen = expandedCrewAccordionKey === ev.id;
-        const visibleCrew = isOpen ? crewList : crewList.slice(0, 8);
+        const visibleCrew = crewList.slice(0, 8);
         const hiddenCount = Math.max(0, crewList.length - 8);
         return `
-          <div onclick="toggleCrewAccordion('${ev.id}')" class="cursor-pointer dark-surface-card rounded-[24px] p-4 hover:border-orange-500/30 transition">
+          <div onclick="openChecklistCrewModal('${ev.id}')" class="cursor-pointer dark-surface-card rounded-[24px] p-4 hover:border-orange-500/30 active:scale-[0.99] transition">
             <div class="flex items-start justify-between gap-2 mb-3">
               <div class="min-w-0">
                 <h4 class="text-[14px] font-bold text-white truncate">${esc(ev.name)}</h4>
@@ -2582,7 +2956,7 @@
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 ${isAdmin() ? `<button onclick="event.stopPropagation();openAssignCrewModal('${ev.id}')" class="shrink-0 h-8 px-3 rounded-full bg-orange-500/20 hover:bg-orange-500/30 border border-orange-500/30 text-orange-300 text-[10.5px] font-bold">Atur Crew</button>` : ''}
-                <i data-lucide="chevron-down" class="w-4 h-4 text-zinc-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}"></i>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-400"></i>
               </div>
             </div>
             <div class="flex flex-wrap gap-1.5">
@@ -2594,7 +2968,7 @@
                   <span class="text-[10px] text-orange-300">• ${esc(c.role)}</span>
                 </div>
               `).join('')}
-              ${(!isOpen && hiddenCount > 0) ? `
+              ${hiddenCount > 0 ? `
                 <div class="inline-flex items-center px-2.5 py-1 rounded-full bg-orange-500/15 border border-orange-500/30 text-[10.5px] font-bold text-orange-300">
                   +${hiddenCount} lainnya
                 </div>
@@ -2645,7 +3019,7 @@
         const mc = masterCrew.find(x => x.id === row.getAttribute('data-mc-id'));
         const selVal = row.querySelector('.mc-role-sel').value;
         const customVal = row.querySelector('.mc-role-custom').value.trim();
-        newCrew.push({ crewId: mc.id, name: mc.name, role: selVal === '__custom__' ? (customVal || 'Crew') : selVal, color: mc.color });
+        newCrew.push({ crewId: mc.id, name: mc.name, role: selVal === '__custom__' ? (customVal || 'Crew') : selVal, color: mc.color, phone: mc.phone || '' });
       });
       ev.crew = newCrew;
       saveEvents();
@@ -2662,6 +3036,14 @@
       document.getElementById('evStartInput').value = ev ? ev.startDate : new Date().toISOString().slice(0, 10);
       document.getElementById('evEndInput').value = ev ? ev.endDate : new Date().toISOString().slice(0, 10);
       document.getElementById('evLocationInput').value = ev ? ev.location : '';
+      document.getElementById('evPaxInput').value = ev ? (ev.pax || '') : '';
+      document.getElementById('evLoadingInInput').value = ev ? (ev.loadingIn || '') : '';
+      document.getElementById('evClientInput').value = ev ? (ev.client || '') : '';
+      document.getElementById('evClientPicInput').value = ev ? (ev.clientPic || '') : '';
+      document.getElementById('evShowtimeInput').value = ev ? (ev.showtime || '') : '';
+      document.getElementById('evLoadingOutInput').value = ev ? (ev.loadingOut || '') : '';
+      document.getElementById('evRundownUrlInput').value = ev ? (ev.rundownUrl || '') : '';
+      document.getElementById('evNotesInput').value = ev ? (ev.notes || '') : '';
       document.getElementById('evDeleteBtn').classList.toggle('hidden', !ev);
       openModal('eventModal');
     }
@@ -2673,7 +3055,15 @@
         name: document.getElementById('evNameInput').value.trim(),
         startDate: document.getElementById('evStartInput').value,
         endDate: document.getElementById('evEndInput').value,
-        location: document.getElementById('evLocationInput').value.trim()
+        location: document.getElementById('evLocationInput').value.trim(),
+        pax: document.getElementById('evPaxInput').value.trim(),
+        loadingIn: document.getElementById('evLoadingInInput').value.trim(),
+        client: document.getElementById('evClientInput').value.trim(),
+        clientPic: document.getElementById('evClientPicInput').value.trim(),
+        showtime: document.getElementById('evShowtimeInput').value.trim(),
+        loadingOut: document.getElementById('evLoadingOutInput').value.trim(),
+        rundownUrl: document.getElementById('evRundownUrlInput').value.trim(),
+        notes: document.getElementById('evNotesInput').value.trim()
       };
       if (id) {
         const ev = events.find(x => x.id === id);
@@ -2705,6 +3095,285 @@
       closeModal('eventModal');
       renderAll();
       showToast('Event dihapus');
+    }
+
+    function openEventDetailModal() {
+      const ev = getActiveEvent();
+      if (!ev) return;
+      const st = getEventStats(ev);
+      const doneW = st.total ? (st.done / st.total) * 100 : 0;
+      const progW = st.total ? (st.progress / st.total) * 100 : 0;
+      const pendW = st.total ? (st.pending / st.total) * 100 : 0;
+      const crewList = ev.crew || [];
+
+      document.getElementById('edName').textContent = ev.name;
+      const edClientEl = document.getElementById('edClient');
+      if (edClientEl) edClientEl.textContent = ev.client ? `Client: ${ev.client}` : 'Client: -';
+
+      const infoRows = [
+        { label: 'Client / Instansi', val: ev.client || '-' },
+        { label: 'Tanggal', val: formatDateRange(ev.startDate, ev.endDate) },
+        { label: 'Lokasi', val: ev.location || '-' },
+        ev.clientPic ? { label: 'Kontak PIC Klien', val: ev.clientPic } : null,
+        ev.pax ? { label: 'Jumlah Pax Peserta', val: ev.pax } : null,
+        ev.loadingIn ? { label: 'Waktu Loading In', val: ev.loadingIn } : null,
+        ev.showtime ? { label: 'Jam Acara / Showtime', val: ev.showtime } : null,
+        ev.loadingOut ? { label: 'Waktu Loading Out', val: ev.loadingOut } : null,
+        ev.notes ? { label: 'Catatan Khusus', val: ev.notes } : null
+      ].filter(Boolean);
+
+      document.getElementById('eventDetailBody').innerHTML = `
+        <div class="p-3.5 rounded-2xl bg-black/35 border border-white/10">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-bold text-zinc-300">Progress Keseluruhan</span>
+            <span class="text-[15px] font-black text-emerald-400">${st.pct}%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-zinc-800 overflow-hidden flex">
+            <div class="bar-done h-full transition-all" style="width:${doneW}%"></div>
+            <div class="bar-progress h-full transition-all" style="width:${progW}%"></div>
+            <div class="bar-pending h-full transition-all" style="width:${pendW}%"></div>
+          </div>
+          <div class="mt-2.5 flex items-center gap-1.5">
+            <span class="badge-done px-2 py-0.5 rounded-full text-[9.5px] font-bold">${st.done} Done</span>
+            <span class="badge-progress px-2 py-0.5 rounded-full text-[9.5px] font-bold">${st.progress} Progress</span>
+            <span class="badge-pending px-2 py-0.5 rounded-full text-[9.5px] font-bold">${st.pending} Pending</span>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-black/35 border border-white/10 space-y-2">
+          <div class="text-[11px] font-bold text-orange-400 uppercase tracking-wider">Informasi Event</div>
+          ${infoRows.map(r => `
+            <div class="flex items-start justify-between gap-3 text-[12px] border-b border-white/5 last:border-b-0 pb-1.5 last:pb-0">
+              <span class="text-zinc-400 shrink-0">${esc(r.label)}</span>
+              <span class="text-white font-semibold text-right">${esc(r.val)}</span>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-black/35 border border-white/10">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-bold text-orange-400 uppercase tracking-wider">Crew Bertugas (${crewList.length})</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${crewList.length === 0 ? `<span class="text-[11px] text-zinc-500 italic">Belum ada crew ditugaskan.</span>` : ''}
+            ${crewList.map(c => `
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 border border-white/10">
+                <span class="w-4 h-4 rounded-full text-[9px] font-bold text-white flex items-center justify-center" style="background:${c.color || '#ff6b00'}">${esc(c.name[0])}</span>
+                <span class="text-[11px] font-bold text-white">${esc(c.name)}</span>
+                <span class="text-[10px] text-orange-300">• ${esc(c.role)}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('eventDetailFooter').innerHTML = isAdmin()
+        ? `
+          <button onclick="closeModal('eventDetailModal');openEventModal('${ev.id}');" class="flex-1 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white text-xs font-bold transition">Edit Detail Event</button>
+          <button onclick="closeModal('eventDetailModal')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold transition">Tutup</button>
+        `
+        : `<button onclick="closeModal('eventDetailModal')" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold transition">Tutup</button>`;
+
+      openModal('eventDetailModal');
+    }
+
+    function openChecklistCrewModal(evId = '') {
+      const ev = evId ? events.find(e => e.id === evId) : getActiveEvent();
+      if (!ev) return;
+      const editBtn = document.getElementById('ccEditBtn');
+      editBtn.classList.toggle('hidden', !isAdmin());
+      editBtn.onclick = () => {
+        closeModal('checklistCrewModal');
+        openAssignCrewModal(ev.id);
+      };
+      document.getElementById('ccEventSubtitle').textContent = ev.name;
+      const crewList = ev.crew || [];
+      document.getElementById('ccCrewList').innerHTML = crewList.length === 0
+        ? `<div class="p-6 text-center text-xs text-zinc-400 bg-black/25 rounded-2xl">Belum ada crew ditugaskan untuk event ini.</div>`
+        : crewList.map(c => {
+          const rawPhone = getCrewPhone(c);
+          const waNum = formatWaNumber(rawPhone);
+          const msgBtn = waNum
+            ? `<a href="https://wa.me/${waNum}" target="_blank" rel="noopener noreferrer" class="shrink-0 h-8 px-3 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/35 text-emerald-300 text-[11px] font-bold flex items-center gap-1.5 transition"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i><span>Message</span></a>`
+            : `<button type="button" onclick="showToast('Nomor HP ${esc(c.name)} belum diisi di Master Crew')" class="shrink-0 h-8 px-3 rounded-full bg-white/5 border border-white/10 text-zinc-500 text-[11px] font-semibold flex items-center gap-1.5"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i><span>Message</span></button>`;
+          return `
+          <div class="p-3 rounded-2xl bg-black/35 border border-white/10 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-black text-white shrink-0" style="background:${c.color || '#ff6b00'}">${esc(c.name[0])}</div>
+              <div class="min-w-0">
+                <div class="text-[13px] font-bold text-white truncate">${esc(c.name)}</div>
+                <div class="text-[11px] text-orange-300 font-medium truncate">${esc(c.role)}</div>
+              </div>
+            </div>
+            ${msgBtn}
+          </div>
+        `;
+        }).join('');
+      openModal('checklistCrewModal');
+    }
+
+    function openChecklistRundown() {
+      const ev = getActiveEvent();
+      if (!ev) return;
+      if (ev.rundownUrl && ev.rundownUrl.trim()) {
+        window.open(ev.rundownUrl.trim(), '_blank', 'noopener,noreferrer');
+      } else {
+        document.getElementById('reAddBtn').classList.toggle('hidden', !isAdmin());
+        openModal('rundownEmptyModal');
+      }
+    }
+
+    function resolveDresscodeFieldVal(dayObj, field) {
+      if (!dayObj) return '';
+      const val = dayObj[field];
+      if (val === '__custom__') return (dayObj[field + 'Custom'] || '').trim();
+      return (val || '').trim();
+    }
+
+    function openChecklistDresscodeModal() {
+      const ev = getActiveEvent();
+      if (!ev) return;
+      document.getElementById('dcvEventSubtitle').textContent = ev.name;
+      const body = document.getElementById('dcvBody');
+      const dayCount = getEventDayCount(ev);
+
+      if (Array.isArray(ev.dresscodeDays) && ev.dresscodeDays.length > 0) {
+        const hasAny = ev.dresscodeDays.some(d =>
+          resolveDresscodeFieldVal(d, 'baju') ||
+          resolveDresscodeFieldVal(d, 'celana') ||
+          resolveDresscodeFieldVal(d, 'kerudung') ||
+          (d.notes || '').trim()
+        );
+        if (!hasAny) {
+          body.innerHTML = `<div class="text-[12px] text-zinc-500 italic text-center py-4">Belum ada keterangan dresscode untuk event ini.</div>`;
+        } else {
+          body.innerHTML = `<div class="space-y-2.5">${ev.dresscodeDays.slice(0, dayCount).map((d, idx) => {
+            const baju = resolveDresscodeFieldVal(d, 'baju');
+            const celana = resolveDresscodeFieldVal(d, 'celana');
+            const kerudung = resolveDresscodeFieldVal(d, 'kerudung');
+            const notes = (d.notes || '').trim();
+            return `
+              <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10 space-y-1.5">
+                ${dayCount > 1 ? `<div class="text-[11px] font-bold text-purple-300 uppercase tracking-wider">${esc(getEventDayLabel(ev, idx))}</div>` : ''}
+                ${baju ? `<div class="flex justify-between gap-2 text-[12px]"><span class="text-zinc-400">Baju</span><span class="text-white font-semibold text-right">${esc(baju)}</span></div>` : ''}
+                ${celana ? `<div class="flex justify-between gap-2 text-[12px]"><span class="text-zinc-400">Celana</span><span class="text-white font-semibold text-right">${esc(celana)}</span></div>` : ''}
+                ${kerudung ? `<div class="flex justify-between gap-2 text-[12px]"><span class="text-zinc-400">Kerudung</span><span class="text-white font-semibold text-right">${esc(kerudung)}</span></div>` : ''}
+                ${notes ? `<div class="pt-1 border-t border-white/5 text-[11.5px] text-zinc-300 whitespace-pre-line">${esc(notes)}</div>` : ''}
+                ${(!baju && !celana && !kerudung && !notes) ? `<div class="text-[11px] text-zinc-500 italic">Belum diatur</div>` : ''}
+              </div>
+            `;
+          }).join('')}</div>`;
+        }
+        body.className = 'p-3 rounded-2xl bg-black/35 border border-white/10 max-h-[55dvh] overflow-y-auto';
+      } else if (ev.dresscode && ev.dresscode.trim()) {
+        body.textContent = ev.dresscode;
+        body.className = 'p-4 rounded-2xl bg-black/35 border border-white/10 text-[12.5px] text-zinc-200 whitespace-pre-line leading-relaxed min-h-[84px]';
+      } else {
+        body.textContent = 'Belum ada keterangan dresscode untuk event ini.';
+        body.className = 'p-4 rounded-2xl bg-black/35 border border-white/10 text-[12px] text-zinc-500 italic leading-relaxed min-h-[84px] flex items-center justify-center text-center';
+      }
+      document.getElementById('dcvEditBtn').classList.toggle('hidden', !isAdmin());
+      openModal('dresscodeViewModal');
+    }
+
+    function selectDresscodeChip(dayIdx, field, val) {
+      if (!dcDraftDays[dayIdx]) return;
+      dcDraftDays[dayIdx][field] = (dcDraftDays[dayIdx][field] === val) ? '' : val;
+      renderDresscodeEditDays();
+    }
+
+    function updateDresscodeText(dayIdx, field, val) {
+      if (!dcDraftDays[dayIdx]) return;
+      dcDraftDays[dayIdx][field] = val;
+    }
+
+    function copyDresscodeFromDay1(dayIdx) {
+      if (!dcDraftDays[0] || !dcDraftDays[dayIdx]) return;
+      dcDraftDays[dayIdx] = { ...dcDraftDays[0] };
+      renderDresscodeEditDays();
+      showToast(`Day ${dayIdx + 1} disamakan dengan Day 1`);
+    }
+
+    function renderDresscodeEditDays() {
+      const evId = document.getElementById('dcEventIdInput').value;
+      const ev = events.find(e => e.id === evId);
+      const cont = document.getElementById('dcDaysContainer');
+      if (!cont || !ev) return;
+
+      const dayCount = dcDraftDays.length;
+      const renderGroup = (dayIdx, field, label, presets, placeholder) => {
+        const current = dcDraftDays[dayIdx][field] || '';
+        const customVal = dcDraftDays[dayIdx][field + 'Custom'] || '';
+        return `
+          <div>
+            <div class="text-[11px] font-semibold text-zinc-400 mb-1.5">${label}</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${presets.map(p => `<button type="button" onclick="selectDresscodeChip(${dayIdx}, '${field}', '${esc(p)}')" class="chip-btn ${current === p ? 'active-purple' : ''}">${esc(p)}</button>`).join('')}
+              <button type="button" onclick="selectDresscodeChip(${dayIdx}, '${field}', '__custom__')" class="chip-btn ${current === '__custom__' ? 'active-purple' : ''}">Lainnya...</button>
+            </div>
+            ${current === '__custom__' ? `
+              <input type="text" value="${esc(customVal)}" oninput="updateDresscodeText(${dayIdx}, '${field}Custom', this.value)" placeholder="${placeholder}" class="mt-2 w-full bg-black/50 border border-purple-500/40 rounded-xl px-3 py-2 text-[12px] text-white focus:outline-none focus:border-purple-400" />
+            ` : ''}
+          </div>
+        `;
+      };
+
+      cont.innerHTML = dcDraftDays.map((d, idx) => `
+        <div class="p-3.5 rounded-2xl bg-black/35 border border-white/10 space-y-3">
+          ${dayCount > 1 ? `
+            <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
+              <span class="text-[12px] font-bold text-purple-300">${esc(getEventDayLabel(ev, idx))}</span>
+              ${idx > 0 ? `<button type="button" onclick="copyDresscodeFromDay1(${idx})" class="px-2.5 py-1 rounded-full bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/30 text-[10px] font-bold text-purple-200 transition">Samakan Day 1</button>` : ''}
+            </div>
+          ` : ''}
+          ${renderGroup(idx, 'baju', 'Baju', DRESSCODE_PRESETS.baju, 'Tulis jenis/warna baju...')}
+          ${renderGroup(idx, 'celana', 'Celana', DRESSCODE_PRESETS.celana, 'Tulis jenis/warna celana...')}
+          ${renderGroup(idx, 'kerudung', 'Kerudung', DRESSCODE_PRESETS.kerudung, 'Tulis warna kerudung...')}
+          <div>
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Catatan Tambahan (Opsional)</label>
+            <textarea rows="2" oninput="updateDresscodeText(${idx}, 'notes', this.value)" placeholder="Contoh: Sepatu sneakers hitam, tamu batik modern..." class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2 text-[12px] text-white focus:outline-none focus:border-purple-500">${esc(d.notes || '')}</textarea>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openEditDresscodeModal(evId) {
+      const ev = events.find(e => e.id === evId);
+      if (!ev) return;
+      document.getElementById('dcEventIdInput').value = ev.id;
+      const sub = document.getElementById('dcEditSubtitle');
+      const dayCount = getEventDayCount(ev);
+      if (sub) sub.textContent = `${ev.name} • ${dayCount} Hari`;
+
+      const existing = Array.isArray(ev.dresscodeDays) ? ev.dresscodeDays : [];
+      dcDraftDays = [];
+      for (let i = 0; i < dayCount; i++) {
+        dcDraftDays.push(existing[i] ? { ...createEmptyDresscodeDay(), ...existing[i] } : createEmptyDresscodeDay());
+      }
+      renderDresscodeEditDays();
+      openModal('dresscodeEditModal');
+    }
+
+    function submitDresscodeForm(e) {
+      e.preventDefault();
+      const evId = document.getElementById('dcEventIdInput').value;
+      const ev = events.find(x => x.id === evId);
+      if (!ev) return;
+      ev.dresscodeDays = dcDraftDays.map(d => ({ ...d }));
+      ev.dresscode = ev.dresscodeDays.map((d, idx) => {
+        const parts = [
+          resolveDresscodeFieldVal(d, 'baju') ? `Baju: ${resolveDresscodeFieldVal(d, 'baju')}` : '',
+          resolveDresscodeFieldVal(d, 'celana') ? `Celana: ${resolveDresscodeFieldVal(d, 'celana')}` : '',
+          resolveDresscodeFieldVal(d, 'kerudung') ? `Kerudung: ${resolveDresscodeFieldVal(d, 'kerudung')}` : '',
+          (d.notes || '').trim()
+        ].filter(Boolean);
+        const prefix = ev.dresscodeDays.length > 1 ? `Day ${idx + 1}: ` : '';
+        return parts.length ? `${prefix}${parts.join(' | ')}` : '';
+      }).filter(Boolean).join('\n');
+      saveEvents();
+      closeModal('dresscodeEditModal');
+      renderAll();
+      showToast('Dresscode tersimpan');
     }
 
     function openEventSwitcherModal() {
@@ -2763,8 +3432,7 @@
       if (!ev) return;
       const catSel = document.getElementById('itemCatSelect');
       catSel.innerHTML = ev.categories.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
-      const picSel = document.getElementById('itemPicSelect');
-      picSel.innerHTML = `<option value="">-- Tanpa PIC --</option>` + (ev.crew || []).map(c => `<option value="${esc(c.name)}">${esc(c.name)} (${esc(c.role)})</option>`).join('');
+      modalSelectedPics = [];
 
       let item = null;
       if (itemId) {
@@ -2781,7 +3449,8 @@
       stSel.innerHTML = buildConditionOptionsHtml(condVal);
       stSel.value = condVal;
       updateModalAutoStatusBadge();
-      picSel.value = item ? (item.pic || '') : '';
+      modalSelectedPics = item ? [...getItemPics(item)] : [];
+      renderItemPicChips(ev);
       document.getElementById('itemRemarksInput').value = item ? (item.remarks || '') : '';
 
       document.getElementById('itemTitleInput').disabled = isGuest();
@@ -2810,7 +3479,8 @@
         item.remarks = document.getElementById('itemRemarksInput').value.trim();
         if (isAdmin()) {
           item.title = document.getElementById('itemTitleInput').value.trim();
-          item.pic = document.getElementById('itemPicSelect').value;
+          item.pics = [...modalSelectedPics];
+          item.pic = item.pics.join(', ');
           if (origCatId !== targetCatId) {
             origCat.items = origCat.items.filter(i => i.id !== itemId);
             const tCat = ev.categories.find(c => c.id === targetCatId);
@@ -2826,7 +3496,8 @@
           title: document.getElementById('itemTitleInput').value.trim(),
           statusDetail: document.getElementById('itemStatusSelect').value,
           status: getStatusFromCondition(document.getElementById('itemStatusSelect').value),
-          pic: document.getElementById('itemPicSelect').value,
+          pics: [...modalSelectedPics],
+          pic: modalSelectedPics.join(', '),
           remarks: document.getElementById('itemRemarksInput').value.trim()
         });
         showToast('Item ditambahkan');
@@ -2856,6 +3527,7 @@
       document.getElementById('mcIdInput').value = mc ? mc.id : '';
       document.getElementById('mcNameInput').value = mc ? mc.name : '';
       sel.value = mc && ROLE_PRESETS.includes(mc.defaultRole) ? mc.defaultRole : ROLE_PRESETS[0];
+      document.getElementById('mcPhoneInput').value = mc ? (mc.phone || '') : '';
       document.getElementById('mcDeleteBtn').classList.toggle('hidden', !mc);
       openModal('masterCrewModal');
     }
@@ -2865,12 +3537,13 @@
       const id = document.getElementById('mcIdInput').value;
       const name = document.getElementById('mcNameInput').value.trim();
       const defaultRole = document.getElementById('mcRoleSelect').value;
+      const phone = document.getElementById('mcPhoneInput').value.trim();
       if (id) {
         const mc = masterCrew.find(x => x.id === id);
-        if (mc) { mc.name = name; mc.defaultRole = defaultRole; }
+        if (mc) { mc.name = name; mc.defaultRole = defaultRole; mc.phone = phone; }
         showToast('Master crew diperbarui');
       } else {
-        masterCrew.push({ id: uid('mc'), name, defaultRole, color: AVATAR_COLORS[masterCrew.length % AVATAR_COLORS.length] });
+        masterCrew.push({ id: uid('mc'), name, defaultRole, phone, color: AVATAR_COLORS[masterCrew.length % AVATAR_COLORS.length] });
         showToast('Master crew ditambahkan');
       }
       saveMasterCrew();
@@ -3013,7 +3686,7 @@
       const titleEl = document.getElementById(`inlineItemTitle_${itemId}`);
       const remEl = document.getElementById(`inlineItemRemarks_${itemId}`);
       const stEl = document.getElementById(`inlineItemStatus_${itemId}`);
-      const picEl = document.getElementById(`inlineItemPic_${itemId}`);
+      const picsWrap = document.getElementById(`inlineItemPics_${itemId}`);
       if (isAdmin() && titleEl) {
         const tVal = titleEl.value.trim();
         if (!tVal && !item.title) {
@@ -3030,7 +3703,10 @@
         item.statusDetail = stEl.value;
         item.status = getStatusFromCondition(stEl.value);
       }
-      if (isAdmin() && picEl) item.pic = picEl.value;
+      if (isAdmin() && picsWrap) {
+        item.pics = Array.from(picsWrap.querySelectorAll('button.active')).map(b => b.getAttribute('data-pic-name')).filter(Boolean);
+        item.pic = item.pics.join(', ');
+      }
       editingInlineItem = null;
       saveEvents();
       renderAll();
@@ -3139,9 +3815,27 @@
       showToast('Event dihapus');
     }
 
+    function initChecklistScrollCollapse() {
+      const scroller = document.getElementById('categoriesContainer');
+      const tabSec = document.getElementById('tabChecklist');
+      if (!scroller || !tabSec) return;
+      let isCollapsed = false;
+      scroller.addEventListener('scroll', () => {
+        const y = scroller.scrollTop;
+        if (!isCollapsed && y > 28) {
+          isCollapsed = true;
+          tabSec.classList.add('is-scrolled');
+        } else if (isCollapsed && y < 8) {
+          isCollapsed = false;
+          tabSec.classList.remove('is-scrolled');
+        }
+      }, { passive: true });
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
       applyDesktopView();
+      initChecklistScrollCollapse();
       switchTab('events');
       if (!userRole) showLoginScreen();
       else hideLoginScreen();
