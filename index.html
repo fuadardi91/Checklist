@@ -68,4 +68,2304 @@
       background: rgba(24, 24, 30, 0.88);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 107, 0, 0.5);
+    }
+
+    .pb-scroll-safe {
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .nav-bottom-safe {
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* App Shell Responsiveness */
+    #appShell {
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      margin: 0 auto;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: max-width 0.25s ease;
+    }
+
+    @media (min-width: 460px) {
+      body:not(.desktop-view) #appShell {
+        border-left: 1px solid rgba(255, 255, 255, 0.06);
+        border-right: 1px solid rgba(255, 255, 255, 0.06);
+      }
+    }
+
+    /* Consistent Box Spacing (Mobile & Default) */
+    .events-grid,
+    .categories-grid,
+    .crew-events-grid,
+    .meetings-events-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Desktop Landscape View Mode */
+    body.desktop-view #appShell {
+      max-width: 1220px;
+      border-left: 1px solid rgba(255, 255, 255, 0.05);
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    body.desktop-view .events-grid,
+    body.desktop-view .crew-events-grid,
+    body.desktop-view .meetings-events-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    body.desktop-view .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+
+    /* Status Badges */
+    .badge-done {
+      background: rgba(22, 163, 74, 0.18);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.18);
+    }
+    .badge-progress {
+      background: rgba(202, 138, 4, 0.18);
+      color: #facc15;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+    }
+    .badge-pending {
+      background: rgba(113, 113, 122, 0.2);
+      color: #a1a1aa;
+      border: 1px solid rgba(161, 161, 170, 0.25);
+    }
+
+    /* Stacked Progress Bar Colors */
+    .bar-done {
+      background: linear-gradient(90deg, #16a34a, #4ade80);
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.45);
+    }
+    .bar-progress {
+      background: linear-gradient(90deg, #ca8a04, #facc15);
+    }
+    .bar-pending {
+      background: #3f3f46;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* PIN dot animation */
+    .pin-dot {
+      transition: all 0.15s ease;
+    }
+    .pin-dot.filled {
+      background-color: #ff6b00;
+      border-color: #ff6b00;
+      box-shadow: 0 0 12px rgba(255, 107, 0, 0.75);
+      transform: scale(1.1);
+    }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .shake {
+      animation: shakeX 0.35s ease;
+    }
+
+    .modal-backdrop {
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+  </style>
+</head>
+<body class="bg-[#070709] text-white">
+
+  <!-- ==================== LOGIN SCREEN (NETFLIX STYLE) ==================== -->
+  <div id="loginScreen" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 hidden" style="background: radial-gradient(circle at 18% 0%, rgba(91, 39, 2, 0.24), rgba(140, 48, 0, 0.94) 0%, rgba(5, 5, 8, 0.94) 52%); backdrop-filter: blur(64px); -webkit-backdrop-filter: blur(64px);">
+    <div class="w-full max-w-[360px] flex flex-col items-center">
+      <!-- Large Circular Logo Emblem above Title -->
+      <div class="relative w-40 h-40 flex items-center justify-center -mb-4 select-none pointer-events-none">
+        <img src="logo sm.png" alt="Simplemice Logo" class="w-full h-full object-contain drop-shadow-2xl" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+        <svg viewBox="0 0 200 200" class="hidden w-full h-full drop-shadow-2xl" aria-label="Simplemice Logo">
+          <defs>
+            <linearGradient id="smLogoGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#f27a54" />
+              <stop offset="60%" stop-color="#e89a7c" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.15" />
+            </linearGradient>
+          </defs>
+          <circle cx="100" cy="100" r="88" fill="url(#smLogoGrad)" />
+          <text x="100" y="130" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-style="italic" font-size="108" letter-spacing="-8">Sm</text>
+        </svg>
+      </div>
+
+      <h1 class="relative z-10 text-[28px] leading-tight font-black tracking-tight text-white">Checklist Event</h1>
+      <p class="relative z-10 text-[12px] font-semibold text-amber-400 mt-1 mb-9">Simplemice Event Organizer</p>
+
+      <!-- Step 1: Choose Profile -->
+      <div id="loginProfileStep" class="w-full flex flex-col items-center">
+        <p class="text-center text-[15px] font-bold text-white mb-6">Pilih Profil</p>
+        <div class="flex items-center justify-center gap-8">
+          <button onclick="selectLoginProfile('admin')" class="group flex flex-col items-center gap-3 active:scale-95 transition">
+            <div id="loginAdminEmoji" class="w-24 h-24 rounded-full flex items-center justify-center text-[46px] leading-none shadow-xl shadow-orange-500/20 ring-2 ring-transparent group-hover:ring-white/40 transition" style="background: linear-gradient(180deg, #ffd15c 0%, #ff9368 100%);">
+              😎
+            </div>
+            <span class="text-[14px] font-bold text-white">Admin</span>
+          </button>
+
+          <button onclick="selectLoginProfile('guest')" class="group flex flex-col items-center gap-3 active:scale-95 transition">
+            <div id="loginCrewEmoji" class="w-24 h-24 rounded-full flex items-center justify-center text-[46px] leading-none shadow-xl shadow-blue-500/20 ring-2 ring-transparent group-hover:ring-white/40 transition" style="background: linear-gradient(180deg, #32a8ff 0%, #2d5bd1 100%);">
+              🦊
+            </div>
+            <span class="text-[14px] font-bold text-white">Crew</span>
+          </button>
+        </div>
+
+        <button onclick="openEditProfileEmojiModal()" class="mt-9 px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-[12px] font-semibold text-zinc-200 flex items-center gap-1.5 active:scale-95 transition">
+          <i data-lucide="smile" class="w-3.5 h-3.5 text-orange-400"></i>
+          <span>Edit Profil</span>
+        </button>
+      </div>
+
+      <!-- Step 2: Admin 4-Digit PIN Numpad -->
+      <div id="loginPinStep" class="w-full flex flex-col items-center hidden">
+        <button onclick="backToProfiles()" class="mb-4 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 text-[11px] font-semibold text-zinc-200 flex items-center gap-1 transition">
+          <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+          <span>Ganti Profil</span>
+        </button>
+        <p class="text-[15px] font-bold text-white mb-1">Masukkan PIN Admin</p>
+        <p id="pinErrorMsg" class="text-[11px] text-zinc-400 h-4 mb-4">Masukkan 4 angka PIN</p>
+
+        <div id="pinDotsContainer" class="flex items-center justify-center gap-4 mb-7">
+          <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-white/40"></span>
+          <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-white/40"></span>
+          <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-white/40"></span>
+          <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-white/40"></span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 w-full max-w-[260px]">
+          <button type="button" onclick="pressPinDigit('1')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 text-xl font-bold text-white active:scale-95 transition">1</button>
+          <button type="button" onclick="pressPinDigit('2')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 text-xl font-bold text-white active:scale-95 transition">2</button>
+          <button type="button" onclick="pressPinDigit('3')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 text-xl font-bold text-white active:scale-95 transition">3</button>
+          <button type="button" onclick="pressPinDigit('4')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 text-xl font-bold text-white active:scale-95 transition">4</button>
+          <button type="button" onclick="pressPinDigit('5')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 text-xl font-bold text-white active:scale-95 transition">5</button>
+          <button type="button" onclick="pressPinDigit('6')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 text-xl font-bold text-white active:scale-95 transition">6</button>
+          <button type="button" onclick="pressPinDigit('7')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 text-xl font-bold text-white active:scale-95 transition">7</button>
+          <button type="button" onclick="pressPinDigit('8')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 text-xl font-bold text-white active:scale-95 transition">8</button>
+          <button type="button" onclick="pressPinDigit('9')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 text-xl font-bold text-white active:scale-95 transition">9</button>
+          <div></div>
+          <button type="button" onclick="pressPinDigit('0')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 text-xl font-bold text-white active:scale-95 transition">0</button>
+          <button type="button" onclick="backspacePin()" class="h-14 rounded-2xl bg-white/5 hover:bg-white/15 flex items-center justify-center text-white active:scale-95 transition">
+            <i data-lucide="delete" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APP SHELL ==================== -->
+  <div id="appShell" class="ambient-bg">
+    <!-- Uniform Static Header -->
+    <header class="shrink-0 px-4 pt-4 pb-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center shadow-lg shadow-orange-500/30 shrink-0">
+          <i data-lucide="check-check" class="w-5 h-5 text-white"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <div class="text-[15px] leading-tight font-black tracking-tight text-white truncate">Checklist Event</div>
+            <span id="syncIndicator" title="Status Cloud Sync" class="w-2 h-2 rounded-full bg-zinc-500 shrink-0"></span>
+          </div>
+          <div class="text-[10.5px] font-medium text-orange-400/90 truncate">Simplemice Event Organizer</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="logout()" title="Ganti Profil / Logout" class="h-8 px-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center gap-1.5 text-[10.5px] font-semibold text-zinc-200 transition">
+          <span id="roleDot" class="w-2 h-2 rounded-full bg-orange-400"></span>
+          <span id="roleLabel">Admin</span>
+          <i data-lucide="log-out" class="w-3 h-3 text-zinc-400"></i>
+        </button>
+        <button id="viewToggleBtn" onclick="toggleDesktopView()" title="Switch to Desktop View" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-zinc-200 transition">
+          <i data-lucide="monitor" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== TAB 1: EVENT ==================== -->
+    <section id="tabEvents" class="flex-1 min-h-0 flex flex-col">
+      <div class="shrink-0 px-4 pb-3">
+        <div class="hero-orange-card rounded-[28px] p-5 text-white">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-white/80">All Events Progress</div>
+              <div id="allEventsPercent" class="text-[40px] leading-none font-black tracking-tight mt-1">0%</div>
+            </div>
+            <div class="text-right">
+              <div id="allEventsCountLabel" class="text-[12px] font-bold text-white">0 Event Aktif</div>
+              <div id="allEventsItemsLabel" class="text-[11px] text-white/80 mt-0.5">0 / 0 Tugas Done</div>
+            </div>
+          </div>
+
+          <div class="mt-4 w-full h-2.5 rounded-full bg-black/25 overflow-hidden">
+            <div id="allEventsBar" class="h-full rounded-full bg-white transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <div id="eventsHeroActions" class="mt-4 grid grid-cols-4 gap-2 pt-1">
+            <button onclick="openEventModal()" class="flex flex-col items-center gap-1.5 active:scale-95 transition">
+              <div class="w-11 h-11 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-sm flex items-center justify-center">
+                <i data-lucide="plus" class="w-5 h-5 text-white"></i>
+              </div>
+              <span class="text-[10.5px] font-semibold text-white">Event</span>
+            </button>
+            <button onclick="switchTab('checklist')" class="flex flex-col items-center gap-1.5 active:scale-95 transition">
+              <div class="w-11 h-11 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-sm flex items-center justify-center">
+                <i data-lucide="list-checks" class="w-5 h-5 text-white"></i>
+              </div>
+              <span class="text-[10.5px] font-semibold text-white">Checklist</span>
+            </button>
+            <button onclick="switchTab('crew')" class="flex flex-col items-center gap-1.5 active:scale-95 transition">
+              <div class="w-11 h-11 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-sm flex items-center justify-center">
+                <i data-lucide="user-plus" class="w-5 h-5 text-white"></i>
+              </div>
+              <span class="text-[10.5px] font-semibold text-white">Crew</span>
+            </button>
+            <button onclick="exportDataJSON()" class="flex flex-col items-center gap-1.5 active:scale-95 transition">
+              <div class="w-11 h-11 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-sm flex items-center justify-center">
+                <i data-lucide="download" class="w-5 h-5 text-white"></i>
+              </div>
+              <span class="text-[10.5px] font-semibold text-white">Backup</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex-1 min-h-0 overflow-y-auto px-4 pb-scroll-safe space-y-3">
+        <div id="eventsUpcomingMeetingBanner" class="hidden"></div>
+
+        <div class="flex items-center justify-between px-1 pt-1">
+          <h3 class="text-[13px] font-bold text-white">Daftar Event</h3>
+          <div id="eventFilterToggle" class="flex items-center bg-white/5 border border-white/10 rounded-full p-0.5">
+            <button id="filterProgressBtn" onclick="setEventListFilter('progress')" class="px-3 py-1 rounded-full text-[10.5px] font-bold transition bg-orange-500 text-white">Progress</button>
+            <button id="filterAllBtn" onclick="setEventListFilter('all')" class="px-3 py-1 rounded-full text-[10.5px] font-bold transition text-zinc-400 hover:text-white">Semua</button>
+          </div>
+        </div>
+
+        <div id="eventsListContainer" class="events-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CHECKLIST ==================== -->
+    <section id="tabChecklist" class="flex-1 min-h-0 flex flex-col hidden">
+      <div class="shrink-0 px-4 pb-3 space-y-2.5">
+        <div id="checklistHeroCard" class="hero-orange-card rounded-[28px] p-5 text-white">
+          <div class="flex items-center justify-between gap-3">
+            <div onclick="openEventSwitcherModal()" class="min-w-0 flex-1 cursor-pointer active:opacity-80 transition">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-white/80">Active Event</span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-white/80"></i>
+              </div>
+              <h2 id="clEventName" class="text-[19px] leading-snug font-black text-white truncate mt-0.5">Pilih Event</h2>
+              <p id="clEventDetails" class="text-[11px] font-medium text-white/85 truncate mt-0.5">-</p>
+            </div>
+
+            <div class="relative w-[76px] h-[76px] shrink-0 flex items-center justify-center">
+              <svg class="w-full h-full -rotate-90" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="8"></circle>
+                <circle id="clProgressCircle" cx="40" cy="40" r="32" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="201.06" style="transition: stroke-dashoffset 0.4s ease;"></circle>
+              </svg>
+              <span id="clPercentText" class="absolute text-[16px] font-black text-white">0%</span>
+            </div>
+          </div>
+
+          <div class="mt-4 flex items-stretch gap-2">
+            <div class="flex-1 grid grid-cols-4 gap-1.5 bg-black/15 rounded-2xl p-2 text-center">
+              <div>
+                <div id="clStatAll" class="text-[14px] font-black leading-tight text-white">0</div>
+                <div class="text-[9px] font-semibold uppercase tracking-wide text-white/75">All</div>
+              </div>
+              <div>
+                <div id="clStatPending" class="text-[14px] font-black leading-tight text-white">0</div>
+                <div class="text-[9px] font-semibold uppercase tracking-wide text-white/75">Pending</div>
+              </div>
+              <div>
+                <div id="clStatProgress" class="text-[14px] font-black leading-tight text-white">0</div>
+                <div class="text-[9px] font-semibold uppercase tracking-wide text-white/75">Progress</div>
+              </div>
+              <div>
+                <div id="clStatDone" class="text-[14px] font-black leading-tight text-white">0</div>
+                <div class="text-[9px] font-semibold uppercase tracking-wide text-white/75">Done</div>
+              </div>
+            </div>
+
+            <button onclick="openActiveEventMeetings()" title="Meeting Summary Event Ini" class="shrink-0 px-3 rounded-2xl bg-white/20 hover:bg-white/30 backdrop-blur-sm flex flex-col items-center justify-center gap-0.5 active:scale-95 transition">
+              <i data-lucide="video" class="w-4 h-4 text-white"></i>
+              <span class="text-[9px] font-bold text-white leading-none">Meeting</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <div id="statusFilterChips" class="flex items-center gap-1.5 shrink-0"></div>
+          <div class="w-px h-5 bg-white/10 shrink-0"></div>
+          <div id="picFilterChips" class="flex items-center gap-1.5 shrink-0"></div>
+        </div>
+      </div>
+
+      <div id="categoriesContainer" class="flex-1 min-h-0 overflow-y-auto px-4 pb-scroll-safe space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 3: MEETING ==================== -->
+    <section id="tabMeeting" class="flex-1 min-h-0 flex flex-col hidden">
+      <div class="shrink-0 px-4 pb-3">
+        <div id="upcomingMeetingHeroCard" class="hero-orange-card rounded-[28px] p-5 text-white"></div>
+      </div>
+
+      <div class="flex-1 min-h-0 overflow-y-auto px-4 pb-scroll-safe space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="text-[13px] font-bold text-white">Summary Meeting per Event</h3>
+          <span class="text-[10.5px] text-zinc-400">Ketuk event untuk detail</span>
+        </div>
+        <div id="meetingEventsList" class="meetings-events-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CREW ==================== -->
+    <section id="tabCrew" class="flex-1 min-h-0 flex flex-col hidden">
+      <div class="flex-1 min-h-0 overflow-y-auto px-4 pb-scroll-safe space-y-4">
+        <div>
+          <div class="flex items-center justify-between px-1 mb-2.5">
+            <div>
+              <h3 class="text-[14px] font-bold text-white">Penugasan Crew per Event</h3>
+              <p class="text-[10.5px] text-zinc-400">Role dapat berbeda di setiap event</p>
+            </div>
+          </div>
+          <div id="crewEventsContainer" class="crew-events-grid"></div>
+        </div>
+
+        <div id="masterCrewSection">
+          <div class="flex items-center justify-between px-1 mb-2.5">
+            <div>
+              <h3 class="text-[14px] font-bold text-white">Master Crew</h3>
+              <p class="text-[10.5px] text-zinc-400">Database anggota tim Simplemice</p>
+            </div>
+            <button id="addMasterCrewBtn" onclick="openMasterCrewModal()" class="h-8 px-3 rounded-full bg-orange-500 hover:bg-orange-400 text-white text-[11px] font-bold flex items-center gap-1 active:scale-95 transition">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>Crew</span>
+            </button>
+          </div>
+          <div id="masterCrewList" class="dark-surface-card rounded-[24px] divide-y divide-white/5 overflow-hidden"></div>
+        </div>
+
+        <div id="dataBackupSection">
+          <h3 class="text-[13px] font-bold text-white px-1 mb-2">Data & Backup</h3>
+          <div class="dark-surface-card rounded-[24px] divide-y divide-white/5 overflow-hidden">
+            <button onclick="exportDataJSON()" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-white/5 transition text-left">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center text-orange-400">
+                  <i data-lucide="download" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="text-[13px] font-semibold text-white">Export Backup JSON</div>
+                  <div class="text-[10.5px] text-zinc-400">Simpan seluruh event & checklist</div>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500"></i>
+            </button>
+
+            <label class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-white/5 transition cursor-pointer">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center text-emerald-400">
+                  <i data-lucide="upload" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="text-[13px] font-semibold text-white">Import Backup JSON</div>
+                  <div class="text-[10.5px] text-zinc-400">Pulihkan data dari file backup</div>
+                </div>
+              </div>
+              <input type="file" accept="application/json" class="hidden" onchange="importDataJSON(event)" />
+              <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500"></i>
+            </label>
+
+            <button onclick="confirmResetDummy()" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-white/5 transition text-left">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center text-red-400">
+                  <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="text-[13px] font-semibold text-red-300">Reset Dummy Data</div>
+                  <div class="text-[10.5px] text-zinc-400">Kembalikan 2 event contoh awal</div>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLOATING PILL BOTTOM NAVIGATION -->
+    <nav class="floating-pill-nav fixed left-1/2 -translate-x-1/2 nav-bottom-safe z-30 rounded-full p-1.5 flex items-center gap-1">
+      <button id="navEvents" onclick="switchTab('events')" class="nav-pill h-11 px-4 rounded-full flex items-center gap-2 text-[12px] font-bold transition">
+        <i data-lucide="calendar-days" class="w-4 h-4"></i>
+        <span class="nav-label">Event</span>
+      </button>
+      <button id="navChecklist" onclick="switchTab('checklist')" class="nav-pill h-11 px-4 rounded-full flex items-center gap-2 text-[12px] font-bold transition">
+        <i data-lucide="list-checks" class="w-4 h-4"></i>
+        <span class="nav-label">Checklist</span>
+      </button>
+      <button id="navMeeting" onclick="switchTab('meeting')" class="nav-pill h-11 px-4 rounded-full flex items-center gap-2 text-[12px] font-bold transition">
+        <i data-lucide="video" class="w-4 h-4"></i>
+        <span class="nav-label">Meeting</span>
+      </button>
+      <button id="navCrew" onclick="switchTab('crew')" class="nav-pill h-11 px-4 rounded-full flex items-center gap-2 text-[12px] font-bold transition">
+        <i data-lucide="users" class="w-4 h-4"></i>
+        <span class="nav-label">Crew</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Event Create/Edit Modal -->
+  <div id="eventModal" class="fixed inset-0 z-40 modal-backdrop hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md bg-[#141418] border border-white/10 rounded-t-[28px] sm:rounded-[28px] p-5 max-h-[90dvh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="eventModalTitle" class="text-base font-bold text-white">Tambah Event Baru</h3>
+        <button onclick="closeModal('eventModal')" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-zinc-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="eventForm" onsubmit="submitEventForm(event)" class="space-y-3">
+        <input type="hidden" id="evIdInput" />
+        <div>
+          <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Nama Event</label>
+          <input id="evNameInput" required placeholder="Contoh: ICAN 2027 Award Night" class="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Tanggal Mulai</label>
+            <input id="evStartInput" type="date" required class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Tanggal Selesai</label>
+            <input id="evEndInput" type="date" required class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Lokasi</label>
+          <input id="evLocationInput" required placeholder="Contoh: Ballroom Hotel Tentrem" class="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500" />
+        </div>
+        <div class="flex items-center gap-2 pt-2">
+          <button type="button" id="evDeleteBtn" onclick="deleteActiveEditingEvent()" class="hidden px-4 py-2.5 rounded-xl bg-red-500/15 text-red-400 text-xs font-bold border border-red-500/25">Hapus</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white text-sm font-bold transition">Simpan Event</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Event Switcher Modal -->
+  <div id="eventSwitcherModal" class="fixed inset-0 z-40 modal-backdrop hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md bg-[#141418] border border-white/10 rounded-t-[28px] sm:rounded-[28px] p-5 max-h-[80dvh] flex flex-col">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-bold text-white">Pilih Event</h3>
+        <button onclick="closeModal('eventSwitcherModal')" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-zinc-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="eventSwitcherList" class="overflow-y-auto space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- Category Modal -->
+  <div id="categoryModal" class="fixed inset-0 z-40 modal-backdrop hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md bg-[#141418] border border-white/10 rounded-t-[28px] sm:rounded-[28px] p-5">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-bold text-white">Tambah Kategori</h3>
+        <button onclick="closeModal('categoryModal')" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-zinc-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form onsubmit="submitCategoryForm(event)" class="space-y-3">
+        <div>
+          <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Nama Kategori</label>
+          <input id="catNameInput" required placeholder="Contoh: Meals, Sound & Visual, Talent" class="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500" />
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="document.getElementById('catNameInput').value='Meals'" class="px-2.5 py-1 rounded-full bg-white/5 text-[10.5px] text-zinc-300">Meals</button>
+          <button type="button" onclick="document.getElementById('catNameInput').value='Produksi / Stage'" class="px-2.5 py-1 rounded-full bg-white/5 text-[10.5px] text-zinc-300">Produksi / Stage</button>
+          <button type="button" onclick="document.getElementById('catNameInput').value='Sound & Visual'" class="px-2.5 py-1 rounded-full bg-white/5 text-[10.5px] text-zinc-300">Sound & Visual</button>
+          <button type="button" onclick="document.getElementById('catNameInput').value='Talent / MC'" class="px-2.5 py-1 rounded-full bg-white/5 text-[10.5px] text-zinc-300">Talent / MC</button>
+          <button type="button" onclick="document.getElementById('catNameInput').value='Logistik'" class="px-2.5 py-1 rounded-full bg-white/5 text-[10.5px] text-zinc-300">Logistik</button>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white text-sm font-bold transition">Simpan Kategori</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Item Modal -->
+  <div id="itemModal" class="fixed inset-0 z-40 modal-backdrop hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md bg-[#141418] border border-white/10 rounded-t-[28px] sm:rounded-[28px] p-5 max-h-[90dvh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="itemModalTitle" class="text-base font-bold text-white">Item Checklist</h3>
+        <button onclick="closeModal('itemModal')" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-zinc-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form onsubmit="submitItemForm(event)" class="space-y-3">
+        <input type="hidden" id="itemIdInput" />
+        <input type="hidden" id="itemCatIdOriginalInput" />
+
+        <div id="itemCatSelectWrap">
+          <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Kategori</label>
+          <select id="itemCatSelect" class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500"></select>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Nama Tugas / Item</label>
+          <input id="itemTitleInput" required placeholder="Contoh: Makan Panitia Day 1" class="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500 disabled:opacity-60" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Status</label>
+          <select id="itemStatusSelect" class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500">
+            <option value="Pending">Pending</option>
+            <option value="On Progress">On Progress</option>
+            <option value="Done">Done</option>
+          </select>
+        </div>
+
+        <div id="itemPicWrap">
+          <label class="block text-[11px] font-semibold text-zinc-400 mb-1">PIC</label>
+          <select id="itemPicSelect" class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500"></select>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Remarks / Catatan Lapangan</label>
+          <textarea id="itemRemarksInput" rows="3" placeholder="Tulis catatan atau update vendor..." class="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500"></textarea>
+        </div>
+
+        <div class="flex items-center gap-2 pt-2">
+          <button type="button" id="itemDeleteBtn" onclick="deleteItemFromModal()" class="hidden px-4 py-2.5 rounded-xl bg-red-500/15 text-red-400 text-xs font-bold border border-red-500/25">Hapus</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white text-sm font-bold transition">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Assign Crew to Event Modal -->
+  <div id="assignCrewModal" class="fixed inset-0 z-40 modal-backdrop hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md bg-[#141418] border border-white/10 rounded-t-[28px] sm:rounded-[28px] p-5 max-h-[88dvh] flex flex-col">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h3 class="text-base font-bold text-white">Atur Crew Event</h3>
+          <p id="assignCrewEventSubtitle" class="text-[11px] text-orange-400 font-medium"></p>
+        </div>
+        <button onclick="closeModal('assignCrewModal')" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-zinc-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="assignCrewList" class="flex-1 overflow-y-auto space-y-2 pr-1"></div>
+      <button onclick="saveAssignedCrew()" class="mt-4 w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white text-sm font-bold transition">Simpan Penugasan Crew</button>
+    </div>
+  </div>
+
+  <!-- Master Crew Add/Edit Modal -->
+  <div id="masterCrewModal" class="fixed inset-0 z-40 modal-backdrop hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md bg-[#141418] border border-white/10 rounded-t-[28px] sm:rounded-[28px] p-5">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="masterCrewModalTitle" class="text-base font-bold text-white">Tambah Crew</h3>
+        <button onclick="closeModal('masterCrewModal')" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-zinc-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form onsubmit="submitMasterCrewForm(event)" class="space-y-3">
+        <input type="hidden" id="mcIdInput" />
+        <div>
+          <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Nama Lengkap / Panggilan</label>
+          <input id="mcNameInput" required placeholder="Contoh: Bima" class="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Role Default</label>
+          <select id="mcRoleSelect" class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500"></select>
+        </div>
+        <div class="flex items-center gap-2 pt-2">
+          <button type="button" id="mcDeleteBtn" onclick="deleteMasterCrewFromModal()" class="hidden px-4 py-2.5 rounded-xl bg-red-500/15 text-red-400 text-xs font-bold border border-red-500/25">Hapus</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white text-sm font-bold transition">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Upcoming Meeting Modal -->
+  <div id="upcomingMeetingModal" class="fixed inset-0 z-40 modal-backdrop hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md bg-[#141418] border border-white/10 rounded-t-[28px] sm:rounded-[28px] p-5 max-h-[90dvh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="umModalTitle" class="text-base font-bold text-white">Atur Upcoming Meeting</h3>
+        <button onclick="closeModal('upcomingMeetingModal')" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-zinc-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form onsubmit="submitUpcomingMeetingForm(event)" class="space-y-3">
+        <input type="hidden" id="umIdInput" />
+        <div>
+          <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Judul Meeting</label>
+          <input id="umTitleInput" required placeholder="Contoh: Technical Meeting Final H-3" class="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Event Terkait</label>
+          <select id="umEventSelect" class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500"></select>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Tanggal</label>
+            <input id="umDateInput" type="date" required class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Jam (WIB)</label>
+            <input id="umTimeInput" type="time" required class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Link Zoom</label>
+          <input id="umZoomInput" type="url" required placeholder="https://zoom.us/j/..." class="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500" />
+        </div>
+        <div class="flex items-center gap-2 pt-2">
+          <button type="button" id="umDeleteBtn" onclick="deleteUpcomingMeeting()" class="hidden px-4 py-2.5 rounded-xl bg-red-500/15 text-red-400 text-xs font-bold border border-red-500/25">Hapus</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white text-sm font-bold transition">Simpan Jadwal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- All Upcoming Meetings List Modal -->
+  <div id="allUpcomingMeetingsModal" class="fixed inset-0 z-40 modal-backdrop hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md bg-[#141418] border border-white/10 rounded-t-[28px] sm:rounded-[28px] p-5 max-h-[85dvh] flex flex-col">
+      <div class="flex items-center justify-between mb-3">
+        <div class="min-w-0">
+          <h3 class="text-base font-bold text-white">Jadwal Zoom Meeting</h3>
+          <p class="text-[11px] text-orange-400 font-medium">Semua jadwal meeting mendatang</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="aumAddBtn" onclick="closeModal('allUpcomingMeetingsModal');openUpcomingMeetingModal();" class="h-8 px-3 rounded-full bg-orange-500 text-white text-[11px] font-bold flex items-center gap-1">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>Jadwal</span>
+          </button>
+          <button onclick="closeModal('allUpcomingMeetingsModal')" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-zinc-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+      <div id="allUpcomingMeetingsList" class="flex-1 overflow-y-auto space-y-2.5 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- Event Meeting Summaries List Modal -->
+  <div id="eventMeetingsModal" class="fixed inset-0 z-40 modal-backdrop hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md bg-[#141418] border border-white/10 rounded-t-[28px] sm:rounded-[28px] p-5 max-h-[88dvh] flex flex-col">
+      <div class="flex items-center justify-between mb-3">
+        <div class="min-w-0">
+          <h3 class="text-base font-bold text-white">Meeting Summary</h3>
+          <p id="emEventSubtitle" class="text-[11px] text-orange-400 font-medium truncate"></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="emAddNoteBtn" onclick="openAddMeetingNoteModal()" class="h-8 px-3 rounded-full bg-orange-500 text-white text-[11px] font-bold flex items-center gap-1">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>Catat</span>
+          </button>
+          <button onclick="closeModal('eventMeetingsModal')" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-zinc-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+      <div id="emNotesList" class="flex-1 overflow-y-auto space-y-2.5 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Meeting Note Modal -->
+  <div id="meetingNoteModal" class="fixed inset-0 z-50 modal-backdrop hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md bg-[#141418] border border-white/10 rounded-t-[28px] sm:rounded-[28px] p-5">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="mnModalTitle" class="text-base font-bold text-white">Tambah Summary Meeting</h3>
+        <button onclick="closeModal('meetingNoteModal')" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-zinc-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form onsubmit="submitMeetingNoteForm(event)" class="space-y-3">
+        <input type="hidden" id="mnIdInput" />
+        <div>
+          <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Judul Meeting</label>
+          <input id="mnTitleInput" required placeholder="Contoh: Meeting Vendor Lighting" class="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Tanggal</label>
+          <input id="mnDateInput" type="date" required class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Summary / Notulensi</label>
+          <textarea id="mnSummaryInput" rows="4" required placeholder="Tulis poin keputusan & tindak lanjut..." class="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500"></textarea>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white text-sm font-bold transition">Simpan Notulensi</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Profile Emoji Modal -->
+  <div id="editProfileEmojiModal" class="fixed inset-0 z-[55] modal-backdrop hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-sm bg-[#141418] border border-white/10 rounded-t-[28px] sm:rounded-[28px] p-5">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-bold text-white">Edit Profil Emoji</h3>
+        <button onclick="closeModal('editProfileEmojiModal')" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-zinc-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <div class="text-[11px] font-semibold text-zinc-400 mb-2">Emoji Admin</div>
+          <div id="adminEmojiPicker" class="grid grid-cols-6 gap-2"></div>
+        </div>
+        <div>
+          <div class="text-[11px] font-semibold text-zinc-400 mb-2">Emoji Crew</div>
+          <div id="crewEmojiPicker" class="grid grid-cols-6 gap-2"></div>
+        </div>
+        <button onclick="closeModal('editProfileEmojiModal');showToast('Emoji profil tersimpan');" class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white text-sm font-bold transition">Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-zinc-900 border border-orange-500/40 text-xs font-semibold text-white shadow-xl opacity-0 pointer-events-none transition-all duration-200"></div>
+
+  <!-- ==================== FIREBASE REAL-TIME SYNC MODULE ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAN9-D7UqYOrNwI_upKpcOV3VawMTfB_l4",
+      authDomain: "checklist-sm.firebaseapp.com",
+      projectId: "checklist-sm",
+      storageBucket: "checklist-sm.firebasestorage.app",
+      messagingSenderId: "23380127530",
+      appId: "1:23380127530:web:e1a9035b4d6e8b73fb7853",
+      measurementId: "G-W2NHXX7MNW"
+    };
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      const stateDocRef = doc(db, "simplemice", "checklist_state");
+
+      window.__fbSyncReady = true;
+      const setDot = (color, title) => {
+        const dot = document.getElementById("syncIndicator");
+        if (dot) {
+          dot.className = `w-2 h-2 rounded-full shrink-0 ${color}`;
+          dot.title = title;
+        }
+      };
+
+      setDot("bg-amber-400 animate-pulse", "Menghubungkan ke Cloud...");
+
+      // Real-time push helper
+      window.__pushToCloud = async (payload) => {
+        try {
+          setDot("bg-amber-400", "Menyimpan ke Cloud...");
+          await setDoc(stateDocRef, {
+            ...payload,
+            updatedAt: Date.now()
+          }, { merge: true });
+          setDot("bg-emerald-400", "Tersinkron ke Firebase Cloud");
+        } catch (err) {
+          console.error("Firebase save error:", err);
+          setDot("bg-red-400", "Offline / Gagal sync ke Cloud");
+        }
+      };
+
+      // Real-time listener
+      onSnapshot(stateDocRef, (snap) => {
+        if (snap.exists()) {
+          const data = snap.data();
+          if (typeof window.__applyCloudState === "function") {
+            window.__applyCloudState(data);
+          }
+          setDot("bg-emerald-400", "Tersinkron real-time (Firebase)");
+        } else {
+          // Seed initial dummy data once if Firestore is completely empty
+          if (typeof window.__getLocalFullState === "function") {
+            window.__pushToCloud(window.__getLocalFullState());
+          }
+        }
+      }, (err) => {
+        console.warn("Firestore snapshot error:", err);
+        setDot("bg-red-400", "Koneksi Cloud bermasalah (Mode Offline)");
+      });
+    } catch (e) {
+      console.error("Firebase init failed:", e);
+    }
+  </script>
+
+  <!-- ==================== APP LOGIC ==================== -->
+  <script>
+    // ==================== CONSTANTS & KEYS ====================
+    const ADMIN_PIN = '2727';
+    const STORAGE_EVENTS = 'simplemice_events_v3';
+    const STORAGE_MASTER_CREW = 'simplemice_master_crew_v3';
+    const STORAGE_UPCOMING_MEETING = 'simplemice_upcoming_meeting_v3';
+    const STORAGE_ROLE = 'simplemice_user_role_v1';
+    const STORAGE_DESKTOP = 'simplemice_desktop_view_v1';
+    const STORAGE_PROFILE_EMOJIS = 'simplemice_profile_emojis_v1';
+
+    const ROLE_PRESETS = [
+      'Project Manager',
+      'Stage Manager',
+      'Floor Director',
+      'Show Com/LO MC',
+      'Hospitality',
+      'Logistic',
+      'Runner',
+      'Dokumentasi',
+      'Operator Visual'
+    ];
+
+    const EMOJI_CHOICES = [
+      '😎', '🦁', '🐯', '🦊', '🐼', '🐨',
+      '👑', '🚀', '⚡', '🔥', '🎧', '🎬',
+      '🤩', '😄', '🐱', '🐶', '🦄', '🌟'
+    ];
+
+    const AVATAR_COLORS = [
+      '#ff6b00', '#f59e0b', '#10b981', '#06b6d4',
+      '#6366f1', '#ec4899', '#8b5cf6', '#ef4444'
+    ];
+
+    // ==================== STATE ====================
+    let events = [];
+    let masterCrew = [];
+    let upcomingMeetings = [];
+    let userRole = null;
+    let activeTab = 'events';
+    let activeEventId = null;
+    let eventListFilter = 'progress';
+    let statusFilter = 'All';
+    let picFilter = 'All';
+    let assignTargetEventId = null;
+    let meetingsTargetEventId = null;
+    let enteredPin = '';
+    let profileEmojis = { admin: '😎', guest: '🦊' };
+    const isAdmin = () => userRole === 'admin';
+    const isGuest = () => userRole === 'guest';
+
+    // ==================== CLOUD BRIDGE ====================
+    window.__getLocalFullState = () => ({
+      events,
+      masterCrew,
+      upcomingMeetings,
+      profileEmojis
+    });
+
+    window.__applyCloudState = (data) => {
+      if (Array.isArray(data.events)) {
+        events = data.events;
+        try { localStorage.setItem(STORAGE_EVENTS, JSON.stringify(events)); } catch (e) {}
+      }
+      if (Array.isArray(data.masterCrew)) {
+        masterCrew = data.masterCrew;
+        try { localStorage.setItem(STORAGE_MASTER_CREW, JSON.stringify(masterCrew)); } catch (e) {}
+      }
+      if (Array.isArray(data.upcomingMeetings)) {
+        upcomingMeetings = data.upcomingMeetings;
+        try { localStorage.setItem(STORAGE_UPCOMING_MEETING, JSON.stringify(upcomingMeetings)); } catch (e) {}
+      }
+      if (data.profileEmojis && typeof data.profileEmojis === 'object') {
+        profileEmojis = { admin: '😎', guest: '🦊', ...data.profileEmojis };
+        try { localStorage.setItem(STORAGE_PROFILE_EMOJIS, JSON.stringify(profileEmojis)); } catch (e) {}
+        applyProfileEmojis();
+      }
+      if (!activeEventId && events.length > 0) {
+        const firstActive = events.find(e => !e.archived) || events[0];
+        activeEventId = firstActive.id;
+      }
+      renderAll();
+    };
+
+    // ==================== DUMMY DATA ====================
+    function getDefaultMasterCrew() {
+      return [
+        { id: 'mc1', name: 'Raka', defaultRole: 'Project Manager', color: '#ff6b00' },
+        { id: 'mc2', name: 'Dina', defaultRole: 'Stage Manager', color: '#10b981' },
+        { id: 'mc3', name: 'Bima', defaultRole: 'Show Com/LO MC', color: '#6366f1' },
+        { id: 'mc4', name: 'Sari', defaultRole: 'Hospitality', color: '#ec4899' },
+        { id: 'mc5', name: 'Fajar', defaultRole: 'Logistic', color: '#06b6d4' },
+        { id: 'mc6', name: 'Tio', defaultRole: 'Runner', color: '#f59e0b' },
+        { id: 'mc7', name: 'Nadia', defaultRole: 'Floor Director', color: '#8b5cf6' }
+      ];
+    }
+
+    function getDefaultEvents() {
+      return [
+        {
+          id: 'ev1',
+          name: 'ICAN 2027 — Imtiyaz Champion Award Night',
+          startDate: '2027-01-16',
+          endDate: '2027-01-17',
+          location: 'Ballroom Hotel Tentrem, Yogyakarta',
+          archived: false,
+          crew: [
+            { crewId: 'mc1', name: 'Raka', role: 'Project Manager', color: '#ff6b00' },
+            { crewId: 'mc2', name: 'Dina', role: 'Stage Manager', color: '#10b981' },
+            { crewId: 'mc3', name: 'Bima', role: 'Show Com/LO MC', color: '#6366f1' },
+            { crewId: 'mc4', name: 'Sari', role: 'Hospitality', color: '#ec4899' },
+            { crewId: 'mc5', name: 'Fajar', role: 'Logistic', color: '#06b6d4' }
+          ],
+          meetings: [
+            {
+              id: 'mt1',
+              date: '2026-12-18',
+              title: 'Koordinasi Rundown & Awarding',
+              summary: 'Opening dance dikunci 3 menit, cue LED untuk 14 nominasi sudah final. Vendor konsumsi kirim sampel menu VIP minggu depan.'
+            },
+            {
+              id: 'mt2',
+              date: '2026-12-10',
+              title: 'Kickoff Produksi & Layout',
+              summary: 'Ukuran stage 12x4 meter dengan LED backdrop P2.9. Loading dimulai H-1 pukul 22.00 WIB.'
+            }
+          ],
+          categories: [
+            {
+              id: 'c1',
+              name: 'Meals & Hospitality',
+              items: [
+                { id: 'i1', title: 'Makan Panitia Day 1 (Siang)', status: 'Done', pic: 'Sari', remarks: 'Vendor Jeamanda, 45 box tiba jam 11.30' },
+                { id: 'i2', title: 'Snack Gladi Bersih', status: 'On Progress', pic: 'Sari', remarks: 'Konfirmasi jumlah vegetarian' },
+                { id: 'i3', title: 'Coffee Break VIP & Tamu', status: 'Pending', pic: 'Sari', remarks: 'Setup di lounge depan Ballroom' }
+              ]
+            },
+            {
+              id: 'c2',
+              name: 'Produksi / Stage',
+              items: [
+                { id: 'i4', title: 'Desain Layout 3D Stage', status: 'Done', pic: 'Raka', remarks: 'Sudah ACC klien' },
+                { id: 'i5', title: 'Cetak Backdrop & Photobooth', status: 'On Progress', pic: 'Fajar', remarks: 'Proses laminasi doff' },
+                { id: 'i6', title: 'Karpet Merah & Gate Masuk', status: 'Pending', pic: 'Fajar', remarks: 'Ambil di gudang jam 19.00' }
+              ]
+            },
+            {
+              id: 'c3',
+              name: 'Sound & Visual',
+              items: [
+                { id: 'i7', title: 'Audio Briefing & Mic Check', status: 'Done', pic: 'Dina', remarks: '4 wireless handheld + 2 clip-on' },
+                { id: 'i8', title: 'Konten Motion Awarding LED', status: 'On Progress', pic: 'Dina', remarks: 'Kurang 2 slide pemenang' }
+              ]
+            },
+            {
+              id: 'c4',
+              name: 'Talent / MC',
+              items: [
+                { id: 'i9', title: 'Kontrak & Rider MC', status: 'Done', pic: 'Bima', remarks: 'DP 50% sudah ditransfer' },
+                { id: 'i10', title: 'Briefing Cue Card MC', status: 'Pending', pic: 'Bima', remarks: 'Jadwal H-1 jam 16.00' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'ev2',
+          name: 'Gathering & Awarding Enterprise Banking',
+          startDate: '2027-02-05',
+          endDate: '2027-02-06',
+          location: 'The Alana Convention Center',
+          archived: false,
+          crew: [
+            { crewId: 'mc1', name: 'Raka', role: 'Floor Director', color: '#ff6b00' },
+            { crewId: 'mc7', name: 'Nadia', role: 'Project Manager', color: '#8b5cf6' },
+            { crewId: 'mc6', name: 'Tio', role: 'Runner', color: '#f59e0b' },
+            { crewId: 'mc5', name: 'Fajar', role: 'Logistic', color: '#06b6d4' }
+          ],
+          meetings: [
+            {
+              id: 'mt3',
+              date: '2026-12-20',
+              title: 'Alignment Konsep & Doorprize',
+              summary: 'Tema dresscode Batik Modern. Doorprize utama 2 motor listrik disiapkan vendor di lobby samping.'
+            }
+          ],
+          categories: [
+            {
+              id: 'c5',
+              name: 'Meals',
+              items: [
+                { id: 'i11', title: 'Gala Dinner Banquet 250 Pax', status: 'Done', pic: 'Nadia', remarks: 'Menu Nusantara & Western' },
+                { id: 'i12', title: 'Makan Crew Loading H-1', status: 'Pending', pic: 'Tio', remarks: 'Pesan ayam bakar 30 box' }
+              ]
+            },
+            {
+              id: 'c6',
+              name: 'Logistik',
+              items: [
+                { id: 'i13', title: 'Transportasi & Shuttle Tamu', status: 'On Progress', pic: 'Fajar', remarks: '2 unit Hiace standby' },
+                { id: 'i14', title: 'Goodie Bag & Souvenir', status: 'Done', pic: 'Tio', remarks: '250 set sudah di gudang' }
+              ]
+            }
+          ]
+        }
+      ];
+    }
+
+    function getDefaultUpcomingMeetings() {
+      return [
+        {
+          id: 'um1',
+          title: 'Technical Meeting Final H-3',
+          eventId: 'ev1',
+          date: '2026-12-25',
+          time: '19:30',
+          zoomUrl: 'https://zoom.us/j/1234567890'
+        },
+        {
+          id: 'um2',
+          title: 'Koordinasi Vendor & Rundown',
+          eventId: 'ev2',
+          date: '2026-12-28',
+          time: '20:00',
+          zoomUrl: 'https://zoom.us/j/9876543210'
+        }
+      ];
+    }
+
+    // ==================== PERSISTENCE ====================
+    function loadState() {
+      try {
+        const savedEvents = localStorage.getItem(STORAGE_EVENTS);
+        events = savedEvents ? JSON.parse(savedEvents) : getDefaultEvents();
+
+        const savedCrew = localStorage.getItem(STORAGE_MASTER_CREW);
+        masterCrew = savedCrew ? JSON.parse(savedCrew) : getDefaultMasterCrew();
+
+        const savedUm = localStorage.getItem(STORAGE_UPCOMING_MEETING);
+        if (savedUm !== null) {
+          const parsedUm = JSON.parse(savedUm);
+          upcomingMeetings = Array.isArray(parsedUm) ? parsedUm : (parsedUm?.title ? [{ id: uid('um'), ...parsedUm }] : []);
+        } else {
+          upcomingMeetings = getDefaultUpcomingMeetings();
+        }
+
+        userRole = localStorage.getItem(STORAGE_ROLE) || null;
+        const savedEmojis = localStorage.getItem(STORAGE_PROFILE_EMOJIS);
+        if (savedEmojis) {
+          profileEmojis = { admin: '😎', guest: '🦊', ...JSON.parse(savedEmojis) };
+        }
+      } catch (e) {
+        events = getDefaultEvents();
+        masterCrew = getDefaultMasterCrew();
+        upcomingMeetings = getDefaultUpcomingMeetings();
+      }
+      if (!activeEventId && events.length > 0) {
+        const firstActive = events.find(e => !e.archived) || events[0];
+        activeEventId = firstActive.id;
+      }
+    }
+
+    function saveEvents() {
+      try { localStorage.setItem(STORAGE_EVENTS, JSON.stringify(events)); } catch (e) {}
+      if (window.__pushToCloud) window.__pushToCloud({ events });
+    }
+
+    function saveMasterCrew() {
+      try { localStorage.setItem(STORAGE_MASTER_CREW, JSON.stringify(masterCrew)); } catch (e) {}
+      if (window.__pushToCloud) window.__pushToCloud({ masterCrew });
+    }
+
+    function saveUpcomingMeetings() {
+      try { localStorage.setItem(STORAGE_UPCOMING_MEETING, JSON.stringify(upcomingMeetings)); } catch (e) {}
+      if (window.__pushToCloud) window.__pushToCloud({ upcomingMeetings });
+    }
+
+    // ==================== HELPERS ====================
+    function esc(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function uid(prefix = 'id') {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    }
+
+    function formatDate(d) {
+      if (!d) return '-';
+      const dt = new Date(d + 'T00:00:00');
+      if (isNaN(dt)) return d;
+      return dt.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function formatDateRange(s, e) {
+      if (!s) return '-';
+      if (!e || s === e) return formatDate(s);
+      return `${formatDate(s)} - ${formatDate(e)}`;
+    }
+
+    function getActiveEvent() {
+      return events.find(e => e.id === activeEventId) || events.find(e => !e.archived) || events[0] || null;
+    }
+
+    function calcStats(items) {
+      const total = items.length;
+      const done = items.filter(i => i.status === 'Done').length;
+      const progress = items.filter(i => i.status === 'On Progress').length;
+      const pending = items.filter(i => i.status === 'Pending').length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      return { total, done, progress, pending, pct };
+    }
+
+    function getEventStats(ev) {
+      if (!ev || !ev.categories) return calcStats([]);
+      return calcStats(ev.categories.flatMap(c => c.items || []));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      t.classList.add('opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        t.classList.remove('opacity-100');
+        t.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ==================== LOGIN / LOGOUT ====================
+    function applyProfileEmojis() {
+      const aEl = document.getElementById('loginAdminEmoji');
+      const cEl = document.getElementById('loginCrewEmoji');
+      if (aEl) aEl.textContent = profileEmojis.admin || '😎';
+      if (cEl) cEl.textContent = profileEmojis.guest || '🦊';
+    }
+
+    function openEditProfileEmojiModal() {
+      renderEmojiPickers();
+      openModal('editProfileEmojiModal');
+    }
+
+    function renderEmojiPickers() {
+      const renderGrid = (role, containerId) => {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        el.innerHTML = EMOJI_CHOICES.map(em => {
+          const active = profileEmojis[role] === em;
+          return `<button type="button" onclick="setProfileEmoji('${role}', '${em}')" class="h-11 rounded-xl text-2xl flex items-center justify-center transition ${active ? 'bg-orange-500/30 border-2 border-orange-500 scale-105' : 'bg-white/5 border border-white/10 hover:bg-white/10'}">${em}</button>`;
+        }).join('');
+      };
+      renderGrid('admin', 'adminEmojiPicker');
+      renderGrid('guest', 'crewEmojiPicker');
+    }
+
+    function setProfileEmoji(role, emoji) {
+      profileEmojis[role] = emoji;
+      try { localStorage.setItem(STORAGE_PROFILE_EMOJIS, JSON.stringify(profileEmojis)); } catch (e) {}
+      if (window.__pushToCloud) window.__pushToCloud({ profileEmojis });
+      applyProfileEmojis();
+      renderEmojiPickers();
+    }
+
+    function showLoginScreen() {
+      document.getElementById('loginScreen').classList.remove('hidden');
+      applyProfileEmojis();
+      backToProfiles();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function hideLoginScreen() {
+      document.getElementById('loginScreen').classList.add('hidden');
+      applyRoleUI();
+      renderAll();
+    }
+
+    function selectLoginProfile(role) {
+      if (role === 'guest') {
+        userRole = 'guest';
+        localStorage.setItem(STORAGE_ROLE, 'guest');
+        eventListFilter = 'progress';
+        hideLoginScreen();
+        showToast('Masuk sebagai Guest (Crew Mode)');
+      } else {
+        enteredPin = '';
+        updatePinDots();
+        document.getElementById('pinErrorMsg').textContent = 'Masukkan 4 angka PIN';
+        document.getElementById('pinErrorMsg').className = 'text-[11px] text-zinc-400 h-4 mb-4';
+        document.getElementById('loginProfileStep').classList.add('hidden');
+        document.getElementById('loginPinStep').classList.remove('hidden');
+      }
+    }
+
+    function backToProfiles() {
+      enteredPin = '';
+      updatePinDots();
+      document.getElementById('loginPinStep').classList.add('hidden');
+      document.getElementById('loginProfileStep').classList.remove('hidden');
+    }
+
+    function updatePinDots() {
+      document.querySelectorAll('#pinDotsContainer .pin-dot').forEach((dot, idx) => {
+        dot.classList.toggle('filled', idx < enteredPin.length);
+      });
+    }
+
+    function pressPinDigit(d) {
+      if (enteredPin.length >= 4) return;
+      enteredPin += d;
+      updatePinDots();
+      if (enteredPin.length === 4) {
+        if (enteredPin === ADMIN_PIN) {
+          userRole = 'admin';
+          localStorage.setItem(STORAGE_ROLE, 'admin');
+          setTimeout(() => {
+            hideLoginScreen();
+            showToast('Selamat datang, Admin!');
+          }, 120);
+        } else {
+          const cont = document.getElementById('pinDotsContainer');
+          const msg = document.getElementById('pinErrorMsg');
+          msg.textContent = 'PIN salah, coba lagi';
+          msg.className = 'text-[11px] text-red-400 h-4 mb-4 font-semibold';
+          cont.classList.add('shake');
+          setTimeout(() => {
+            cont.classList.remove('shake');
+            enteredPin = '';
+            updatePinDots();
+          }, 380);
+        }
+      }
+    }
+
+    function backspacePin() {
+      enteredPin = enteredPin.slice(0, -1);
+      updatePinDots();
+    }
+
+    function logout() {
+      userRole = null;
+      localStorage.removeItem(STORAGE_ROLE);
+      showLoginScreen();
+    }
+
+    function applyRoleUI() {
+      const dot = document.getElementById('roleDot');
+      const label = document.getElementById('roleLabel');
+      const heroActions = document.getElementById('eventsHeroActions');
+      const filterToggle = document.getElementById('eventFilterToggle');
+      const masterCrewSec = document.getElementById('masterCrewSection');
+      const backupSec = document.getElementById('dataBackupSection');
+
+      if (isAdmin()) {
+        dot.className = 'w-2 h-2 rounded-full bg-orange-400';
+        label.textContent = 'Admin';
+        heroActions.classList.remove('hidden');
+        filterToggle.classList.remove('hidden');
+        masterCrewSec.classList.remove('hidden');
+        backupSec.classList.remove('hidden');
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        label.textContent = 'Guest';
+        heroActions.classList.add('hidden');
+        filterToggle.classList.add('hidden');
+        eventListFilter = 'progress';
+        masterCrewSec.classList.add('hidden');
+        backupSec.classList.add('hidden');
+      }
+    }
+
+    // ==================== DESKTOP / MOBILE VIEW ====================
+    function applyDesktopView() {
+      const isDesktop = localStorage.getItem(STORAGE_DESKTOP) === '1';
+      document.body.classList.toggle('desktop-view', isDesktop);
+      const btn = document.getElementById('viewToggleBtn');
+      if (btn) {
+        btn.innerHTML = isDesktop
+          ? '<i data-lucide="smartphone" class="w-4 h-4"></i>'
+          : '<i data-lucide="monitor" class="w-4 h-4"></i>';
+        btn.title = isDesktop ? 'Switch to Mobile View' : 'Switch to Desktop View';
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function toggleDesktopView() {
+      const current = localStorage.getItem(STORAGE_DESKTOP) === '1';
+      localStorage.setItem(STORAGE_DESKTOP, current ? '0' : '1');
+      applyDesktopView();
+      showToast(current ? 'Mobile View aktif' : 'Desktop Landscape View aktif');
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tab) {
+      activeTab = tab;
+      ['events', 'checklist', 'meeting', 'crew'].forEach(t => {
+        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        const sec = document.getElementById('tab' + cap);
+        const nav = document.getElementById('nav' + cap);
+        if (sec) sec.classList.toggle('hidden', t !== tab);
+        if (nav) {
+          nav.className = t === tab
+            ? 'nav-pill h-11 px-4 rounded-full flex items-center gap-2 text-[12px] font-bold transition bg-white text-black shadow-lg'
+            : 'nav-pill h-11 px-3 rounded-full flex items-center gap-1.5 text-[12px] font-semibold transition text-zinc-400 hover:text-white';
+        }
+      });
+      renderAll();
+    }
+
+    function renderAll() {
+      renderEventsTab();
+      renderChecklistTab();
+      renderMeetingTab();
+      renderCrewTab();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ==================== TAB 1: EVENT ====================
+    function setEventListFilter(mode) {
+      if (isGuest()) {
+        eventListFilter = 'progress';
+        return;
+      }
+      eventListFilter = mode;
+      const pBtn = document.getElementById('filterProgressBtn');
+      const aBtn = document.getElementById('filterAllBtn');
+      if (mode === 'progress') {
+        pBtn.className = 'px-3 py-1 rounded-full text-[10.5px] font-bold transition bg-orange-500 text-white';
+        aBtn.className = 'px-3 py-1 rounded-full text-[10.5px] font-bold transition text-zinc-400 hover:text-white';
+      } else {
+        aBtn.className = 'px-3 py-1 rounded-full text-[10.5px] font-bold transition bg-orange-500 text-white';
+        pBtn.className = 'px-3 py-1 rounded-full text-[10.5px] font-bold transition text-zinc-400 hover:text-white';
+      }
+      renderEventsTab();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderEventsTab() {
+      const activeEvents = events.filter(e => !e.archived);
+      const totalSt = calcStats(activeEvents.flatMap(e => (e.categories || []).flatMap(c => c.items || [])));
+
+      document.getElementById('allEventsPercent').textContent = `${totalSt.pct}%`;
+      document.getElementById('allEventsCountLabel').textContent = `${activeEvents.length} Event Aktif`;
+      document.getElementById('allEventsItemsLabel').textContent = `${totalSt.done} / ${totalSt.total} Tugas Done`;
+      document.getElementById('allEventsBar').style.width = `${totalSt.pct}%`;
+
+      const upBanner = document.getElementById('eventsUpcomingMeetingBanner');
+      if (upBanner) {
+        const sortedMeetings = [...(upcomingMeetings || [])]
+          .filter(m => m && m.title)
+          .sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+
+        if (sortedMeetings.length > 0) {
+          upBanner.classList.remove('hidden');
+          upBanner.innerHTML = `
+            <div class="space-y-2">
+              ${sortedMeetings.map(m => {
+                const linkedEv = events.find(e => e.id === m.eventId);
+                return `
+                  <div onclick="switchTab('meeting')" class="cursor-pointer dark-surface-card border border-orange-500/35 bg-gradient-to-r from-orange-500/15 via-[#18181f] to-[#141418] rounded-[22px] p-3.5 flex items-center justify-between gap-3 active:scale-[0.99] transition">
+                    <div class="min-w-0 flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-2xl bg-orange-500/20 border border-orange-500/30 flex items-center justify-center shrink-0 text-orange-400">
+                        <i data-lucide="video" class="w-4 h-4"></i>
+                      </div>
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                          <span class="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse"></span>
+                          <span class="text-[9.5px] font-bold uppercase tracking-wide text-orange-400">Upcoming Meeting</span>
+                        </div>
+                        <div class="text-[13px] font-bold text-white truncate mt-0.5">${esc(m.title)}</div>
+                        <div class="text-[10.5px] text-zinc-400 truncate">${formatDate(m.date)} • ${esc(m.time || '00:00')} WIB${linkedEv ? ` • ${esc(linkedEv.name)}` : ''}</div>
+                      </div>
+                    </div>
+                    <a href="${esc(m.zoomUrl || '#')}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="shrink-0 h-8 px-3 rounded-full bg-orange-500 hover:bg-orange-400 text-white text-[10.5px] font-bold flex items-center gap-1 shadow transition">
+                      <i data-lucide="external-link" class="w-3 h-3"></i>
+                      <span>Zoom</span>
+                    </a>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else {
+          upBanner.classList.add('hidden');
+          upBanner.innerHTML = '';
+        }
+      }
+
+      const listToShow = (isGuest() || eventListFilter === 'progress') ? activeEvents : events;
+      const container = document.getElementById('eventsListContainer');
+      if (listToShow.length === 0) {
+        container.innerHTML = `<div class="dark-surface-card rounded-[24px] p-6 text-center text-xs text-zinc-400">Belum ada event aktif.</div>`;
+        return;
+      }
+
+      container.innerHTML = listToShow.map(ev => {
+        const st = getEventStats(ev);
+        const doneW = st.total ? (st.done / st.total) * 100 : 0;
+        const progW = st.total ? (st.progress / st.total) * 100 : 0;
+        const pendW = st.total ? (st.pending / st.total) * 100 : 0;
+        const crewCount = (ev.crew || []).length;
+
+        return `
+          <div onclick="openEventChecklist('${ev.id}')" class="cursor-pointer dark-surface-card rounded-[24px] p-4 hover:border-orange-500/30 active:scale-[0.99] transition">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <h4 class="text-[14px] font-bold text-white truncate">${esc(ev.name)}</h4>
+                  ${ev.archived ? '<span class="shrink-0 px-2 py-0.5 rounded-full bg-zinc-700/70 text-zinc-300 text-[9.5px] font-bold">Arsip</span>' : ''}
+                </div>
+                <div class="text-[11px] text-zinc-400 mt-1 flex items-center gap-1.5">
+                  <i data-lucide="calendar" class="w-3 h-3 shrink-0 text-orange-400"></i>
+                  <span class="truncate">${formatDateRange(ev.startDate, ev.endDate)}</span>
+                </div>
+                <div class="text-[11px] text-zinc-400 mt-0.5 flex items-center gap-1.5">
+                  <i data-lucide="map-pin" class="w-3 h-3 shrink-0 text-orange-400"></i>
+                  <span class="truncate">${esc(ev.location)}</span>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-[18px] font-black text-emerald-400 leading-none">${st.pct}%</div>
+                <div class="text-[9.5px] text-zinc-500 mt-1">${st.done}/${st.total} Done</div>
+              </div>
+            </div>
+
+            <div class="mt-3 w-full h-2 rounded-full bg-zinc-800 overflow-hidden flex">
+              <div class="bar-done h-full transition-all" style="width:${doneW}%"></div>
+              <div class="bar-progress h-full transition-all" style="width:${progW}%"></div>
+              <div class="bar-pending h-full transition-all" style="width:${pendW}%"></div>
+            </div>
+
+            <div class="mt-3 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="badge-done px-2 py-0.5 rounded-full text-[9.5px] font-bold">${st.done} Done</span>
+                <span class="badge-progress px-2 py-0.5 rounded-full text-[9.5px] font-bold">${st.progress} Prog</span>
+                <span class="badge-pending px-2 py-0.5 rounded-full text-[9.5px] font-bold">${st.pending} Pend</span>
+              </div>
+              ${isAdmin() ? `
+                <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
+                  <button onclick="openAssignCrewModal('${ev.id}')" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 text-[10px] font-semibold text-zinc-200">Crew (${crewCount})</button>
+                  <button onclick="openEventModal('${ev.id}')" class="w-7 h-7 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-zinc-300">
+                    <i data-lucide="pencil" class="w-3 h-3"></i>
+                  </button>
+                </div>
+              ` : `<span class="text-[10px] text-zinc-500 font-medium">${crewCount} Crew</span>`}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openEventChecklist(evId) {
+      activeEventId = evId;
+      statusFilter = 'All';
+      picFilter = 'All';
+      switchTab('checklist');
+    }
+
+    // ==================== TAB 2: CHECKLIST ====================
+    function renderChecklistTab() {
+      const ev = getActiveEvent();
+      const catsCont = document.getElementById('categoriesContainer');
+
+      if (!ev) {
+        document.getElementById('clEventName').textContent = 'Belum ada Event';
+        document.getElementById('clEventDetails').textContent = '-';
+        catsCont.innerHTML = `<div class="dark-surface-card rounded-[24px] p-6 text-center text-xs text-zinc-400">Buat event terlebih dahulu di tab Event.</div>`;
+        return;
+      }
+
+      const st = calcStats((ev.categories || []).flatMap(c => c.items || []));
+      document.getElementById('clEventName').textContent = ev.name;
+      document.getElementById('clEventDetails').textContent = `${formatDateRange(ev.startDate, ev.endDate)} • ${ev.location}`;
+      document.getElementById('clPercentText').textContent = `${st.pct}%`;
+      document.getElementById('clStatAll').textContent = st.total;
+      document.getElementById('clStatPending').textContent = st.pending;
+      document.getElementById('clStatProgress').textContent = st.progress;
+      document.getElementById('clStatDone').textContent = st.done;
+
+      const circumference = 2 * Math.PI * 32;
+      document.getElementById('clProgressCircle').style.strokeDashoffset = circumference - (st.pct / 100) * circumference;
+
+      document.getElementById('statusFilterChips').innerHTML = ['All', 'Pending', 'On Progress', 'Done'].map(s => {
+        const active = statusFilter === s;
+        return `<button onclick="statusFilter='${s}';renderChecklistTab();if(window.lucide)lucide.createIcons();" class="px-3 py-1.5 rounded-full text-[10.5px] font-bold whitespace-nowrap transition ${active ? 'bg-orange-500 text-white' : 'bg-white/5 text-zinc-400 border border-white/10'}">${s}</button>`;
+      }).join('');
+
+      const pics = ['All', ...new Set((ev.crew || []).map(c => c.name))];
+      document.getElementById('picFilterChips').innerHTML = pics.map(p => {
+        const active = picFilter === p;
+        return `<button onclick="picFilter='${esc(p)}';renderChecklistTab();if(window.lucide)lucide.createIcons();" class="px-3 py-1.5 rounded-full text-[10.5px] font-bold whitespace-nowrap transition ${active ? 'bg-white text-black' : 'bg-white/5 text-zinc-400 border border-white/10'}">${p === 'All' ? 'Semua PIC' : esc(p)}</button>`;
+      }).join('');
+
+      const adminActionsHtml = isAdmin() ? `
+        <div class="flex items-center justify-between gap-2 px-1">
+          <div class="flex items-center gap-1.5">
+            <button onclick="openCategoryModal()" class="h-8 px-3 rounded-full bg-white/10 hover:bg-white/15 text-[11px] font-bold text-white flex items-center gap-1">
+              <i data-lucide="folder-plus" class="w-3.5 h-3.5 text-orange-400"></i>
+              <span>+ Kategori</span>
+            </button>
+            <button onclick="openItemModal()" class="h-8 px-3 rounded-full bg-orange-500 hover:bg-orange-400 text-[11px] font-bold text-white flex items-center gap-1">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>+ Item</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="openAssignCrewModal('${ev.id}')" class="h-8 px-2.5 rounded-full bg-white/5 hover:bg-white/10 text-[10.5px] font-semibold text-zinc-300">Edit Crew</button>
+            <button onclick="toggleArchiveEvent('${ev.id}')" class="h-8 px-2.5 rounded-full ${ev.archived ? 'bg-emerald-500/20 text-emerald-300' : 'bg-white/5 text-zinc-300'} hover:bg-white/15 text-[10.5px] font-semibold flex items-center gap-1">
+              <i data-lucide="${ev.archived ? 'archive-restore' : 'archive'}" class="w-3 h-3"></i>
+              <span>${ev.archived ? 'Pulihkan' : 'Arsipkan'}</span>
+            </button>
+          </div>
+        </div>
+      ` : '';
+
+      let cardsHtml = '';
+      (ev.categories || []).forEach(cat => {
+        const filteredItems = (cat.items || []).filter(item =>
+          (statusFilter === 'All' || item.status === statusFilter) &&
+          (picFilter === 'All' || item.pic === picFilter)
+        );
+        if (filteredItems.length === 0 && (statusFilter !== 'All' || picFilter !== 'All')) return;
+
+        const cSt = calcStats(cat.items || []);
+        const doneW = cSt.total ? (cSt.done / cSt.total) * 100 : 0;
+        const progW = cSt.total ? (cSt.progress / cSt.total) * 100 : 0;
+        const pendW = cSt.total ? (cSt.pending / cSt.total) * 100 : 0;
+
+        cardsHtml += `
+          <div class="dark-surface-card rounded-[24px] overflow-hidden">
+            <div class="px-4 pt-3.5 pb-2.5 border-b border-white/5">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-[13.5px] font-bold text-white truncate">${esc(cat.name)}</h4>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-[11px] font-bold text-emerald-400">${cSt.pct}%</span>
+                  ${isAdmin() ? `
+                    <button onclick="openItemModal('${cat.id}')" title="Tambah item" class="w-6 h-6 rounded-full bg-white/5 hover:bg-orange-500/30 flex items-center justify-center text-zinc-300">
+                      <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+              <div class="mt-2 w-full h-1.5 rounded-full bg-zinc-800 overflow-hidden flex">
+                <div class="bar-done h-full transition-all" style="width:${doneW}%"></div>
+                <div class="bar-progress h-full transition-all" style="width:${progW}%"></div>
+                <div class="bar-pending h-full transition-all" style="width:${pendW}%"></div>
+              </div>
+            </div>
+
+            <div class="divide-y divide-white/5">
+              ${filteredItems.length === 0 ? `<div class="px-4 py-3 text-[11px] text-zinc-500">Belum ada item di kategori ini.</div>` : ''}
+              ${filteredItems.map(item => {
+                const badgeCls = item.status === 'Done' ? 'badge-done' : (item.status === 'On Progress' ? 'badge-progress' : 'badge-pending');
+                return `
+                  <div class="px-4 py-3 flex items-start justify-between gap-3 hover:bg-white/[0.02] transition">
+                    <div onclick="openItemModal('${cat.id}', '${item.id}')" class="min-w-0 flex-1 cursor-pointer">
+                      <div class="text-[13px] font-semibold ${item.status === 'Done' ? 'text-zinc-400 line-through' : 'text-white'}">${esc(item.title)}</div>
+                      ${item.remarks ? `<div class="text-[11px] text-zinc-400 mt-0.5 leading-snug">${esc(item.remarks)}</div>` : ''}
+                      ${item.pic ? `<div class="inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 rounded-full bg-white/5 text-[9.5px] font-semibold text-zinc-300"><i data-lucide="user" class="w-2.5 h-2.5 text-orange-400"></i>${esc(item.pic)}</div>` : ''}
+                    </div>
+                    <button onclick="cycleItemStatus('${cat.id}', '${item.id}')" title="Ketuk untuk ganti status" class="shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold active:scale-95 transition ${badgeCls}">
+                      ${esc(item.status)}
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      catsCont.innerHTML = `
+        ${adminActionsHtml}
+        <div class="categories-grid">
+          ${cardsHtml || `<div class="dark-surface-card rounded-[24px] p-6 text-center text-xs text-zinc-400">Tidak ada item yang cocok dengan filter.</div>`}
+        </div>
+      `;
+    }
+
+    function cycleItemStatus(catId, itemId) {
+      const ev = getActiveEvent();
+      const cat = ev?.categories.find(c => c.id === catId);
+      const item = cat?.items.find(i => i.id === itemId);
+      if (!item) return;
+
+      const order = ['Pending', 'On Progress', 'Done'];
+      item.status = order[(order.indexOf(item.status) + 1) % order.length];
+      saveEvents();
+      renderAll();
+      showToast(`Status diubah ke ${item.status}`);
+    }
+
+    function toggleArchiveEvent(evId) {
+      if (!isAdmin()) return;
+      const ev = events.find(e => e.id === evId);
+      if (!ev) return;
+      ev.archived = !ev.archived;
+      saveEvents();
+      if (ev.archived) {
+        const nextActive = events.find(e => !e.archived);
+        if (nextActive) activeEventId = nextActive.id;
+        showToast('Event berhasil diarsipkan');
+        switchTab('events');
+      } else {
+        showToast('Event dipulihkan ke daftar aktif');
+        renderAll();
+      }
+    }
+
+    // ==================== TAB 3: MEETING ====================
+    function renderMeetingTab() {
+      const hero = document.getElementById('upcomingMeetingHeroCard');
+      const sortedMeetings = [...(upcomingMeetings || [])]
+        .filter(m => m && m.title)
+        .sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+
+      if (sortedMeetings.length > 0) {
+        const m = sortedMeetings[0];
+        const ev = events.find(e => e.id === m.eventId);
+        const moreCount = sortedMeetings.length - 1;
+        hero.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                <span class="text-[10.5px] font-bold uppercase tracking-wider text-white/90">Upcoming Meeting</span>
+              </div>
+              <h2 class="text-[18px] leading-snug font-black text-white mt-1.5">${esc(m.title)}</h2>
+              <p class="text-[11.5px] font-medium text-white/90 mt-0.5">${formatDate(m.date)} • ${esc(m.time || '00:00')} WIB</p>
+              ${ev ? `<p class="text-[11px] text-white/80 mt-0.5 truncate">${esc(ev.name)}</p>` : ''}
+            </div>
+            ${isAdmin() ? `
+              <button onclick="openUpcomingMeetingModal('${m.id}')" title="Edit Jadwal" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center shrink-0 transition">
+                <i data-lucide="pencil" class="w-3.5 h-3.5 text-white"></i>
+              </button>
+            ` : ''}
+          </div>
+          <div class="mt-3.5 flex flex-col gap-2">
+            <a href="${esc(m.zoomUrl || '#')}" target="_blank" rel="noopener noreferrer" class="w-full h-10 rounded-xl bg-white text-orange-600 font-extrabold text-[12px] flex items-center justify-center gap-1.5 shadow active:scale-[0.98] transition">
+              <i data-lucide="video" class="w-4 h-4"></i>
+              <span>Join Zoom Meeting</span>
+            </a>
+            <button onclick="openAllUpcomingMeetingsModal()" class="w-full h-8 rounded-xl bg-black/20 hover:bg-black/30 text-white text-[11px] font-bold flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i>
+              <span>Lihat jadwal meeting lainnya${moreCount > 0 ? ` (+${moreCount})` : ''}</span>
+            </button>
+          </div>
+        `;
+      } else {
+        hero.innerHTML = `
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[10.5px] font-bold uppercase tracking-wider text-white/80">Upcoming Meeting</div>
+              <div class="text-[16px] font-bold text-white mt-1">Belum ada jadwal meeting</div>
+              <div class="text-[11px] text-white/80 mt-0.5">Jadwal akan muncul otomatis di sini & dashboard Event</div>
+            </div>
+            ${isAdmin() ? `<button onclick="openUpcomingMeetingModal()" class="h-10 px-3.5 rounded-2xl bg-white text-orange-600 text-xs font-extrabold shrink-0">+ Jadwal</button>` : ''}
+          </div>
+        `;
+      }
+
+      document.getElementById('meetingEventsList').innerHTML = events.filter(e => !e.archived).map(ev => {
+        const notes = ev.meetings || [];
+        const latest = notes[0];
+        return `
+          <div onclick="openEventMeetingsModal('${ev.id}')" class="cursor-pointer dark-surface-card rounded-[24px] p-4 hover:border-orange-500/35 active:scale-[0.99] transition">
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="text-[14px] font-bold text-white">${esc(ev.name)}</h4>
+              <span class="shrink-0 px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-300 text-[10px] font-bold">${notes.length} Catatan</span>
+            </div>
+            ${latest ? `
+              <div class="mt-2.5 p-3 rounded-2xl bg-black/30 border border-white/5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11.5px] font-bold text-white truncate">${esc(latest.title)}</span>
+                  <span class="text-[10px] text-zinc-400 shrink-0">${formatDate(latest.date)}</span>
+                </div>
+                <p class="text-[11.5px] text-zinc-300 mt-1 line-clamp-2">${esc(latest.summary)}</p>
+              </div>
+            ` : `<p class="mt-2 text-[11.5px] text-zinc-500 italic">Belum ada summary meeting untuk event ini.</p>`}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openActiveEventMeetings() {
+      const ev = getActiveEvent();
+      if (ev) openEventMeetingsModal(ev.id);
+    }
+
+    function openAllUpcomingMeetingsModal() {
+      const sortedMeetings = [...(upcomingMeetings || [])]
+        .filter(m => m && m.title)
+        .sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+      const addBtn = document.getElementById('aumAddBtn');
+      if (addBtn) addBtn.classList.toggle('hidden', !isAdmin());
+
+      const list = document.getElementById('allUpcomingMeetingsList');
+      list.innerHTML = sortedMeetings.length === 0
+        ? `<div class="p-6 text-center text-xs text-zinc-400 bg-black/25 rounded-2xl">Belum ada jadwal Zoom meeting.</div>`
+        : sortedMeetings.map(m => {
+          const ev = events.find(e => e.id === m.eventId);
+          return `
+            <div class="p-3.5 rounded-2xl bg-black/35 border border-white/10">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-[13.5px] font-bold text-white">${esc(m.title)}</div>
+                  <div class="text-[11px] text-orange-400 font-semibold mt-0.5">${formatDate(m.date)} • ${esc(m.time || '00:00')} WIB</div>
+                  ${ev ? `<div class="text-[10.5px] text-zinc-400 mt-0.5 truncate">${esc(ev.name)}</div>` : ''}
+                </div>
+                ${isAdmin() ? `
+                  <button onclick="closeModal('allUpcomingMeetingsModal');openUpcomingMeetingModal('${m.id}');" title="Edit Jadwal" class="w-7 h-7 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-zinc-300 shrink-0 transition">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                  </button>
+                ` : ''}
+              </div>
+              <a href="${esc(m.zoomUrl || '#')}" target="_blank" rel="noopener noreferrer" class="mt-3 w-full h-9 rounded-xl bg-orange-500 hover:bg-orange-400 text-white text-[11.5px] font-bold flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="video" class="w-3.5 h-3.5"></i>
+                <span>Join Zoom Meeting</span>
+              </a>
+            </div>
+          `;
+        }).join('');
+      openModal('allUpcomingMeetingsModal');
+    }
+
+    function openUpcomingMeetingModal(umId = '') {
+      const sel = document.getElementById('umEventSelect');
+      sel.innerHTML = events.filter(e => !e.archived).map(e => `<option value="${e.id}">${esc(e.name)}</option>`).join('');
+      const m = umId ? upcomingMeetings.find(x => x.id === umId) : null;
+      document.getElementById('umModalTitle').textContent = m ? 'Edit Upcoming Meeting' : 'Tambah Upcoming Meeting';
+      document.getElementById('umIdInput').value = m ? m.id : '';
+      document.getElementById('umTitleInput').value = m ? m.title : '';
+      document.getElementById('umEventSelect').value = m ? m.eventId : (events[0]?.id || '');
+      document.getElementById('umDateInput').value = m ? m.date : new Date().toISOString().slice(0, 10);
+      document.getElementById('umTimeInput').value = m ? m.time : '19:30';
+      document.getElementById('umZoomInput').value = m ? m.zoomUrl : 'https://zoom.us/j/';
+      document.getElementById('umDeleteBtn').classList.toggle('hidden', !m);
+      openModal('upcomingMeetingModal');
+    }
+
+    function submitUpcomingMeetingForm(e) {
+      e.preventDefault();
+      const id = document.getElementById('umIdInput').value;
+      const payload = {
+        title: document.getElementById('umTitleInput').value.trim(),
+        eventId: document.getElementById('umEventSelect').value,
+        date: document.getElementById('umDateInput').value,
+        time: document.getElementById('umTimeInput').value,
+        zoomUrl: document.getElementById('umZoomInput').value.trim()
+      };
+      if (id) {
+        const m = upcomingMeetings.find(x => x.id === id);
+        if (m) Object.assign(m, payload);
+        showToast('Jadwal meeting diperbarui');
+      } else {
+        upcomingMeetings.push({ id: uid('um'), ...payload });
+        showToast('Jadwal meeting ditambahkan');
+      }
+      saveUpcomingMeetings();
+      closeModal('upcomingMeetingModal');
+      renderAll();
+    }
+
+    function deleteUpcomingMeeting() {
+      const id = document.getElementById('umIdInput').value;
+      upcomingMeetings = upcomingMeetings.filter(x => x.id !== id);
+      saveUpcomingMeetings();
+      closeModal('upcomingMeetingModal');
+      renderAll();
+      showToast('Jadwal meeting dihapus');
+    }
+
+    function openEventMeetingsModal(evId) {
+      meetingsTargetEventId = evId;
+      const ev = events.find(e => e.id === evId);
+      if (!ev) return;
+      document.getElementById('emEventSubtitle').textContent = ev.name;
+      document.getElementById('emAddNoteBtn').classList.toggle('hidden', !isAdmin());
+      renderEventMeetingsNotesList();
+      openModal('eventMeetingsModal');
+    }
+
+    function formatMeetingNoteShareText(ev, note) {
+      return [
+        `*MEETING SUMMARY — ${ev.name}*`,
+        `Judul: ${note.title}`,
+        `Tanggal: ${formatDate(note.date)}`,
+        ``,
+        `${note.summary}`,
+        ``,
+        `_Simplemice Event Organizer_`
+      ].join('\n');
+    }
+
+    function copyMeetingNote(noteId) {
+      const ev = events.find(x => x.id === meetingsTargetEventId);
+      const note = ev?.meetings?.find(n => n.id === noteId);
+      if (!ev || !note) return;
+      const text = formatMeetingNoteShareText(ev, note);
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Summary meeting disalin');
+      } catch (e) {
+        showToast('Gagal menyalin teks');
+      }
+    }
+
+    function shareMeetingNoteWA(noteId) {
+      const ev = events.find(x => x.id === meetingsTargetEventId);
+      const note = ev?.meetings?.find(n => n.id === noteId);
+      if (!ev || !note) return;
+      window.open(`https://wa.me/?text=${encodeURIComponent(formatMeetingNoteShareText(ev, note))}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function renderEventMeetingsNotesList() {
+      const ev = events.find(e => e.id === meetingsTargetEventId);
+      const list = document.getElementById('emNotesList');
+      const notes = ev?.meetings || [];
+      if (notes.length === 0) {
+        list.innerHTML = `<div class="p-6 text-center text-xs text-zinc-400 bg-black/25 rounded-2xl">Belum ada catatan meeting.</div>`;
+        return;
+      }
+      list.innerHTML = notes.map(n => `
+        <div class="p-3.5 rounded-2xl bg-black/35 border border-white/10">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[13px] font-bold text-white">${esc(n.title)}</div>
+              <div class="text-[10px] text-orange-400 font-semibold mt-0.5">${formatDate(n.date)}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="copyMeetingNote('${n.id}')" title="Copy Summary" class="w-7 h-7 rounded-full bg-white/5 hover:bg-white/15 text-zinc-200 flex items-center justify-center transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              </button>
+              <button onclick="shareMeetingNoteWA('${n.id}')" title="Share ke WhatsApp" class="w-7 h-7 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 flex items-center justify-center transition">
+                <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+              </button>
+              ${isAdmin() ? `
+                <button onclick="deleteMeetingNote('${n.id}')" title="Hapus" class="w-7 h-7 rounded-full bg-red-500/10 hover:bg-red-500/20 text-red-400 flex items-center justify-center transition">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              ` : ''}
+            </div>
+          </div>
+          <p class="text-[12px] text-zinc-300 mt-2 whitespace-pre-line leading-relaxed">${esc(n.summary)}</p>
+        </div>
+      `).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openAddMeetingNoteModal() {
+      document.getElementById('mnIdInput').value = '';
+      document.getElementById('mnTitleInput').value = '';
+      document.getElementById('mnDateInput').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('mnSummaryInput').value = '';
+      openModal('meetingNoteModal');
+    }
+
+    function submitMeetingNoteForm(e) {
+      e.preventDefault();
+      const ev = events.find(x => x.id === meetingsTargetEventId);
+      if (!ev) return;
+      if (!ev.meetings) ev.meetings = [];
+      ev.meetings.unshift({
+        id: uid('mt'),
+        title: document.getElementById('mnTitleInput').value.trim(),
+        date: document.getElementById('mnDateInput').value,
+        summary: document.getElementById('mnSummaryInput').value.trim()
+      });
+      saveEvents();
+      closeModal('meetingNoteModal');
+      renderEventMeetingsNotesList();
+      renderMeetingTab();
+      showToast('Summary meeting ditambahkan');
+    }
+
+    function deleteMeetingNote(noteId) {
+      const ev = events.find(x => x.id === meetingsTargetEventId);
+      if (!ev) return;
+      ev.meetings = (ev.meetings || []).filter(n => n.id !== noteId);
+      saveEvents();
+      renderEventMeetingsNotesList();
+      renderMeetingTab();
+      showToast('Catatan meeting dihapus');
+    }
+
+    // ==================== TAB 4: CREW ====================
+    function renderCrewTab() {
+      document.getElementById('crewEventsContainer').innerHTML = events.filter(e => !e.archived).map(ev => {
+        const crewList = ev.crew || [];
+        return `
+          <div class="dark-surface-card rounded-[24px] p-4">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div class="min-w-0">
+                <h4 class="text-[14px] font-bold text-white truncate">${esc(ev.name)}</h4>
+                <p class="text-[10.5px] text-zinc-400 mt-0.5">${formatDateRange(ev.startDate, ev.endDate)}</p>
+              </div>
+              ${isAdmin() ? `<button onclick="openAssignCrewModal('${ev.id}')" class="shrink-0 h-8 px-3 rounded-full bg-orange-500/20 hover:bg-orange-500/30 border border-orange-500/30 text-orange-300 text-[10.5px] font-bold">Atur Crew</button>` : ''}
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${crewList.length === 0 ? `<span class="text-[11px] text-zinc-500 italic">Belum ada crew ditugaskan.</span>` : ''}
+              ${crewList.map(c => `
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/40 border border-white/10">
+                  <span class="w-4 h-4 rounded-full text-[9px] font-bold text-white flex items-center justify-center" style="background:${c.color || '#ff6b00'}">${esc(c.name[0])}</span>
+                  <span class="text-[11px] font-bold text-white">${esc(c.name)}</span>
+                  <span class="text-[10px] text-orange-300">• ${esc(c.role)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('masterCrewList').innerHTML = masterCrew.map(mc => `
+        <div class="px-4 py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-black text-white shrink-0" style="background:${mc.color || '#ff6b00'}">${esc(mc.name[0])}</div>
+            <div class="min-w-0">
+              <div class="text-[13px] font-bold text-white truncate">${esc(mc.name)}</div>
+              <div class="text-[10.5px] text-zinc-400 truncate">${esc(mc.defaultRole)}</div>
+            </div>
+          </div>
+          <button onclick="openMasterCrewModal('${mc.id}')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 text-[10.5px] font-semibold text-zinc-300">Edit</button>
+        </div>
+      `).join('');
+    }
+
+    // ==================== ASSIGN CREW MODAL ====================
+    function openAssignCrewModal(evId) {
+      assignTargetEventId = evId;
+      const ev = events.find(e => e.id === evId);
+      if (!ev) return;
+      document.getElementById('assignCrewEventSubtitle').textContent = ev.name;
+
+      document.getElementById('assignCrewList').innerHTML = masterCrew.map(mc => {
+        const assigned = (ev.crew || []).find(c => c.crewId === mc.id || c.name === mc.name);
+        const currentRole = assigned ? assigned.role : mc.defaultRole;
+        const isCustom = !ROLE_PRESETS.includes(currentRole);
+
+        return `
+          <div class="p-3 rounded-2xl bg-black/35 border border-white/10 space-y-2" data-mc-id="${mc.id}">
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="checkbox" class="mc-check w-4 h-4 accent-orange-500 rounded" ${assigned ? 'checked' : ''} />
+              <span class="w-6 h-6 rounded-full text-[10px] font-bold text-white flex items-center justify-center" style="background:${mc.color}">${esc(mc.name[0])}</span>
+              <span class="text-[13px] font-bold text-white">${esc(mc.name)}</span>
+            </label>
+            <div class="pl-6 space-y-1.5">
+              <select onchange="this.nextElementSibling.classList.toggle('hidden', this.value !== '__custom__')" class="mc-role-sel w-full bg-[#1a1a22] border border-white/10 rounded-lg px-2.5 py-1.5 text-[11.5px] text-white">
+                ${ROLE_PRESETS.map(r => `<option value="${esc(r)}" ${(!isCustom && currentRole === r) ? 'selected' : ''}>${esc(r)}</option>`).join('')}
+                <option value="__custom__" ${isCustom ? 'selected' : ''}>Lainnya (tulis sendiri)...</option>
+              </select>
+              <input type="text" placeholder="Tulis role..." value="${isCustom ? esc(currentRole) : ''}" class="mc-role-custom ${isCustom ? '' : 'hidden'} w-full bg-[#1a1a22] border border-orange-500/40 rounded-lg px-2.5 py-1.5 text-[11.5px] text-white" />
+            </div>
+          </div>
+        `;
+      }).join('');
+      openModal('assignCrewModal');
+    }
+
+    function saveAssignedCrew() {
+      const ev = events.find(e => e.id === assignTargetEventId);
+      if (!ev) return;
+      const newCrew = [];
+      document.querySelectorAll('#assignCrewList [data-mc-id]').forEach(row => {
+        if (!row.querySelector('.mc-check').checked) return;
+        const mc = masterCrew.find(x => x.id === row.getAttribute('data-mc-id'));
+        const selVal = row.querySelector('.mc-role-sel').value;
+        const customVal = row.querySelector('.mc-role-custom').value.trim();
+        newCrew.push({ crewId: mc.id, name: mc.name, role: selVal === '__custom__' ? (customVal || 'Crew') : selVal, color: mc.color });
+      });
+      ev.crew = newCrew;
+      saveEvents();
+      closeModal('assignCrewModal');
+      renderAll();
+      showToast('Penugasan crew diperbarui');
+    }
+
+    // ==================== EVENT / CAT / ITEM / MASTER CREW MODALS ====================
+    function openEventModal(evId = '') {
+      const ev = evId ? events.find(e => e.id === evId) : null;
+      document.getElementById('eventModalTitle').textContent = ev ? 'Edit Event' : 'Tambah Event Baru';
+      document.getElementById('evIdInput').value = ev ? ev.id : '';
+      document.getElementById('evNameInput').value = ev ? ev.name : '';
+      document.getElementById('evStartInput').value = ev ? ev.startDate : new Date().toISOString().slice(0, 10);
+      document.getElementById('evEndInput').value = ev ? ev.endDate : new Date().toISOString().slice(0, 10);
+      document.getElementById('evLocationInput').value = ev ? ev.location : '';
+      document.getElementById('evDeleteBtn').classList.toggle('hidden', !ev);
+      openModal('eventModal');
+    }
+
+    function submitEventForm(e) {
+      e.preventDefault();
+      const id = document.getElementById('evIdInput').value;
+      const payload = {
+        name: document.getElementById('evNameInput').value.trim(),
+        startDate: document.getElementById('evStartInput').value,
+        endDate: document.getElementById('evEndInput').value,
+        location: document.getElementById('evLocationInput').value.trim()
+      };
+      if (id) {
+        const ev = events.find(x => x.id === id);
+        if (ev) Object.assign(ev, payload);
+        showToast('Event diperbarui');
+      } else {
+        const newEv = {
+          id: uid('ev'),
+          ...payload,
+          archived: false,
+          crew: [],
+          meetings: [],
+          categories: [{ id: uid('cat'), name: 'General', items: [] }]
+        };
+        events.unshift(newEv);
+        activeEventId = newEv.id;
+        showToast('Event baru ditambahkan');
+      }
+      saveEvents();
+      closeModal('eventModal');
+      renderAll();
+    }
+
+    function deleteActiveEditingEvent() {
+      const id = document.getElementById('evIdInput').value;
+      events = events.filter(e => e.id !== id);
+      if (activeEventId === id) activeEventId = events[0]?.id || null;
+      saveEvents();
+      closeModal('eventModal');
+      renderAll();
+      showToast('Event dihapus');
+    }
+
+    function openEventSwitcherModal() {
+      const visible = isGuest() ? events.filter(e => !e.archived) : events;
+      document.getElementById('eventSwitcherList').innerHTML = visible.map(ev => `
+        <button onclick="activeEventId='${ev.id}';statusFilter='All';picFilter='All';closeModal('eventSwitcherModal');renderAll();" class="w-full text-left p-3.5 rounded-2xl border transition ${ev.id === activeEventId ? 'bg-orange-500/20 border-orange-500' : 'bg-black/30 border-white/10 hover:border-white/20'}">
+          <div class="text-[13px] font-bold text-white">${esc(ev.name)} ${ev.archived ? '<span class="text-[9.5px] text-zinc-400">(Arsip)</span>' : ''}</div>
+          <div class="text-[10.5px] text-zinc-400 mt-0.5">${formatDateRange(ev.startDate, ev.endDate)}</div>
+        </button>
+      `).join('');
+      openModal('eventSwitcherModal');
+    }
+
+    function openCategoryModal() {
+      document.getElementById('catNameInput').value = '';
+      openModal('categoryModal');
+    }
+
+    function submitCategoryForm(e) {
+      e.preventDefault();
+      const ev = getActiveEvent();
+      if (!ev) return;
+      ev.categories.push({ id: uid('cat'), name: document.getElementById('catNameInput').value.trim(), items: [] });
+      saveEvents();
+      closeModal('categoryModal');
+      renderAll();
+      showToast('Kategori ditambahkan');
+    }
+
+    function openItemModal(catId = '', itemId = '') {
+      const ev = getActiveEvent();
+      if (!ev) return;
+      const catSel = document.getElementById('itemCatSelect');
+      catSel.innerHTML = ev.categories.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+      const picSel = document.getElementById('itemPicSelect');
+      picSel.innerHTML = `<option value="">-- Tanpa PIC --</option>` + (ev.crew || []).map(c => `<option value="${esc(c.name)}">${esc(c.name)} (${esc(c.role)})</option>`).join('');
+
+      let item = null;
+      if (itemId) {
+        item = ev.categories.find(x => x.id === catId)?.items.find(i => i.id === itemId);
+      }
+
+      document.getElementById('itemModalTitle').textContent = item ? 'Update Item Checklist' : 'Tambah Item Baru';
+      document.getElementById('itemIdInput').value = item ? item.id : '';
+      document.getElementById('itemCatIdOriginalInput').value = catId || (ev.categories[0]?.id || '');
+      catSel.value = catId || (ev.categories[0]?.id || '');
+      document.getElementById('itemTitleInput').value = item ? item.title : '';
+      document.getElementById('itemStatusSelect').value = item ? item.status : 'Pending';
+      picSel.value = item ? (item.pic || '') : '';
+      document.getElementById('itemRemarksInput').value = item ? (item.remarks || '') : '';
+
+      document.getElementById('itemTitleInput').disabled = isGuest();
+      document.getElementById('itemCatSelectWrap').classList.toggle('hidden', isGuest());
+      document.getElementById('itemPicWrap').classList.toggle('hidden', isGuest());
+      document.getElementById('itemDeleteBtn').classList.toggle('hidden', !item || isGuest());
+
+      openModal('itemModal');
+    }
+
+    function submitItemForm(e) {
+      e.preventDefault();
+      const ev = getActiveEvent();
+      if (!ev) return;
+      const itemId = document.getElementById('itemIdInput').value;
+      const origCatId = document.getElementById('itemCatIdOriginalInput').value;
+      const targetCatId = isGuest() ? origCatId : document.getElementById('itemCatSelect').value;
+
+      if (itemId) {
+        const origCat = ev.categories.find(c => c.id === origCatId);
+        const item = origCat?.items.find(i => i.id === itemId);
+        if (!item) return;
+        item.status = document.getElementById('itemStatusSelect').value;
+        item.remarks = document.getElementById('itemRemarksInput').value.trim();
+        if (isAdmin()) {
+          item.title = document.getElementById('itemTitleInput').value.trim();
+          item.pic = document.getElementById('itemPicSelect').value;
+          if (origCatId !== targetCatId) {
+            origCat.items = origCat.items.filter(i => i.id !== itemId);
+            const tCat = ev.categories.find(c => c.id === targetCatId);
+            if (tCat) tCat.items.push(item);
+          }
+        }
+        showToast('Item diperbarui');
+      } else {
+        const tCat = ev.categories.find(c => c.id === targetCatId);
+        if (!tCat) return;
+        tCat.items.push({
+          id: uid('i'),
+          title: document.getElementById('itemTitleInput').value.trim(),
+          status: document.getElementById('itemStatusSelect').value,
+          pic: document.getElementById('itemPicSelect').value,
+          remarks: document.getElementById('itemRemarksInput').value.trim()
+        });
+        showToast('Item ditambahkan');
+      }
+      saveEvents();
+      closeModal('itemModal');
+      renderAll();
+    }
+
+    function deleteItemFromModal() {
+      const ev = getActiveEvent();
+      const itemId = document.getElementById('itemIdInput').value;
+      const origCatId = document.getElementById('itemCatIdOriginalInput').value;
+      const cat = ev?.categories.find(c => c.id === origCatId);
+      if (cat) cat.items = cat.items.filter(i => i.id !== itemId);
+      saveEvents();
+      closeModal('itemModal');
+      renderAll();
+      showToast('Item dihapus');
+    }
+
+    function openMasterCrewModal(mcId = '') {
+      const mc = mcId ? masterCrew.find(x => x.id === mcId) : null;
+      const sel = document.getElementById('mcRoleSelect');
+      sel.innerHTML = ROLE_PRESETS.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join('');
+      document.getElementById('masterCrewModalTitle').textContent = mc ? 'Edit Master Crew' : 'Tambah Master Crew';
+      document.getElementById('mcIdInput').value = mc ? mc.id : '';
+      document.getElementById('mcNameInput').value = mc ? mc.name : '';
+      sel.value = mc && ROLE_PRESETS.includes(mc.defaultRole) ? mc.defaultRole : ROLE_PRESETS[0];
+      document.getElementById('mcDeleteBtn').classList.toggle('hidden', !mc);
+      openModal('masterCrewModal');
+    }
+
+    function submitMasterCrewForm(e) {
+      e.preventDefault();
+      const id = document.getElementById('mcIdInput').value;
+      const name = document.getElementById('mcNameInput').value.trim();
+      const defaultRole = document.getElementById('mcRoleSelect').value;
+      if (id) {
+        const mc = masterCrew.find(x => x.id === id);
+        if (mc) { mc.name = name; mc.defaultRole = defaultRole; }
+        showToast('Master crew diperbarui');
+      } else {
+        masterCrew.push({ id: uid('mc'), name, defaultRole, color: AVATAR_COLORS[masterCrew.length % AVATAR_COLORS.length] });
+        showToast('Master crew ditambahkan');
+      }
+      saveMasterCrew();
+      closeModal('masterCrewModal');
+      renderAll();
+    }
+
+    function deleteMasterCrewFromModal() {
+      masterCrew = masterCrew.filter(x => x.id !== document.getElementById('mcIdInput').value);
+      saveMasterCrew();
+      closeModal('masterCrewModal');
+      renderAll();
+      showToast('Crew dihapus dari master');
+    }
+
+    // ==================== BACKUP / RESTORE / RESET ====================
+    function exportDataJSON() {
+      const blob = new Blob([JSON.stringify({ events, masterCrew, upcomingMeetings }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `checklist-event-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON berhasil diunduh');
+    }
+
+    function importDataJSON(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (Array.isArray(parsed.events)) events = parsed.events;
+          if (Array.isArray(parsed.masterCrew)) masterCrew = parsed.masterCrew;
+          if (Array.isArray(parsed.upcomingMeetings)) upcomingMeetings = parsed.upcomingMeetings;
+          saveEvents(); saveMasterCrew(); saveUpcomingMeetings();
+          renderAll();
+          showToast('Backup berhasil dipulihkan');
+        } catch (err) {
+          showToast('Format file JSON tidak valid');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function confirmResetDummy() {
+      events = getDefaultEvents();
+      masterCrew = getDefaultMasterCrew();
+      upcomingMeetings = getDefaultUpcomingMeetings();
+      activeEventId = events[0].id;
+      saveEvents(); saveMasterCrew(); saveUpcomingMeetings();
+      renderAll();
+      showToast('Data dummy dikembalikan');
+    }
+
+    // ==================== BOOT ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      applyDesktopView();
+      switchTab('events');
+      if (!userRole) showLoginScreen();
+      else hideLoginScreen();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
