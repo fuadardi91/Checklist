@@ -93,13 +93,19 @@
     }
 
     .pb-scroll-safe {
-      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
     }
 
+    /* Menu bawah lebih mepet ke bawah, tetap aman dari garis Home Indicator iPhone */
     .nav-bottom-safe {
-      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      bottom: max(8px, calc(env(safe-area-inset-bottom, 0px) - 12px));
     }
 
+    /* Tambah padding atas otomatis agar header tidak masuk ke status bar iPhone */
+    .header-top-safe {
+      padding-top: calc(16px + env(safe-area-inset-top, 0px));
+    }
+    
     /* App Shell Responsiveness */
     #appShell {
       width: 100%;
@@ -304,7 +310,7 @@
   <!-- ==================== APP SHELL ==================== -->
   <div id="appShell" class="ambient-bg">
     <!-- Uniform Static Header -->
-    <header class="shrink-0 px-4 pt-4 pb-3 flex items-center justify-between gap-3">
+    <header class="shrink-0 px-4 header-top-safe pb-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 min-w-0">
         <img src="logosm.png" alt="Checklist Event Icon" class="w-9 h-9 rounded-xl object-cover shadow-lg shadow-orange-500/20 border border-white/10 shrink-0" />
         <div class="min-w-0">
