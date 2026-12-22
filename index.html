@@ -223,6 +223,127 @@
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
     }
+
+    /* ==================== DESKTOP 3-COLUMN DASHBOARD VIEW ==================== */
+    #desktopSidebar {
+      display: none;
+    }
+    #desktopRightPanel {
+      display: none;
+    }
+
+    body.desktop-view #appShell {
+      max-width: none !important;
+      width: 100vw !important;
+      margin: 0 !important;
+      height: 100dvh;
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      border-left: none !important;
+      border-right: none !important;
+      background: #09090c;
+    }
+
+    /* Hide mobile-only header & bottom bar in Desktop View */
+    body.desktop-view #mainContentColumn > header,
+    body.desktop-view #mainContentColumn > nav.floating-pill-nav {
+      display: none !important;
+    }
+
+    /* Left Sidebar (Oranye Gradasi Gelap, Teks Putih) */
+    body.desktop-view #desktopSidebar {
+      display: flex;
+      flex-direction: column;
+      width: 248px;
+      shrink: 0;
+      flex-shrink: 0;
+      background: linear-gradient(180deg, #ff6b00 0%, #c2410c 42%, #7c2d12 78%, #431407 100%);
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 20px 14px;
+      color: #ffffff;
+      box-shadow: 6px 0 32px -12px rgba(255, 107, 0, 0.35);
+      z-index: 20;
+    }
+
+    body.desktop-view .ds-nav-btn {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+      transition: all 0.18s ease;
+    }
+    body.desktop-view .ds-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+    body.desktop-view .ds-nav-btn.active {
+      background: #ffffff;
+      color: #c2410c;
+      font-weight: 800;
+      box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.38);
+    }
+
+    /* Center Main Area */
+    body.desktop-view #mainContentColumn {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 80% 35% at 50% -10%, rgba(255, 107, 0, 0.16), transparent 65%),
+        #0b0b0f;
+      padding-top: 16px;
+    }
+
+    /* Right Summary Sidebar (Gelap seperti Mobile View) */
+    body.desktop-view #desktopRightPanel {
+      display: flex;
+      flex-direction: column;
+      width: 310px;
+      flex-shrink: 0;
+      height: 100%;
+      background: #0e0e13;
+      border-left: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 18px 16px;
+      overflow-y: auto;
+      gap: 14px;
+    }
+
+
+    /* ==================== DESKTOP INLINE EDITING ==================== */
+    .inline-status-select {
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      padding: 4px 22px 4px 10px;
+      border-radius: 9999px;
+      font-size: 10px;
+      font-weight: 700;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 7px center;
+      outline: none;
+      transition: all 0.15s ease;
+    }
+    .inline-status-select option {
+      background: #141418;
+      color: #ffffff;
+    }
+    .inline-edit-active {
+      background: rgba(255, 107, 0, 0.06);
+      border-color: rgba(255, 107, 0, 0.35) !important;
+      border-radius: 14px;
+    }
+
   </style>
 </head>
 <body class="h-[100dvh] w-full bg-[#070709] text-white overflow-hidden">
@@ -312,6 +433,67 @@
 
   <!-- ==================== APP SHELL ==================== -->
   <div id="appShell" class="ambient-bg">
+    <!-- ==================== DESKTOP LEFT SIDEBAR ==================== -->
+    <aside id="desktopSidebar">
+      <div class="flex items-center gap-2.5 px-2 pb-6 border-b border-white/15">
+        <img src="logosm.png" alt="Simplemice" class="w-10 h-10 rounded-xl object-cover shadow-lg border border-white/25 shrink-0" />
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="text-[15px] font-black tracking-tight text-white truncate">Checklist Event</span>
+            <span id="dsSyncIndicator" title="Status Cloud Sync" class="w-2 h-2 rounded-full bg-emerald-300 shrink-0"></span>
+          </div>
+          <div class="text-[10.5px] font-medium text-white/80 truncate">Simplemice EO</div>
+        </div>
+      </div>
+
+      <div class="mt-5 flex-1 flex flex-col gap-1.5">
+        <div class="px-3 mb-1 text-[10px] font-bold uppercase tracking-widest text-white/60">Menu Utama</div>
+        <button id="dsNavEvents" onclick="switchTab('events')" class="ds-nav-btn">
+          <i data-lucide="calendar-days" class="w-4 h-4 shrink-0"></i>
+          <span>Event</span>
+        </button>
+        <button id="dsNavChecklist" onclick="switchTab('checklist')" class="ds-nav-btn">
+          <i data-lucide="list-checks" class="w-4 h-4 shrink-0"></i>
+          <span>Checklist</span>
+        </button>
+        <button id="dsNavMeeting" onclick="switchTab('meeting')" class="ds-nav-btn">
+          <i data-lucide="video" class="w-4 h-4 shrink-0"></i>
+          <span>Meeting</span>
+        </button>
+        <button id="dsNavCrew" onclick="switchTab('crew')" class="ds-nav-btn">
+          <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
+          <span>Crew</span>
+        </button>
+
+        <div id="dsQuickActions" class="mt-6 pt-5 border-t border-white/15 space-y-2">
+          <div class="px-3 text-[10px] font-bold uppercase tracking-widest text-white/60">Aksi Cepat</div>
+          <button onclick="openEventModal()" class="w-full h-10 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[12px] font-bold flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Event Baru</span>
+          </button>
+          <button onclick="exportDataJSON()" class="w-full h-9 rounded-xl bg-black/20 hover:bg-black/30 text-white/90 text-[11.5px] font-semibold flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Backup JSON</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-white/15 space-y-2">
+        <button onclick="toggleDesktopView()" class="w-full h-9 px-3 rounded-xl bg-black/25 hover:bg-black/35 text-white text-[11.5px] font-semibold flex items-center justify-between transition">
+          <span class="flex items-center gap-2"><i data-lucide="smartphone" class="w-3.5 h-3.5"></i><span>Mobile View</span></span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-white/70"></i>
+        </button>
+        <button onclick="logout()" class="w-full h-9 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-[11.5px] font-semibold flex items-center justify-between transition">
+          <span class="flex items-center gap-2">
+            <span id="dsRoleDot" class="w-2 h-2 rounded-full bg-amber-300"></span>
+            <span id="dsRoleLabel">Admin</span>
+          </span>
+          <i data-lucide="log-out" class="w-3.5 h-3.5 text-white/80"></i>
+        </button>
+      </div>
+    </aside>
+
+    <div id="mainContentColumn" class="flex-1 min-w-0 flex flex-col overflow-hidden">
     <!-- Uniform Static Header -->
     <header class="shrink-0 px-4 safe-top pb-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 min-w-0">
@@ -567,6 +749,54 @@
         <span class="nav-label">Crew</span>
       </button>
     </nav>
+    </div><!-- /#mainContentColumn -->
+
+    <!-- ==================== DESKTOP RIGHT SUMMARY PANEL ==================== -->
+    <aside id="desktopRightPanel" class="no-scrollbar">
+      <div class="flex items-center justify-between">
+        <h3 class="text-[14px] font-extrabold text-white tracking-tight">Ringkasan</h3>
+        <span id="drpBadge" class="px-2.5 py-0.5 rounded-full bg-orange-500/15 border border-orange-500/30 text-[10px] font-bold text-orange-400">Semua Event</span>
+      </div>
+
+      <!-- 2 Small Metric Cards -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="dark-surface-card rounded-2xl p-3.5">
+          <div class="w-7 h-7 rounded-lg bg-emerald-500/15 flex items-center justify-center text-emerald-400 mb-2">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+          </div>
+          <div id="drpDoneCount" class="text-[20px] font-black text-white leading-none">0</div>
+          <div class="text-[10.5px] text-zinc-400 mt-1">Tugas Done</div>
+        </div>
+        <div class="dark-surface-card rounded-2xl p-3.5">
+          <div class="w-7 h-7 rounded-lg bg-amber-500/15 flex items-center justify-center text-amber-400 mb-2">
+            <i data-lucide="clock" class="w-4 h-4"></i>
+          </div>
+          <div id="drpPendingCount" class="text-[20px] font-black text-white leading-none">0</div>
+          <div class="text-[10.5px] text-zinc-400 mt-1">Prog / Pending</div>
+        </div>
+      </div>
+
+      <!-- Main Percentage Summary -->
+      <div class="dark-surface-card rounded-2xl p-4">
+        <div id="drpMainTitle" class="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider">Total Progress</div>
+        <div class="flex items-baseline justify-between mt-1">
+          <div id="drpMainPct" class="text-[32px] font-black text-white leading-none">0%</div>
+          <div id="drpMainSub" class="text-[11px] text-zinc-400 font-medium">0 / 0 Tugas</div>
+        </div>
+        <div class="mt-3 w-full h-2 rounded-full bg-zinc-800 overflow-hidden">
+          <div id="drpMainBar" class="h-full rounded-full bg-gradient-to-r from-orange-500 to-amber-400 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Breakdown List (Events or Categories) -->
+      <div class="flex-1 min-h-0 flex flex-col">
+        <div id="drpListTitle" class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-2.5">Progress per Event</div>
+        <div id="drpListContainer" class="space-y-2 overflow-y-auto no-scrollbar pr-0.5"></div>
+      </div>
+
+      <!-- Upcoming Meeting Shortcut -->
+      <div id="drpMeetingCard" class="shrink-0"></div>
+    </aside>
   </div>
 
   <!-- ==================== MODALS ==================== -->
@@ -974,6 +1204,10 @@
     let assignTargetEventId = null;
     let meetingsTargetEventId = null;
     let enteredPin = '';
+    let editingInlineItem = null;   // { catId, itemId }
+    let editingInlineCat = null;    // catId
+    let editingInlineEvent = null;  // evId
+    const isDesktopMode = () => document.body.classList.contains('desktop-view');
     let profileEmojis = { admin: '😎', guest: '🦊' };
     const isAdmin = () => userRole === 'admin';
     const isGuest = () => userRole === 'guest';
@@ -1403,6 +1637,12 @@
         masterCrewSec.classList.add('hidden');
         backupSec.classList.add('hidden');
       }
+      const dsDot = document.getElementById('dsRoleDot');
+      const dsLabel = document.getElementById('dsRoleLabel');
+      const dsQuick = document.getElementById('dsQuickActions');
+      if (dsDot) dsDot.className = isAdmin() ? 'w-2 h-2 rounded-full bg-amber-300' : 'w-2 h-2 rounded-full bg-emerald-300';
+      if (dsLabel) dsLabel.textContent = isAdmin() ? 'Admin' : 'Guest';
+      if (dsQuick) dsQuick.classList.toggle('hidden', !isAdmin());
     }
 
     function applyDesktopView() {
@@ -1437,8 +1677,97 @@
             ? 'nav-pill h-11 px-4 rounded-full flex items-center gap-2 text-[12px] font-bold transition bg-white text-black shadow-lg'
             : 'nav-pill h-11 px-3 rounded-full flex items-center gap-1.5 text-[12px] font-semibold transition text-zinc-400 hover:text-white';
         }
+        const dsNav = document.getElementById('dsNav' + cap);
+        if (dsNav) dsNav.classList.toggle('active', t === tab);
       });
       renderAll();
+    }
+
+    function renderDesktopRightPanel() {
+      const panel = document.getElementById('desktopRightPanel');
+      if (!panel) return;
+      const badge = document.getElementById('drpBadge');
+      const doneEl = document.getElementById('drpDoneCount');
+      const pendEl = document.getElementById('drpPendingCount');
+      const mainTitle = document.getElementById('drpMainTitle');
+      const mainPct = document.getElementById('drpMainPct');
+      const mainSub = document.getElementById('drpMainSub');
+      const mainBar = document.getElementById('drpMainBar');
+      const listTitle = document.getElementById('drpListTitle');
+      const listCont = document.getElementById('drpListContainer');
+      const meetCard = document.getElementById('drpMeetingCard');
+
+      const activeEvents = events.filter(e => !e.archived);
+      const ev = getActiveEvent();
+
+      if (activeTab === 'checklist' && ev) {
+        const st = getEventStats(ev);
+        badge.textContent = 'Event Aktif';
+        mainTitle.textContent = ev.name;
+        mainPct.textContent = `${st.pct}%`;
+        mainSub.textContent = `${st.done} / ${st.total} Tugas`;
+        mainBar.style.width = `${st.pct}%`;
+        doneEl.textContent = st.done;
+        pendEl.textContent = st.progress + st.pending;
+        listTitle.textContent = 'Progress per Kategori';
+        listCont.innerHTML = (ev.categories || []).map(cat => {
+          const cSt = calcStats(cat.items || []);
+          return `
+            <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[12px] font-semibold text-white truncate">${esc(cat.name)}</div>
+                <div class="text-[10px] text-zinc-400">${cSt.done} / ${cSt.total} Done</div>
+              </div>
+              <span class="text-[12px] font-black ${cSt.pct === 100 ? 'text-emerald-400' : 'text-orange-400'} shrink-0">${cSt.pct}%</span>
+            </div>
+          `;
+        }).join('') || `<div class="text-[11px] text-zinc-500 italic">Belum ada kategori.</div>`;
+      } else {
+        const totalSt = calcStats(activeEvents.flatMap(e => (e.categories || []).flatMap(c => c.items || [])));
+        badge.textContent = `${activeEvents.length} Event Aktif`;
+        mainTitle.textContent = 'Total Semua Event';
+        mainPct.textContent = `${totalSt.pct}%`;
+        mainSub.textContent = `${totalSt.done} / ${totalSt.total} Tugas`;
+        mainBar.style.width = `${totalSt.pct}%`;
+        doneEl.textContent = totalSt.done;
+        pendEl.textContent = totalSt.progress + totalSt.pending;
+        listTitle.textContent = 'Progress per Event';
+        listCont.innerHTML = activeEvents.map(item => {
+          const st = getEventStats(item);
+          return `
+            <button onclick="openEventChecklist('${item.id}')" class="w-full text-left p-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/5 flex items-center justify-between gap-2 transition">
+              <div class="min-w-0">
+                <div class="text-[12px] font-semibold text-white truncate">${esc(item.name)}</div>
+                <div class="text-[10px] text-zinc-400">${st.done} / ${st.total} Done</div>
+              </div>
+              <span class="text-[12px] font-black ${st.pct === 100 ? 'text-emerald-400' : 'text-orange-400'} shrink-0">${st.pct}%</span>
+            </button>
+          `;
+        }).join('') || `<div class="text-[11px] text-zinc-500 italic">Belum ada event aktif.</div>`;
+      }
+
+      const sortedMeetings = [...(upcomingMeetings || [])]
+        .filter(m => m && m.title)
+        .sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+      if (sortedMeetings.length > 0) {
+        const m = sortedMeetings[0];
+        meetCard.innerHTML = `
+          <div class="rounded-2xl p-3.5 bg-gradient-to-br from-orange-500/20 to-[#141418] border border-orange-500/30">
+            <div class="text-[9.5px] font-bold uppercase tracking-wider text-orange-400 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse"></span>
+              Upcoming Zoom
+            </div>
+            <div class="text-[12.5px] font-bold text-white mt-1 truncate">${esc(m.title)}</div>
+            <div class="text-[10.5px] text-zinc-300 mt-0.5">${formatDate(m.date)} • ${esc(m.time || '00:00')} WIB</div>
+            <a href="${esc(m.zoomUrl || '#')}" target="_blank" rel="noopener noreferrer" class="mt-2.5 w-full h-8 rounded-lg bg-orange-500 hover:bg-orange-400 text-white text-[11px] font-bold flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="video" class="w-3.5 h-3.5"></i>
+              <span>Join Zoom</span>
+            </a>
+          </div>
+        `;
+      } else {
+        meetCard.innerHTML = '';
+      }
     }
 
     function renderAll() {
@@ -1446,6 +1775,7 @@
       renderChecklistTab();
       renderMeetingTab();
       renderCrewTab();
+      renderDesktopRightPanel();
       if (window.lucide) lucide.createIcons();
     }
 
@@ -1533,6 +1863,26 @@
         const pendW = st.total ? (st.pending / st.total) * 100 : 0;
         const crewCount = (ev.crew || []).length;
 
+        if (isDesktopMode() && isAdmin() && editingInlineEvent === ev.id) {
+          return `
+            <div class="dark-surface-card inline-edit-active border rounded-[24px] p-4 space-y-2.5" onfocusout="handleInlineEventBlur(event, '${ev.id}')">
+              <input id="inlineEvName_${ev.id}" value="${esc(ev.name)}" placeholder="Nama event..." class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-[13.5px] font-bold text-white focus:outline-none focus:border-orange-500" />
+              <div class="grid grid-cols-2 gap-2">
+                <input id="inlineEvStart_${ev.id}" type="date" value="${esc(ev.startDate || '')}" class="w-full bg-black/50 border border-white/15 rounded-lg px-2.5 py-1.5 text-[11px] text-white focus:outline-none focus:border-orange-500" />
+                <input id="inlineEvEnd_${ev.id}" type="date" value="${esc(ev.endDate || '')}" class="w-full bg-black/50 border border-white/15 rounded-lg px-2.5 py-1.5 text-[11px] text-white focus:outline-none focus:border-orange-500" />
+              </div>
+              <input id="inlineEvLoc_${ev.id}" value="${esc(ev.location || '')}" placeholder="Lokasi..." class="w-full bg-black/50 border border-white/15 rounded-lg px-3 py-1.5 text-[11.5px] text-zinc-200 focus:outline-none focus:border-orange-500" />
+              <div class="flex items-center justify-end gap-1.5 pt-1">
+                <button type="button" onmousedown="event.preventDefault();deleteInlineEvent('${ev.id}')" title="Hapus event" class="w-8 h-8 rounded-lg bg-red-500/20 hover:bg-red-500/35 text-red-400 flex items-center justify-center transition">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" onmousedown="event.preventDefault();saveInlineEvent('${ev.id}')" title="Simpan perubahan" class="w-8 h-8 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center transition">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        }
         return `
           <div onclick="openEventChecklist('${ev.id}')" class="cursor-pointer dark-surface-card rounded-[24px] p-4 hover:border-orange-500/30 active:scale-[0.99] transition">
             <div class="flex items-start justify-between gap-2">
@@ -1571,7 +1921,7 @@
               ${isAdmin() ? `
                 <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
                   <button onclick="openAssignCrewModal('${ev.id}')" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 text-[10px] font-semibold text-zinc-200">Crew (${crewCount})</button>
-                  <button onclick="openEventModal('${ev.id}')" class="w-7 h-7 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-zinc-300">
+                  <button onclick="${isDesktopMode() ? `startInlineEvent('${ev.id}')` : `openEventModal('${ev.id}')`}" class="w-7 h-7 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-zinc-300">
                     <i data-lucide="pencil" class="w-3 h-3"></i>
                   </button>
                 </div>
@@ -1630,7 +1980,7 @@
               <i data-lucide="folder-plus" class="w-3.5 h-3.5 text-orange-400"></i>
               <span>+ Kategori</span>
             </button>
-            <button onclick="openItemModal()" class="h-8 px-3 rounded-full bg-orange-500 hover:bg-orange-400 text-[11px] font-bold text-white flex items-center gap-1">
+            <button onclick="${isDesktopMode() ? `addInlineItem()` : `openItemModal()`}" class="h-8 px-3 rounded-full bg-orange-500 hover:bg-orange-400 text-[11px] font-bold text-white flex items-center gap-1">
               <i data-lucide="plus" class="w-3.5 h-3.5"></i>
               <span>+ Item</span>
             </button>
@@ -1661,20 +2011,32 @@
         cardsHtml += `
           <div class="dark-surface-card rounded-[24px] overflow-hidden">
             <div class="px-4 pt-3.5 pb-2.5 border-b border-white/5">
-              <div class="flex items-center justify-between gap-2">
-                <h4 class="text-[13.5px] font-bold text-white truncate">${esc(cat.name)}</h4>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <span class="text-[11px] font-bold text-emerald-400 mr-0.5">${cSt.pct}%</span>
-                  ${isAdmin() ? `
-                    <button onclick="openCategoryModal('${cat.id}')" title="Edit / Hapus kategori" class="w-6 h-6 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-zinc-300">
-                      <i data-lucide="pencil" class="w-3 h-3"></i>
-                    </button>
-                    <button onclick="openItemModal('${cat.id}')" title="Tambah item" class="w-6 h-6 rounded-full bg-white/5 hover:bg-orange-500/30 flex items-center justify-center text-zinc-300">
-                      <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                    </button>
-                  ` : ''}
+              ${(isDesktopMode() && isAdmin() && editingInlineCat === cat.id) ? `
+                <div class="flex items-center gap-1.5" onfocusout="handleInlineCatBlur(event, '${cat.id}')">
+                  <input id="inlineCatInput_${cat.id}" value="${esc(cat.name)}" onkeydown="if(event.key==='Enter')saveInlineCat('${cat.id}');if(event.key==='Escape')cancelInlineCat();" class="flex-1 min-w-0 bg-black/50 border border-orange-500/50 rounded-lg px-2.5 py-1 text-[13px] font-bold text-white focus:outline-none" autofocus />
+                  <button type="button" onmousedown="event.preventDefault();saveInlineCat('${cat.id}')" title="Simpan" class="w-7 h-7 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button type="button" onmousedown="event.preventDefault();deleteInlineCat('${cat.id}')" title="Hapus kategori" class="w-7 h-7 rounded-lg bg-red-500/20 hover:bg-red-500/35 text-red-400 flex items-center justify-center shrink-0">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
                 </div>
-              </div>
+              ` : `
+                <div class="flex items-center justify-between gap-2">
+                  <h4 ${isDesktopMode() && isAdmin() ? `onclick="startInlineCat('${cat.id}')" title="Klik untuk edit nama kategori"` : ''} class="text-[13.5px] font-bold text-white truncate ${isDesktopMode() && isAdmin() ? 'cursor-pointer hover:text-orange-300 transition' : ''}">${esc(cat.name)}</h4>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <span class="text-[11px] font-bold text-emerald-400 mr-0.5">${cSt.pct}%</span>
+                    ${isAdmin() ? `
+                      <button onclick="${isDesktopMode() ? `startInlineCat('${cat.id}')` : `openCategoryModal('${cat.id}')`}" title="Edit / Hapus kategori" class="w-6 h-6 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-zinc-300">
+                        <i data-lucide="pencil" class="w-3 h-3"></i>
+                      </button>
+                      <button onclick="${isDesktopMode() ? `addInlineItem('${cat.id}')` : `openItemModal('${cat.id}')`}" title="Tambah item" class="w-6 h-6 rounded-full bg-white/5 hover:bg-orange-500/30 flex items-center justify-center text-zinc-300">
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                      </button>
+                    ` : ''}
+                  </div>
+                </div>
+              `}
               <div class="mt-2 w-full h-1.5 rounded-full bg-zinc-800 overflow-hidden flex">
                 <div class="bar-done h-full transition-all" style="width:${doneW}%"></div>
                 <div class="bar-progress h-full transition-all" style="width:${progW}%"></div>
@@ -1686,16 +2048,60 @@
               ${filteredItems.length === 0 ? `<div class="px-4 py-3 text-[11px] text-zinc-500">Belum ada item di kategori ini.</div>` : ''}
               ${filteredItems.map(item => {
                 const badgeCls = item.status === 'Done' ? 'badge-done' : (item.status === 'On Progress' ? 'badge-progress' : 'badge-pending');
+                const isEditingHere = isDesktopMode() && editingInlineItem && editingInlineItem.catId === cat.id && editingInlineItem.itemId === item.id;
+                if (isEditingHere) {
+                  return `
+                    <div class="px-3.5 py-3 inline-edit-active m-1.5 border space-y-2" onfocusout="handleInlineItemBlur(event, '${cat.id}', '${item.id}')">
+                      ${isAdmin() ? `
+                        <input id="inlineItemTitle_${item.id}" value="${esc(item.title)}" placeholder="Nama tugas..." onkeydown="if(event.key==='Enter')saveInlineItem('${cat.id}','${item.id}');if(event.key==='Escape')cancelInlineItem();" class="w-full bg-black/50 border border-white/15 rounded-lg px-2.5 py-1.5 text-[12.5px] font-semibold text-white focus:outline-none focus:border-orange-500" />
+                      ` : `<div class="text-[12.5px] font-semibold text-white px-1">${esc(item.title)}</div>`}
+                      <textarea id="inlineItemRemarks_${item.id}" rows="2" placeholder="Catatan / remarks..." onkeydown="if(event.key==='Escape')cancelInlineItem();" class="w-full bg-black/50 border border-white/15 rounded-lg px-2.5 py-1.5 text-[11px] text-zinc-200 focus:outline-none focus:border-orange-500">${esc(item.remarks || '')}</textarea>
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          <select id="inlineItemStatus_${item.id}" class="inline-status-select ${badgeCls}">
+                            <option value="Pending" ${item.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                            <option value="On Progress" ${item.status === 'On Progress' ? 'selected' : ''}>On Progress</option>
+                            <option value="Done" ${item.status === 'Done' ? 'selected' : ''}>Done</option>
+                          </select>
+                          ${isAdmin() ? `
+                            <select id="inlineItemPic_${item.id}" class="bg-black/50 border border-white/15 rounded-full px-2.5 py-1 text-[10px] font-semibold text-zinc-200 focus:outline-none focus:border-orange-500">
+                              <option value="">-- PIC --</option>
+                              ${(ev.crew || []).map(c => `<option value="${esc(c.name)}" ${item.pic === c.name ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}
+                            </select>
+                          ` : ''}
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                          ${isAdmin() ? `
+                            <button type="button" onmousedown="event.preventDefault();deleteInlineItem('${cat.id}','${item.id}')" title="Hapus item" class="w-7 h-7 rounded-lg bg-red-500/20 hover:bg-red-500/35 text-red-400 flex items-center justify-center transition">
+                              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                          ` : ''}
+                          <button type="button" onmousedown="event.preventDefault();saveInlineItem('${cat.id}','${item.id}')" title="Simpan perubahan" class="w-7 h-7 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center transition">
+                            <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }
                 return `
                   <div class="px-4 py-3 flex items-start justify-between gap-3 hover:bg-white/[0.02] transition">
-                    <div onclick="openItemModal('${cat.id}', '${item.id}')" class="min-w-0 flex-1 cursor-pointer">
+                    <div onclick="${isDesktopMode() ? `startInlineItem('${cat.id}', '${item.id}')` : `openItemModal('${cat.id}', '${item.id}')`}" class="min-w-0 flex-1 cursor-pointer">
                       <div class="text-[13px] font-semibold ${item.status === 'Done' ? 'text-zinc-400 line-through' : 'text-white'}">${esc(item.title)}</div>
-                      ${item.remarks ? `<div class="text-[11px] text-zinc-400 mt-0.5 leading-snug">${esc(item.remarks)}</div>` : ''}
+                      ${item.remarks ? `<div class="text-[11px] text-zinc-400 mt-0.5 leading-snug">${esc(item.remarks)}</div>` : (isDesktopMode() ? `<div class="text-[10.5px] text-zinc-600 italic mt-0.5">Klik untuk tambah catatan...</div>` : '')}
                       ${item.pic ? `<div class="inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 rounded-full bg-white/5 text-[9.5px] font-semibold text-zinc-300"><i data-lucide="user" class="w-2.5 h-2.5 text-orange-400"></i>${esc(item.pic)}</div>` : ''}
                     </div>
-                    <button onclick="cycleItemStatus('${cat.id}', '${item.id}')" title="Ketuk untuk ganti status" class="shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold active:scale-95 transition ${badgeCls}">
-                      ${esc(item.status)}
-                    </button>
+                    ${isDesktopMode() ? `
+                      <select onchange="setItemStatusDirect('${cat.id}', '${item.id}', this.value)" class="shrink-0 inline-status-select ${badgeCls}">
+                        <option value="Pending" ${item.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                        <option value="On Progress" ${item.status === 'On Progress' ? 'selected' : ''}>On Progress</option>
+                        <option value="Done" ${item.status === 'Done' ? 'selected' : ''}>Done</option>
+                      </select>
+                    ` : `
+                      <button onclick="cycleItemStatus('${cat.id}', '${item.id}')" title="Ketuk untuk ganti status" class="shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold active:scale-95 transition ${badgeCls}">
+                        ${esc(item.status)}
+                      </button>
+                    `}
                   </div>
                 `;
               }).join('')}
@@ -2378,6 +2784,204 @@
       saveEvents(); saveMasterCrew(); saveUpcomingMeetings();
       renderAll();
       showToast('Data dummy dikembalikan');
+    }
+
+
+    // ==================== INLINE EDITING HANDLERS (DESKTOP) ====================
+    function setItemStatusDirect(catId, itemId, newStatus) {
+      const ev = getActiveEvent();
+      const cat = ev?.categories.find(c => c.id === catId);
+      const item = cat?.items.find(i => i.id === itemId);
+      if (!item) return;
+      item.status = newStatus;
+      saveEvents();
+      renderAll();
+      showToast(`Status diubah ke ${newStatus}`);
+    }
+
+    function addInlineItem(catId = '') {
+      if (!isAdmin()) return;
+      const ev = getActiveEvent();
+      if (!ev) {
+        showToast('Buat event terlebih dahulu');
+        return;
+      }
+      let targetCat = catId
+        ? ev.categories.find(c => c.id === catId)
+        : ev.categories[0];
+
+      if (!targetCat) {
+        targetCat = { id: uid('cat'), name: 'General', items: [] };
+        ev.categories.push(targetCat);
+      }
+
+      const newItem = {
+        id: uid('i'),
+        title: '',
+        status: 'Pending',
+        pic: '',
+        remarks: ''
+      };
+      targetCat.items.push(newItem);
+      editingInlineItem = { catId: targetCat.id, itemId: newItem.id };
+      saveEvents();
+      renderAll();
+      setTimeout(() => {
+        const titleEl = document.getElementById(`inlineItemTitle_${newItem.id}`);
+        if (titleEl) {
+          titleEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          titleEl.focus();
+        }
+      }, 30);
+    }
+
+    function startInlineItem(catId, itemId) {
+      editingInlineItem = { catId, itemId };
+      renderChecklistTab();
+      if (window.lucide) lucide.createIcons();
+      setTimeout(() => {
+        const titleEl = document.getElementById(`inlineItemTitle_${itemId}`);
+        const remEl = document.getElementById(`inlineItemRemarks_${itemId}`);
+        if (titleEl) { titleEl.focus(); titleEl.select(); }
+        else if (remEl) { remEl.focus(); }
+      }, 20);
+    }
+
+    function cancelInlineItem() {
+      editingInlineItem = null;
+      renderChecklistTab();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function saveInlineItem(catId, itemId) {
+      const ev = getActiveEvent();
+      const cat = ev?.categories.find(c => c.id === catId);
+      const item = cat?.items.find(i => i.id === itemId);
+      if (!item) { editingInlineItem = null; return; }
+      const titleEl = document.getElementById(`inlineItemTitle_${itemId}`);
+      const remEl = document.getElementById(`inlineItemRemarks_${itemId}`);
+      const stEl = document.getElementById(`inlineItemStatus_${itemId}`);
+      const picEl = document.getElementById(`inlineItemPic_${itemId}`);
+      if (isAdmin() && titleEl) {
+        const tVal = titleEl.value.trim();
+        if (!tVal && !item.title) {
+          cat.items = cat.items.filter(i => i.id !== itemId);
+          editingInlineItem = null;
+          saveEvents();
+          renderAll();
+          return;
+        }
+        if (tVal) item.title = tVal;
+      }
+      if (remEl) item.remarks = remEl.value.trim();
+      if (stEl) item.status = stEl.value;
+      if (isAdmin() && picEl) item.pic = picEl.value;
+      editingInlineItem = null;
+      saveEvents();
+      renderAll();
+      showToast('Perubahan tersimpan');
+    }
+
+    function handleInlineItemBlur(e, catId, itemId) {
+      if (e.currentTarget && e.currentTarget.contains(e.relatedTarget)) return;
+      saveInlineItem(catId, itemId);
+    }
+
+    function deleteInlineItem(catId, itemId) {
+      if (!isAdmin()) return;
+      const ev = getActiveEvent();
+      const cat = ev?.categories.find(c => c.id === catId);
+      if (cat) cat.items = cat.items.filter(i => i.id !== itemId);
+      editingInlineItem = null;
+      saveEvents();
+      renderAll();
+      showToast('Item dihapus');
+    }
+
+    function startInlineCat(catId) {
+      if (!isAdmin()) return;
+      editingInlineCat = catId;
+      renderChecklistTab();
+      if (window.lucide) lucide.createIcons();
+      setTimeout(() => {
+        const el = document.getElementById(`inlineCatInput_${catId}`);
+        if (el) { el.focus(); el.select(); }
+      }, 20);
+    }
+
+    function cancelInlineCat() {
+      editingInlineCat = null;
+      renderChecklistTab();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function saveInlineCat(catId) {
+      const ev = getActiveEvent();
+      const cat = ev?.categories.find(c => c.id === catId);
+      const el = document.getElementById(`inlineCatInput_${catId}`);
+      if (cat && el && el.value.trim()) cat.name = el.value.trim();
+      editingInlineCat = null;
+      saveEvents();
+      renderAll();
+      showToast('Nama kategori diperbarui');
+    }
+
+    function handleInlineCatBlur(e, catId) {
+      if (e.currentTarget && e.currentTarget.contains(e.relatedTarget)) return;
+      saveInlineCat(catId);
+    }
+
+    function deleteInlineCat(catId) {
+      if (!isAdmin()) return;
+      const ev = getActiveEvent();
+      if (ev) ev.categories = ev.categories.filter(c => c.id !== catId);
+      editingInlineCat = null;
+      saveEvents();
+      renderAll();
+      showToast('Kategori dihapus');
+    }
+
+    function startInlineEvent(evId) {
+      if (!isAdmin()) return;
+      editingInlineEvent = evId;
+      renderEventsTab();
+      if (window.lucide) lucide.createIcons();
+      setTimeout(() => {
+        const el = document.getElementById(`inlineEvName_${evId}`);
+        if (el) { el.focus(); el.select(); }
+      }, 20);
+    }
+
+    function saveInlineEvent(evId) {
+      const ev = events.find(e => e.id === evId);
+      if (!ev) { editingInlineEvent = null; return; }
+      const nameEl = document.getElementById(`inlineEvName_${evId}`);
+      const startEl = document.getElementById(`inlineEvStart_${evId}`);
+      const endEl = document.getElementById(`inlineEvEnd_${evId}`);
+      const locEl = document.getElementById(`inlineEvLoc_${evId}`);
+      if (nameEl && nameEl.value.trim()) ev.name = nameEl.value.trim();
+      if (startEl) ev.startDate = startEl.value;
+      if (endEl) ev.endDate = endEl.value;
+      if (locEl) ev.location = locEl.value.trim();
+      editingInlineEvent = null;
+      saveEvents();
+      renderAll();
+      showToast('Event diperbarui');
+    }
+
+    function handleInlineEventBlur(e, evId) {
+      if (e.currentTarget && e.currentTarget.contains(e.relatedTarget)) return;
+      saveInlineEvent(evId);
+    }
+
+    function deleteInlineEvent(evId) {
+      if (!isAdmin()) return;
+      events = events.filter(e => e.id !== evId);
+      if (activeEventId === evId) activeEventId = events[0]?.id || null;
+      editingInlineEvent = null;
+      saveEvents();
+      renderAll();
+      showToast('Event dihapus');
     }
 
     window.addEventListener('DOMContentLoaded', () => {
