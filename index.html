@@ -25,6 +25,8 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   <!-- SortableJS for Drag & Drop (Touch + Desktop) -->
   <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
+  <!-- SheetJS for Excel/CSV RAB Import -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
   <style>
     :root {
@@ -313,6 +315,41 @@
       padding-top: 16px;
     }
 
+    /* Desktop 2-Column Meeting Tab */
+    #desktopMeetingRightCol {
+      display: none;
+    }
+    body.desktop-view #tabMeeting:not(.hidden) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(360px, 1.15fr);
+      gap: 16px;
+      padding: 0 16px 16px 16px;
+      overflow: hidden;
+    }
+    body.desktop-view #desktopMeetingLeftCol {
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    body.desktop-view #desktopMeetingLeftCol > div {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+    body.desktop-view #desktopMeetingRightCol {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      height: 100%;
+    }
+    body.desktop-view .meetings-events-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
     /* Right Summary Sidebar (Gelap seperti Mobile View) */
     body.desktop-view #desktopRightPanel {
       display: flex;
@@ -465,6 +502,116 @@
     .item-drag-handle:active {
       cursor: grabbing;
     }
+
+    /* ==================== LIGHT MODE (LOCAL ONLY) ==================== */
+    html.light,
+    body.light-mode {
+      color-scheme: light;
+      background-color: #f4f4f5 !important;
+      color: #18181b !important;
+    }
+    body.light-mode .ambient-bg {
+      background:
+        radial-gradient(ellipse 90% 42% at 50% -6%, rgba(255, 107, 0, 0.18), rgba(255, 107, 0, 0.05) 42%, transparent 72%),
+        linear-gradient(180deg, #fafafa 0%, #f1f1f4 100%) !important;
+    }
+    body.light-mode .dark-surface-card {
+      background: #ffffff !important;
+      border: 1px solid rgba(24, 24, 27, 0.09) !important;
+      box-shadow: 0 6px 20px -10px rgba(0, 0, 0, 0.10) !important;
+    }
+    body.light-mode .floating-pill-nav {
+      background: rgba(255, 255, 255, 0.96) !important;
+      border-top: 1px solid rgba(24, 24, 27, 0.09) !important;
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.08) !important;
+    }
+    body.light-mode #desktopRightPanel {
+      background: #f8f8fa !important;
+      border-left: 1px solid rgba(24, 24, 27, 0.09) !important;
+    }
+    body.light-mode.desktop-view #mainContentColumn {
+      background:
+        radial-gradient(ellipse 80% 35% at 50% -10%, rgba(255, 107, 0, 0.10), transparent 65%),
+        #f4f4f5 !important;
+    }
+    body.light-mode .text-white {
+      color: #18181b !important;
+    }
+    body.light-mode .hero-orange-card .text-white,
+    body.light-mode .hero-orange-card,
+    body.light-mode #desktopSidebar,
+    body.light-mode #desktopSidebar .text-white,
+    body.light-mode .bg-orange-500,
+    body.light-mode .bg-emerald-500,
+    body.light-mode .bg-purple-500,
+    body.light-mode .bg-red-500 {
+      color: #ffffff !important;
+    }
+    body.light-mode .hero-orange-card .text-orange-600 {
+      color: #ea580c !important;
+    }
+    body.light-mode .text-zinc-200,
+    body.light-mode .text-zinc-300 {
+      color: #27272a !important;
+    }
+    body.light-mode .text-zinc-400,
+    body.light-mode .text-zinc-500 {
+      color: #52525b !important;
+    }
+    body.light-mode .bg-white\/5,
+    body.light-mode .bg-white\/10,
+    body.light-mode .bg-white\/\[0\.03\] {
+      background-color: rgba(24, 24, 27, 0.05) !important;
+    }
+    body.light-mode .bg-black\/30,
+    body.light-mode .bg-black\/35,
+    body.light-mode .bg-black\/40,
+    body.light-mode .bg-black\/50 {
+      background-color: rgba(24, 24, 27, 0.04) !important;
+    }
+    body.light-mode .border-white\/5,
+    body.light-mode .border-white\/10,
+    body.light-mode .border-white\/15,
+    body.light-mode .divide-white\/5 > :not([hidden]) ~ :not([hidden]) {
+      border-color: rgba(24, 24, 27, 0.09) !important;
+    }
+    body.light-mode .bg-zinc-800 {
+      background-color: #e4e4e7 !important;
+    }
+    body.light-mode .nav-pill.bg-white {
+      background-color: #18181b !important;
+      color: #ffffff !important;
+    }
+    body.light-mode [id$="Modal"] > div {
+      background: #ffffff !important;
+      border-color: rgba(24, 24, 27, 0.12) !important;
+      color: #18181b !important;
+    }
+    body.light-mode #mobileHeaderMenu {
+      background: #ffffff !important;
+      border-color: rgba(24, 24, 27, 0.12) !important;
+      box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.18) !important;
+    }
+    body.light-mode input,
+    body.light-mode select,
+    body.light-mode textarea {
+      color: #18181b !important;
+    }
+    body.light-mode .chip-btn {
+      background: rgba(24, 24, 27, 0.05);
+      border-color: rgba(24, 24, 27, 0.12);
+      color: #3f3f46;
+    }
+    body.light-mode .chip-btn.active {
+      background: rgba(249, 115, 22, 0.16);
+      border-color: #ea580c;
+      color: #c2410c;
+    }
+    body.light-mode .chip-btn.active-purple {
+      background: rgba(168, 85, 247, 0.15);
+      border-color: #9333ea;
+      color: #6b21a8;
+    }
   </style>
 </head>
 <body class="h-[100dvh] w-full bg-[#070709] text-white overflow-hidden">
@@ -597,6 +744,14 @@
       </div>
 
       <div class="pt-4 border-t border-white/15 space-y-2">
+        <button id="dsAiSettingsBtn" onclick="openAiSettingsModal()" class="w-full h-9 px-3 rounded-xl bg-black/20 hover:bg-black/30 text-white text-[11.5px] font-semibold flex items-center justify-between transition">
+          <span class="flex items-center gap-2"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span>Pengaturan AI</span></span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-white/70"></i>
+        </button>
+        <button onclick="toggleThemeMode()" class="w-full h-9 px-3 rounded-xl bg-black/20 hover:bg-black/30 text-white text-[11.5px] font-semibold flex items-center justify-between transition">
+          <span class="flex items-center gap-2"><i id="dsThemeIcon" data-lucide="sun" class="w-3.5 h-3.5"></i><span id="dsThemeLabel">Light Mode</span></span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-white/70"></i>
+        </button>
         <button onclick="toggleDesktopView()" class="w-full h-9 px-3 rounded-xl bg-black/25 hover:bg-black/35 text-white text-[11.5px] font-semibold flex items-center justify-between transition">
           <span class="flex items-center gap-2"><i data-lucide="smartphone" class="w-3.5 h-3.5"></i><span>Mobile View</span></span>
           <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-white/70"></i>
@@ -624,15 +779,43 @@
           <div class="text-[10.5px] font-medium text-orange-400/90 truncate">Simplemice Event Organizer</div>
         </div>
       </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <button onclick="logout()" title="Ganti Profil / Logout" class="h-8 px-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center gap-1.5 text-[10.5px] font-semibold text-zinc-200 transition">
-          <span id="roleDot" class="w-2 h-2 rounded-full bg-orange-400"></span>
-          <span id="roleLabel">Admin</span>
-          <i data-lucide="log-out" class="w-3 h-3 text-zinc-400"></i>
+      <div class="relative shrink-0">
+        <button id="mobileMenuBtn" onclick="toggleMobileHeaderMenu(event)" title="Menu" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-zinc-200 transition active:scale-95">
+          <i data-lucide="more-vertical" class="w-4 h-4"></i>
         </button>
-        <button id="viewToggleBtn" onclick="toggleDesktopView()" title="Switch to Desktop View" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-zinc-200 transition">
-          <i data-lucide="monitor" class="w-4 h-4"></i>
-        </button>
+        <div id="mobileHeaderMenu" class="hidden absolute right-0 top-11 w-52 rounded-2xl bg-[#18181f] border border-white/10 shadow-2xl p-1.5 z-50 space-y-0.5">
+          <button onclick="toggleThemeMode();closeMobileHeaderMenu();" class="w-full px-3 py-2.5 rounded-xl hover:bg-white/5 flex items-center gap-2.5 text-[12px] font-semibold text-white transition text-left">
+            <span id="menuThemeIconWrap" class="w-6 h-6 rounded-lg bg-orange-500/15 text-orange-400 flex items-center justify-center shrink-0">
+              <i id="menuThemeIcon" data-lucide="sun" class="w-3.5 h-3.5"></i>
+            </span>
+            <span id="menuThemeLabel">Light Mode</span>
+          </button>
+          <button id="viewToggleBtn" onclick="toggleDesktopView();closeMobileHeaderMenu();" class="w-full px-3 py-2.5 rounded-xl hover:bg-white/5 flex items-center gap-2.5 text-[12px] font-semibold text-white transition text-left">
+            <span class="w-6 h-6 rounded-lg bg-blue-500/15 text-blue-400 flex items-center justify-center shrink-0">
+              <i data-lucide="monitor" class="w-3.5 h-3.5"></i>
+            </span>
+            <span id="menuViewLabel">Desktop View</span>
+          </button>
+          <button id="menuAiSettingsBtn" onclick="closeMobileHeaderMenu();openAiSettingsModal();" class="w-full px-3 py-2.5 rounded-xl hover:bg-white/5 flex items-center gap-2.5 text-[12px] font-semibold text-white transition text-left">
+            <span class="w-6 h-6 rounded-lg bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            </span>
+            <span>Pengaturan AI</span>
+          </button>
+          <div class="my-1 border-t border-white/10"></div>
+          <button onclick="closeMobileHeaderMenu();logout();" class="w-full px-3 py-2.5 rounded-xl hover:bg-white/5 flex items-center justify-between gap-2 text-[12px] font-semibold text-white transition text-left">
+            <span class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-lg bg-red-500/15 text-red-400 flex items-center justify-center shrink-0">
+                <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+              </span>
+              <span>Ganti Profil</span>
+            </span>
+            <span class="inline-flex items-center gap-1 text-[10px] font-bold text-zinc-400">
+              <span id="roleDot" class="w-2 h-2 rounded-full bg-orange-400"></span>
+              <span id="roleLabel">Admin</span>
+            </span>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -795,16 +978,22 @@
 
     <!-- ==================== TAB 3: MEETING ==================== -->
     <section id="tabMeeting" class="flex-1 min-h-0 flex flex-col hidden">
-      <div class="shrink-0 px-4 pb-3">
-        <div id="upcomingMeetingHeroCard" class="hero-orange-card rounded-[28px] p-5 text-white"></div>
+      <div id="desktopMeetingLeftCol" class="flex-1 min-h-0 flex flex-col">
+        <div class="shrink-0 px-4 pb-3">
+          <div id="upcomingMeetingHeroCard" class="hero-orange-card rounded-[28px] p-5 text-white"></div>
+        </div>
+
+        <div class="flex-1 min-h-0 overflow-y-auto scroll-area no-scrollbar px-4 pb-scroll-safe space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-[13px] font-bold text-white">Summary Meeting per Event</h3>
+            <span class="text-[10.5px] text-zinc-400">Ketuk event untuk detail</span>
+          </div>
+          <div id="meetingEventsList" class="meetings-events-grid"></div>
+        </div>
       </div>
 
-      <div class="flex-1 min-h-0 overflow-y-auto scroll-area no-scrollbar px-4 pb-scroll-safe space-y-3">
-        <div class="flex items-center justify-between px-1">
-          <h3 class="text-[13px] font-bold text-white">Summary Meeting per Event</h3>
-          <span class="text-[10.5px] text-zinc-400">Ketuk event untuk detail</span>
-        </div>
-        <div id="meetingEventsList" class="meetings-events-grid"></div>
+      <div id="desktopMeetingRightCol" class="dark-surface-card rounded-[28px] p-5 overflow-hidden">
+        <!-- Rendered dynamically by renderDesktopMeetingPanel() -->
       </div>
     </section>
 
@@ -1388,6 +1577,113 @@
     </div>
   </div>
 
+  <!-- AI Settings Modal (Gemini API Key - Local Only) -->
+  <div id="aiSettingsModal" class="fixed inset-0 z-50 modal-backdrop hidden flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-[#141418] border border-white/10 rounded-[28px] p-5 safe-bottom">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-300">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Pengaturan AI (Gemini)</h3>
+            <p class="text-[10.5px] text-zinc-400">Disimpan lokal di perangkat ini saja</p>
+          </div>
+        </div>
+        <button onclick="closeModal('aiSettingsModal')" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-zinc-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="space-y-3">
+        <div class="p-3 rounded-xl bg-purple-500/10 border border-purple-500/25 text-[11px] text-zinc-300 leading-relaxed">
+          API Key hanya disimpan di <strong>localStorage</strong> browser kamu (tidak dikirim ke Firebase / GitHub) agar aman saat aplikasi di-host publik.
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Gemini API Key</label>
+          <input id="geminiApiKeyInput" type="password" placeholder="AIzaSy..." class="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-purple-500" />
+          <p class="text-[10px] text-zinc-500 mt-1">Dapatkan gratis di <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-purple-400 underline">Google AI Studio</a>.</p>
+        </div>
+        <div class="flex items-center gap-2 pt-2">
+          <button type="button" onclick="clearGeminiApiKey()" class="px-4 py-2.5 rounded-xl bg-red-500/15 text-red-400 text-xs font-bold border border-red-500/25">Hapus</button>
+          <button type="button" onclick="saveGeminiApiKey()" class="flex-1 py-2.5 rounded-xl bg-purple-500 hover:bg-purple-400 text-white text-sm font-bold transition">Simpan API Key</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Prompt Modal after creating a new Event -->
+  <div id="importRabPromptModal" class="fixed inset-0 z-50 modal-backdrop hidden flex items-center justify-center p-4">
+    <div class="w-full max-w-xs bg-[#141418] border border-white/10 rounded-[24px] p-5 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-300 mx-auto mb-3">
+        <i data-lucide="sparkles" class="w-6 h-6"></i>
+      </div>
+      <h3 class="text-[15px] font-bold text-white">Event berhasil dibuat!</h3>
+      <p class="text-[11.5px] text-zinc-400 mt-1">Mau langsung Import RAB dengan bantuan AI untuk membuat kategori & item checklist otomatis?</p>
+      <div class="mt-4 flex items-center gap-2">
+        <button onclick="closeModal('importRabPromptModal');switchTab('checklist');openImportRabModal();" class="flex-1 py-2.5 rounded-xl bg-purple-500 hover:bg-purple-400 text-white text-xs font-bold transition">Import RAB (AI)</button>
+        <button onclick="closeModal('importRabPromptModal')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold transition">Lewati</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import RAB (AI Breakdown) Modal -->
+  <div id="importRabModal" class="fixed inset-0 z-50 modal-backdrop hidden flex items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-[#141418] border border-white/10 rounded-[28px] p-5 safe-bottom max-h-[90dvh] flex flex-col">
+      <div class="flex items-center justify-between mb-3 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-8 h-8 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-300 shrink-0">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-base font-bold text-white truncate">Import RAB (AI Breakdown)</h3>
+            <p id="rabTargetEventSubtitle" class="text-[10.5px] text-purple-300 font-medium truncate"></p>
+          </div>
+        </div>
+        <button onclick="closeModal('importRabModal')" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-zinc-400 shrink-0"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+
+      <!-- Step 1: Input / Upload -->
+      <div id="rabInputStep" class="flex-1 min-h-0 overflow-y-auto space-y-3 pr-0.5">
+        <label class="block w-full p-3.5 rounded-2xl bg-purple-500/10 hover:bg-purple-500/15 border border-dashed border-purple-500/40 cursor-pointer text-center transition">
+          <input id="rabFileInput" type="file" accept=".xlsx,.xls,.csv,.txt" class="hidden" onchange="handleRabFileUpload(event)" />
+          <div class="flex flex-col items-center gap-1">
+            <i data-lucide="upload-cloud" class="w-5 h-5 text-purple-300"></i>
+            <span class="text-[12px] font-bold text-white">Upload File RAB (Excel / CSV / TXT)</span>
+            <span id="rabFileNameLabel" class="text-[10px] text-zinc-400">atau paste teks tabel RAB di bawah ini</span>
+          </div>
+        </label>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Isi Teks / Tabel RAB</label>
+          <textarea id="rabRawTextInput" rows="7" placeholder="Paste rincian RAB dari Excel, Google Sheets, atau WhatsApp di sini..." class="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-[12px] text-white focus:outline-none focus:border-purple-500"></textarea>
+        </div>
+
+        <div id="rabErrorBanner" class="hidden p-3 rounded-xl bg-red-500/15 border border-red-500/30 text-[11px] text-red-300"></div>
+
+        <div class="flex items-center gap-2 pt-1">
+          <button type="button" onclick="openAiSettingsModal()" class="px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 text-xs font-bold shrink-0">API Key</button>
+          <button type="button" id="rabAnalyzeBtn" onclick="analyzeRabWithAI()" class="flex-1 py-2.5 rounded-xl bg-purple-500 hover:bg-purple-400 text-white text-sm font-bold flex items-center justify-center gap-2 transition">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span>Analisa dengan AI</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Preview & Confirm -->
+      <div id="rabPreviewStep" class="hidden flex-1 min-h-0 flex flex-col gap-3">
+        <div class="flex items-center justify-between text-[11px] text-zinc-400 shrink-0">
+          <span id="rabPreviewSummary">0 kategori • 0 item dipilih</span>
+          <button type="button" onclick="backToRabInput()" class="text-purple-400 font-semibold hover:underline">← Kembali Edit RAB</button>
+        </div>
+        <div id="rabPreviewContainer" class="flex-1 min-h-0 overflow-y-auto space-y-2.5 pr-1"></div>
+        <div class="shrink-0 flex items-center gap-2 pt-1">
+          <button type="button" onclick="applyRabBreakdownToEvent()" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-sm font-bold flex items-center justify-center gap-2 transition">
+            <i data-lucide="check" class="w-4 h-4"></i>
+            <span>Tambahkan ke Checklist</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-zinc-900 border border-orange-500/40 text-xs font-semibold text-white shadow-xl opacity-0 pointer-events-none transition-all duration-200"></div>
 
@@ -1465,6 +1761,8 @@
     const STORAGE_UPCOMING_MEETING = 'simplemice_upcoming_meeting_v3';
     const STORAGE_ROLE = 'simplemice_user_role_v1';
     const STORAGE_DESKTOP = 'simplemice_desktop_view_v1';
+    const STORAGE_THEME = 'simplemice_theme_mode_v1';
+    const STORAGE_GEMINI_KEY = 'simplemice_gemini_api_key_v1';
     const STORAGE_PROFILE_EMOJIS = 'simplemice_profile_emojis_v1';
 
     const ROLE_PRESETS = [
@@ -1476,8 +1774,31 @@
       'Logistic',
       'Runner',
       'Dokumentasi',
-      'Operator Visual'
+      'VJ',
+      'Tour Guide',
+      'Tour Leader'
     ];
+
+    function getRoleSortIndex(role) {
+      if (!role) return ROLE_PRESETS.length + 1;
+      const rLower = String(role).trim().toLowerCase();
+      const idx = ROLE_PRESETS.findIndex(r => r.toLowerCase() === rLower);
+      return idx === -1 ? ROLE_PRESETS.length : idx;
+    }
+
+    function sortCrewByRole(crewList) {
+      if (!Array.isArray(crewList)) return [];
+      return [...crewList].sort((a, b) => {
+        const rA = a?.role || a?.defaultRole || '';
+        const rB = b?.role || b?.defaultRole || '';
+        const idxA = getRoleSortIndex(rA);
+        const idxB = getRoleSortIndex(rB);
+        if (idxA !== idxB) return idxA - idxB;
+        const rCmp = String(rA).localeCompare(String(rB), 'id', { sensitivity: 'base' });
+        if (rCmp !== 0) return rCmp;
+        return String(a?.name || '').localeCompare(String(b?.name || ''), 'id', { sensitivity: 'base' });
+      });
+    }
 
     const EMOJI_CHOICES = [
       '😎', '🦁', '🐯', '🦊', '🐼', '🐨',
@@ -1522,8 +1843,8 @@
         'Kemeja Putih', 'Kemeja Hitam',
         'Kaos Kuning', 'Kaos Ungu', 'Kaos Biru', 'Kaos Hijau'
       ],
-      celana: ['Celana Hitam', 'Celana Krem', 'Jeans Biru'],
-      kerudung: ['Kerudung Hitam', 'Kerudung Putih', 'Kerudung Krem', 'Kerudung Navy']
+      celana: ['Hitam', 'Krem', 'Jeans Biru'],
+      kerudung: ['Hitam', 'Putih', 'Krem', 'Navy']
     };
 
     function formatWaNumber(phone) {
@@ -1587,7 +1908,7 @@
       const lbl = document.getElementById('itemPicCountLabel');
       if (!wrap) return;
       if (lbl) lbl.textContent = `${modalSelectedPics.length} dipilih`;
-      const crew = ev?.crew || [];
+      const crew = sortCrewByRole(ev?.crew || []);
       if (crew.length === 0) {
         wrap.innerHTML = `<span class="text-[11px] text-zinc-500 italic">Belum ada crew ditugaskan di event ini.</span>`;
         return;
@@ -2148,18 +2469,66 @@
       if (dsDot) dsDot.className = isAdmin() ? 'w-2 h-2 rounded-full bg-amber-300' : 'w-2 h-2 rounded-full bg-emerald-300';
       if (dsLabel) dsLabel.textContent = isAdmin() ? 'Admin' : 'Crew';
       if (dsQuick) dsQuick.classList.toggle('hidden', !isAdmin());
+      const menuAiBtn = document.getElementById('menuAiSettingsBtn');
+      const dsAiBtn = document.getElementById('dsAiSettingsBtn');
+      if (menuAiBtn) menuAiBtn.classList.toggle('hidden', !isAdmin());
+      if (dsAiBtn) dsAiBtn.classList.toggle('hidden', !isAdmin());
     }
+
+    function applyThemeMode() {
+      const isLight = localStorage.getItem(STORAGE_THEME) === 'light';
+      document.body.classList.toggle('light-mode', isLight);
+      document.documentElement.classList.toggle('light', isLight);
+      document.documentElement.classList.toggle('dark', !isLight);
+
+      const menuLabel = document.getElementById('menuThemeLabel');
+      const menuIcon = document.getElementById('menuThemeIcon');
+      const dsLabel = document.getElementById('dsThemeLabel');
+      const dsIcon = document.getElementById('dsThemeIcon');
+      const labelText = isLight ? 'Dark Mode' : 'Light Mode';
+      const iconName = isLight ? 'moon' : 'sun';
+
+      if (menuLabel) menuLabel.textContent = labelText;
+      if (dsLabel) dsLabel.textContent = labelText;
+      if (menuIcon) menuIcon.setAttribute('data-lucide', iconName);
+      if (dsIcon) dsIcon.setAttribute('data-lucide', iconName);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function toggleThemeMode() {
+      const isLight = localStorage.getItem(STORAGE_THEME) === 'light';
+      localStorage.setItem(STORAGE_THEME, isLight ? 'dark' : 'light');
+      applyThemeMode();
+      showToast(isLight ? 'Dark Mode aktif (lokal)' : 'Light Mode aktif (lokal)');
+    }
+
+    function toggleMobileHeaderMenu(e) {
+      if (e) e.stopPropagation();
+      const menu = document.getElementById('mobileHeaderMenu');
+      if (!menu) return;
+      menu.classList.toggle('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeMobileHeaderMenu() {
+      const menu = document.getElementById('mobileHeaderMenu');
+      if (menu) menu.classList.add('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('mobileHeaderMenu');
+      const btn = document.getElementById('mobileMenuBtn');
+      if (!menu || menu.classList.contains('hidden')) return;
+      if (!menu.contains(e.target) && (!btn || !btn.contains(e.target))) {
+        menu.classList.add('hidden');
+      }
+    });
 
     function applyDesktopView() {
       const isDesktop = localStorage.getItem(STORAGE_DESKTOP) === '1';
       document.body.classList.toggle('desktop-view', isDesktop);
-      const btn = document.getElementById('viewToggleBtn');
-      if (btn) {
-        btn.innerHTML = isDesktop
-          ? '<i data-lucide="smartphone" class="w-4 h-4"></i>'
-          : '<i data-lucide="monitor" class="w-4 h-4"></i>';
-        btn.title = isDesktop ? 'Switch to Mobile View' : 'Switch to Desktop View';
-      }
+      const lbl = document.getElementById('menuViewLabel');
+      if (lbl) lbl.textContent = isDesktop ? 'Mobile View' : 'Desktop View';
       if (window.lucide) lucide.createIcons();
     }
 
@@ -2506,9 +2875,12 @@
               <i data-lucide="plus" class="w-3.5 h-3.5"></i>
               <span>+ Item</span>
             </button>
+            <button onclick="openImportRabModal()" class="h-8 px-3 rounded-full bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/35 text-[11px] font-bold text-purple-300 flex items-center gap-1">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span>Import RAB</span>
+            </button>
           </div>
           <div class="flex items-center gap-1.5">
-            <button onclick="openAssignCrewModal('${ev.id}')" class="h-8 px-2.5 rounded-full bg-white/5 hover:bg-white/10 text-[10.5px] font-semibold text-zinc-300">Edit Crew</button>
             <button onclick="toggleArchiveEvent('${ev.id}')" class="h-8 px-2.5 rounded-full ${ev.archived ? 'bg-emerald-500/20 text-emerald-300' : 'bg-white/5 text-zinc-300'} hover:bg-white/15 text-[10.5px] font-semibold flex items-center gap-1">
               <i data-lucide="${ev.archived ? 'archive-restore' : 'archive'}" class="w-3 h-3"></i>
               <span>${ev.archived ? 'Pulihkan' : 'Arsipkan'}</span>
@@ -2835,6 +3207,190 @@
           </div>
         `;
       }).join('');
+
+      renderDesktopMeetingPanel();
+    }
+
+    let desktopMeetingSelectedEventId = null; // null = quick note editor
+    let desktopMeetingMode = 'note'; // 'note' | 'event'
+
+    function getTodayISO() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function renderDesktopMeetingPanel() {
+      const panel = document.getElementById('desktopMeetingRightCol');
+      if (!panel) return;
+      const activeEvents = events.filter(e => !e.archived);
+
+      if (desktopMeetingMode === 'event' && desktopMeetingSelectedEventId) {
+        const ev = events.find(e => e.id === desktopMeetingSelectedEventId);
+        if (!ev) {
+          desktopMeetingMode = 'note';
+          desktopMeetingSelectedEventId = null;
+          return renderDesktopMeetingPanel();
+        }
+        const notes = ev.meetings || [];
+        panel.innerHTML = `
+          <div class="flex items-start justify-between gap-3 pb-3 border-b border-white/10 shrink-0">
+            <div class="min-w-0">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-orange-400">Summary Meeting</div>
+              <h3 class="text-[16px] font-black text-white truncate mt-0.5">${esc(ev.name)}</h3>
+              <p class="text-[11px] text-zinc-400 mt-0.5">${notes.length} Catatan tersimpan</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${isAdmin() ? `
+                <button onclick="openDesktopQuickNote('${ev.id}')" class="h-8 px-3 rounded-full bg-orange-500 hover:bg-orange-400 text-white text-[11px] font-bold flex items-center gap-1 transition">
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                  <span>Catatan Baru</span>
+                </button>
+              ` : ''}
+              <button onclick="closeDesktopMeetingEventView()" title="Tutup" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-zinc-300 transition">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+          <div class="flex-1 min-h-0 overflow-y-auto scroll-area no-scrollbar py-3 space-y-2.5">
+            ${notes.length === 0
+              ? `<div class="p-6 text-center text-xs text-zinc-400 bg-black/25 rounded-2xl">Belum ada catatan meeting untuk event ini.</div>`
+              : notes.map(n => `
+                <div class="p-3.5 rounded-2xl bg-black/35 border border-white/10">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="text-[13px] font-bold text-white">${esc(n.title)}</div>
+                      <div class="text-[10px] text-orange-400 font-semibold mt-0.5">${formatDate(n.date)}</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button onclick="meetingsTargetEventId='${ev.id}';copyMeetingNote('${n.id}')" title="Copy Summary" class="w-7 h-7 rounded-full bg-white/5 hover:bg-white/15 text-zinc-200 flex items-center justify-center transition">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                      </button>
+                      <button onclick="meetingsTargetEventId='${ev.id}';shareMeetingNoteWA('${n.id}')" title="Share ke WhatsApp" class="w-7 h-7 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 flex items-center justify-center transition">
+                        <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                      </button>
+                      ${isAdmin() ? `
+                        <button onclick="meetingsTargetEventId='${ev.id}';deleteMeetingNote('${n.id}');renderDesktopMeetingPanel();" title="Hapus" class="w-7 h-7 rounded-full bg-red-500/10 hover:bg-red-500/20 text-red-400 flex items-center justify-center transition">
+                          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                      ` : ''}
+                    </div>
+                  </div>
+                  <p class="text-[12px] text-zinc-300 mt-2 whitespace-pre-line leading-relaxed">${linkify(n.summary)}</p>
+                </div>
+              `).join('')}
+          </div>
+          <div class="pt-3 border-t border-white/10 shrink-0 flex justify-end">
+            <button onclick="closeDesktopMeetingEventView()" class="h-10 px-5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold transition">Tutup</button>
+          </div>
+        `;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      // Default: Quick Note Editor Box
+      const defaultEvId = desktopMeetingSelectedEventId || activeEventId || (activeEvents[0]?.id || '');
+      panel.innerHTML = `
+        <div class="flex items-center justify-between gap-3 pb-3 border-b border-white/10 shrink-0">
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-orange-400">Catatan Cepat</div>
+            <h3 class="text-[16px] font-black text-white mt-0.5">Catatan Meeting</h3>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] font-semibold text-zinc-300">Auto tanggal hari ini</span>
+        </div>
+
+        <div class="flex-1 min-h-0 flex flex-col gap-3 py-3">
+          <div class="grid grid-cols-2 gap-2.5 shrink-0">
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Pilih Event</label>
+              <select id="dmEventSelect" class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2 text-[12px] text-white focus:outline-none focus:border-orange-500">
+                ${activeEvents.map(e => `<option value="${e.id}" ${e.id === defaultEvId ? 'selected' : ''}>${esc(e.name)}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Tanggal Meeting</label>
+              <input id="dmDateInput" type="date" value="${getTodayISO()}" class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2 text-[12px] text-white focus:outline-none focus:border-orange-500" />
+            </div>
+          </div>
+
+          <div class="shrink-0">
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Judul Meeting</label>
+            <input id="dmTitleInput" placeholder="Contoh: Koordinasi Rundown & Vendor" class="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-[13px] font-semibold text-white focus:outline-none focus:border-orange-500" />
+          </div>
+
+          <div class="flex-1 min-h-0 flex flex-col">
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Isi Catatan / Notulensi</label>
+            <textarea id="dmSummaryInput" placeholder="Tulis poin meeting, keputusan, dan tindak lanjut di sini..." class="flex-1 min-h-[180px] w-full bg-black/40 border border-white/10 rounded-2xl p-4 text-[13px] text-zinc-100 leading-relaxed resize-none focus:outline-none focus:border-orange-500"></textarea>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-white/10 shrink-0 flex items-center justify-end gap-2">
+          <button type="button" onclick="saveAndCloseDesktopMeetingNote()" class="h-10 px-5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold transition">Tutup</button>
+          <button type="button" onclick="saveDesktopMeetingNote(false)" class="h-10 px-6 rounded-xl bg-orange-500 hover:bg-orange-400 text-white text-xs font-bold flex items-center gap-1.5 shadow-lg shadow-orange-500/20 transition">
+            <i data-lucide="save" class="w-3.5 h-3.5"></i>
+            <span>Simpan</span>
+          </button>
+        </div>
+      `;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openDesktopQuickNote(evId = null) {
+      desktopMeetingSelectedEventId = evId;
+      desktopMeetingMode = 'note';
+      renderDesktopMeetingPanel();
+      setTimeout(() => {
+        const t = document.getElementById('dmTitleInput');
+        if (t) t.focus();
+      }, 30);
+    }
+
+    function closeDesktopMeetingEventView() {
+      desktopMeetingMode = 'note';
+      desktopMeetingSelectedEventId = null;
+      renderDesktopMeetingPanel();
+    }
+
+    function saveDesktopMeetingNote(andClose = false) {
+      const evId = document.getElementById('dmEventSelect')?.value;
+      const dateVal = document.getElementById('dmDateInput')?.value || getTodayISO();
+      const titleEl = document.getElementById('dmTitleInput');
+      const sumEl = document.getElementById('dmSummaryInput');
+      const title = (titleEl?.value || '').trim();
+      const summary = (sumEl?.value || '').trim();
+
+      if (!title && !summary) {
+        if (!andClose) showToast('Isi judul atau catatan meeting dulu');
+        return false;
+      }
+
+      const ev = events.find(e => e.id === evId);
+      if (!ev) {
+        showToast('Event tidak ditemukan');
+        return false;
+      }
+      if (!ev.meetings) ev.meetings = [];
+      ev.meetings.unshift({
+        id: uid('mt'),
+        title: title || 'Catatan Meeting',
+        date: dateVal,
+        summary: summary || '-'
+      });
+      saveEvents();
+      renderMeetingTab();
+      if (window.lucide) lucide.createIcons();
+
+      if (andClose) {
+        showToast('Catatan disimpan & ditutup');
+      } else {
+        showToast('Catatan meeting tersimpan');
+      }
+      return true;
+    }
+
+    function saveAndCloseDesktopMeetingNote() {
+      saveDesktopMeetingNote(true);
+      desktopMeetingMode = 'note';
+      desktopMeetingSelectedEventId = null;
+      renderDesktopMeetingPanel();
     }
 
     function shareEventSummaryWA(evId = '') {
@@ -2977,6 +3533,12 @@
       meetingsTargetEventId = evId;
       const ev = events.find(e => e.id === evId);
       if (!ev) return;
+      if (isDesktopMode() && activeTab === 'meeting') {
+        desktopMeetingSelectedEventId = evId;
+        desktopMeetingMode = 'event';
+        renderDesktopMeetingPanel();
+        return;
+      }
       document.getElementById('emEventSubtitle').textContent = ev.name;
       document.getElementById('emAddNoteBtn').classList.toggle('hidden', !isAdmin());
       renderEventMeetingsNotesList();
@@ -3110,7 +3672,7 @@
       const masterChevron = document.getElementById('masterCrewChevron');
       if (masterListEl) {
         masterListEl.classList.toggle('hidden', !isMasterOpen);
-        masterListEl.innerHTML = masterCrew.map(mc => `
+        masterListEl.innerHTML = sortCrewByRole(masterCrew).map(mc => `
           <div class="px-4 py-3 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-black text-white shrink-0" style="background:${mc.color || '#ff6b00'}">${esc(mc.name[0])}</div>
@@ -3128,7 +3690,7 @@
       }
 
       document.getElementById('crewEventsContainer').innerHTML = events.filter(e => !e.archived).map(ev => {
-        const crewList = ev.crew || [];
+        const crewList = sortCrewByRole(ev.crew || []);
         const visibleCrew = crewList.slice(0, 8);
         const hiddenCount = Math.max(0, crewList.length - 8);
         return `
@@ -3169,7 +3731,7 @@
       if (!ev) return;
       document.getElementById('assignCrewEventSubtitle').textContent = ev.name;
 
-      document.getElementById('assignCrewList').innerHTML = masterCrew.map(mc => {
+      document.getElementById('assignCrewList').innerHTML = sortCrewByRole(masterCrew).map(mc => {
         const assigned = (ev.crew || []).find(c => c.crewId === mc.id || c.name === mc.name);
         const currentRole = assigned ? assigned.role : mc.defaultRole;
         const isCustom = !ROLE_PRESETS.includes(currentRole);
@@ -3205,7 +3767,7 @@
         const customVal = row.querySelector('.mc-role-custom').value.trim();
         newCrew.push({ crewId: mc.id, name: mc.name, role: selVal === '__custom__' ? (customVal || 'Crew') : selVal, color: mc.color, phone: mc.phone || '' });
       });
-      ev.crew = newCrew;
+      ev.crew = sortCrewByRole(newCrew);
       saveEvents();
       closeModal('assignCrewModal');
       renderAll();
@@ -3269,6 +3831,9 @@
       saveEvents();
       closeModal('eventModal');
       renderAll();
+      if (!id) {
+        openModal('importRabPromptModal');
+      }
     }
 
     function deleteActiveEditingEvent() {
@@ -3288,7 +3853,7 @@
       const doneW = st.total ? (st.done / st.total) * 100 : 0;
       const progW = st.total ? (st.progress / st.total) * 100 : 0;
       const pendW = st.total ? (st.pending / st.total) * 100 : 0;
-      const crewList = ev.crew || [];
+      const crewList = sortCrewByRole(ev.crew || []);
 
       document.getElementById('edName').textContent = ev.name;
       const edClientEl = document.getElementById('edClient');
@@ -3371,7 +3936,7 @@
         openAssignCrewModal(ev.id);
       };
       document.getElementById('ccEventSubtitle').textContent = ev.name;
-      const crewList = ev.crew || [];
+      const crewList = sortCrewByRole(ev.crew || []);
       document.getElementById('ccCrewList').innerHTML = crewList.length === 0
         ? `<div class="p-6 text-center text-xs text-zinc-400 bg-black/25 rounded-2xl">Belum ada crew ditugaskan untuk event ini.</div>`
         : crewList.map(c => {
@@ -4073,8 +4638,256 @@
       }, { passive: true });
     }
 
+    // ==================== AI SETTINGS & IMPORT RAB (GEMINI API) ====================
+    let rabDraftCategories = [];
+
+    function openAiSettingsModal() {
+      const inp = document.getElementById('geminiApiKeyInput');
+      if (inp) inp.value = localStorage.getItem(STORAGE_GEMINI_KEY) || '';
+      openModal('aiSettingsModal');
+    }
+
+    function saveGeminiApiKey() {
+      const val = (document.getElementById('geminiApiKeyInput')?.value || '').trim();
+      if (!val) {
+        showToast('Masukkan Gemini API Key terlebih dahulu');
+        return;
+      }
+      localStorage.setItem(STORAGE_GEMINI_KEY, val);
+      closeModal('aiSettingsModal');
+      showToast('Gemini API Key tersimpan lokal');
+    }
+
+    function clearGeminiApiKey() {
+      localStorage.removeItem(STORAGE_GEMINI_KEY);
+      const inp = document.getElementById('geminiApiKeyInput');
+      if (inp) inp.value = '';
+      showToast('API Key dihapus dari perangkat');
+    }
+
+    function openImportRabModal() {
+      const ev = getActiveEvent();
+      if (!ev) {
+        showToast('Pilih atau buat event terlebih dahulu');
+        return;
+      }
+      document.getElementById('rabTargetEventSubtitle').textContent = `Event: ${ev.name}`;
+      document.getElementById('rabErrorBanner').classList.add('hidden');
+      document.getElementById('rabFileNameLabel').textContent = 'atau paste teks tabel RAB di bawah ini';
+      document.getElementById('rabInputStep').classList.remove('hidden');
+      document.getElementById('rabPreviewStep').classList.add('hidden');
+      openModal('importRabModal');
+    }
+
+    function backToRabInput() {
+      document.getElementById('rabInputStep').classList.remove('hidden');
+      document.getElementById('rabPreviewStep').classList.add('hidden');
+    }
+
+    function handleRabFileUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      document.getElementById('rabFileNameLabel').textContent = `File: ${file.name}`;
+      const ext = (file.name.split('.').pop() || '').toLowerCase();
+      if (ext === 'csv' || ext === 'txt') {
+        const reader = new FileReader();
+        reader.onload = () => {
+          document.getElementById('rabRawTextInput').value = String(reader.result || '');
+          showToast(`File ${file.name} berhasil dibaca`);
+        };
+        reader.readAsText(file);
+        return;
+      }
+      if (typeof XLSX === 'undefined') {
+        showToast('Library Excel belum siap, coba paste teks atau CSV');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        try {
+          const data = new Uint8Array(evt.target.result);
+          const wb = XLSX.read(data, { type: 'array' });
+          let combined = '';
+          wb.SheetNames.forEach(name => {
+            const ws = wb.Sheets[name];
+            const csv = XLSX.utils.sheet_to_csv(ws, { blankrows: false });
+            if (csv.trim()) {
+              combined += `\n--- SHEET: ${name} ---\n${csv}`;
+            }
+          });
+          document.getElementById('rabRawTextInput').value = combined.trim();
+          showToast(`Excel ${file.name} berhasil dibaca`);
+        } catch (err) {
+          showToast('Gagal membaca file Excel');
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    async function analyzeRabWithAI() {
+      const apiKey = (localStorage.getItem(STORAGE_GEMINI_KEY) || '').trim();
+      const rawText = (document.getElementById('rabRawTextInput')?.value || '').trim();
+      const errEl = document.getElementById('rabErrorBanner');
+      const btn = document.getElementById('rabAnalyzeBtn');
+
+      errEl.classList.add('hidden');
+      if (!apiKey) {
+        errEl.textContent = 'Gemini API Key belum diatur. Klik tombol "API Key" di kiri untuk memasukkan API Key kamu.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (!rawText) {
+        errEl.textContent = 'Upload file RAB atau paste teks tabel RAB terlebih dahulu.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const oldBtnHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span class="animate-pulse">Menganalisa RAB dengan AI...</span>`;
+
+      const prompt = `Kamu adalah asisten Production Manager Event Organizer.
+Ubah data RAB (Rencana Anggaran Biaya) berikut menjadi daftar Kategori dan Item Checklist produksi event.
+Aturan:
+1. Kelompokkan item ke dalam kategori yang rapi dan relevan untuk event (misalnya: "Produksi / Stage", "Sound & Visual", "Meals & Hospitality", "Talent / MC", "Logistik", "Dokumentasi", dll.).
+2. Buang baris yang bukan tugas/item produksi seperti subtotal, total akhir, pajak/PPN, fee management, atau header kosong.
+3. Untuk setiap item, buat "title" yang singkat dan jelas sebagai nama tugas checklist, dan masukkan detail penting seperti spesifikasi/ukuran/qty/durasi ke "remarks" (jika tidak ada isi string kosong).
+4. Kembalikan HANYA JSON murni sesuai skema berikut:
+{
+  "categories": [
+    {
+      "name": "Nama Kategori",
+      "items": [
+        { "title": "Nama Item", "remarks": "Qty / spesifikasi singkat" }
+      ]
+    }
+  ]
+}
+
+DATA RAB:
+${rawText.slice(0, 18000)}`;
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { responseMimeType: 'application/json', temperature: 0.2 }
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data?.error?.message || `HTTP ${res.status}`);
+        }
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        const cleaned = text.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+        const parsed = JSON.parse(cleaned);
+        if (!parsed || !Array.isArray(parsed.categories) || parsed.categories.length === 0) {
+          throw new Error('Format JSON dari AI tidak sesuai atau kosong.');
+        }
+
+        rabDraftCategories = parsed.categories.map(c => ({
+          name: String(c.name || 'General').trim(),
+          items: Array.isArray(c.items) ? c.items.map(it => ({
+            checked: true,
+            title: String(it.title || '').trim(),
+            remarks: String(it.remarks || '').trim()
+          })).filter(it => it.title) : []
+        })).filter(c => c.items.length > 0);
+
+        if (rabDraftCategories.length === 0) {
+          throw new Error('AI tidak menemukan item produksi yang dapat dijadikan checklist.');
+        }
+
+        renderRabPreview();
+        document.getElementById('rabInputStep').classList.add('hidden');
+        document.getElementById('rabPreviewStep').classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      } catch (err) {
+        errEl.textContent = `Gagal analisa AI: ${err.message}`;
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = oldBtnHtml;
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function updateRabPreviewSummary() {
+      const catCount = rabDraftCategories.filter(c => c.items.some(i => i.checked)).length;
+      const itemCount = rabDraftCategories.reduce((acc, c) => acc + c.items.filter(i => i.checked).length, 0);
+      const sumEl = document.getElementById('rabPreviewSummary');
+      if (sumEl) sumEl.textContent = `${catCount} kategori • ${itemCount} item dipilih`;
+    }
+
+    function renderRabPreview() {
+      const cont = document.getElementById('rabPreviewContainer');
+      if (!cont) return;
+      cont.innerHTML = rabDraftCategories.map((cat, cIdx) => `
+        <div class="p-3 rounded-2xl bg-black/35 border border-white/10 space-y-2">
+          <div class="flex items-center gap-2">
+            <input type="text" value="${esc(cat.name)}" onchange="rabDraftCategories[${cIdx}].name=this.value.trim()||'General'" class="flex-1 bg-white/5 border border-white/10 rounded-lg px-2.5 py-1 text-[11.5px] font-bold uppercase tracking-wide text-orange-400 focus:outline-none focus:border-purple-500" />
+          </div>
+          <div class="space-y-1.5">
+            ${cat.items.map((it, iIdx) => `
+              <div class="flex items-start gap-2 p-2 rounded-xl bg-white/[0.03] border border-white/5">
+                <input type="checkbox" ${it.checked ? 'checked' : ''} onchange="rabDraftCategories[${cIdx}].items[${iIdx}].checked=this.checked;updateRabPreviewSummary();" class="mt-1 w-4 h-4 accent-purple-500 shrink-0" />
+                <div class="flex-1 min-w-0 space-y-1">
+                  <input type="text" value="${esc(it.title)}" onchange="rabDraftCategories[${cIdx}].items[${iIdx}].title=this.value.trim()" class="w-full bg-transparent border-b border-transparent focus:border-white/20 text-[12px] font-semibold text-white focus:outline-none" />
+                  <input type="text" value="${esc(it.remarks)}" placeholder="Catatan/spesifikasi..." onchange="rabDraftCategories[${cIdx}].items[${iIdx}].remarks=this.value.trim()" class="w-full bg-transparent border-b border-transparent focus:border-white/20 text-[10.5px] text-zinc-400 focus:outline-none" />
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+      updateRabPreviewSummary();
+    }
+
+    function applyRabBreakdownToEvent() {
+      const ev = getActiveEvent();
+      if (!ev) return;
+      if (!Array.isArray(ev.categories)) ev.categories = [];
+
+      let addedItems = 0;
+      rabDraftCategories.forEach(draftCat => {
+        const selected = draftCat.items.filter(i => i.checked && i.title);
+        if (selected.length === 0) return;
+
+        let target = ev.categories.find(c => c.name.trim().toLowerCase() === draftCat.name.trim().toLowerCase());
+        if (!target) {
+          target = { id: uid('cat'), name: draftCat.name, items: [] };
+          ev.categories.push(target);
+        }
+        selected.forEach(it => {
+          target.items.push({
+            id: uid('i'),
+            title: it.title,
+            status: 'Pending',
+            statusDetail: 'Belum Dikerjakan',
+            pics: [],
+            pic: '',
+            remarks: it.remarks || ''
+          });
+          addedItems++;
+        });
+      });
+
+      if (addedItems === 0) {
+        showToast('Tidak ada item yang dipilih');
+        return;
+      }
+
+      saveEvents();
+      closeModal('importRabModal');
+      switchTab('checklist');
+      showToast(`${addedItems} item RAB berhasil ditambahkan!`);
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
+      applyThemeMode();
       applyDesktopView();
       initChecklistScrollCollapse();
       switchTab('events');
